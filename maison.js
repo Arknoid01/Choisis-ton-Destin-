@@ -77,8 +77,13 @@ window.SFMaison = (function () {
       resume: 'Reprendre',
       items: {
         resume: ['Reprendre ma lecture', '{story}'],
-        library: ['Toutes mes histoires', 'Les étagères de la maison'],
-        progress: ['Mon parcours', 'Histoires terminées, fins découvertes, succès'],
+        reading: ['En cours', 'Les livres ouverts, à la page laissée'],
+        finished: ['Terminées', 'Les histoires menées jusqu\'à une fin'],
+        aside: ['Mises de côté', 'Les livres gardés pour plus tard'],
+        endings: ['Fins découvertes', 'Les dénouements que tu as trouvés'],
+        series: ['Par séries', 'Ta progression, univers par univers'],
+        library: ['Toutes les histoires', 'Les étagères de la maison'],
+        progress: ['Succès et statistiques', 'Badges, temps de lecture, records'],
         starter: ['Première histoire', '{story} · ~15 min, offerte'],
         packFree: ['Histoires gratuites', 'Pour commencer le voyage'],
         packKids: ['Fableris Enfants', 'De grandes aventures pour les petits'],
@@ -129,8 +134,13 @@ window.SFMaison = (function () {
       resume: 'Resume',
       items: {
         resume: ['Continue reading', '{story}'],
-        library: ['All my stories', 'The shelves of the house'],
-        progress: ['My journey', 'Finished stories, endings found, achievements'],
+        reading: ['Reading', 'Open books, at the page you left'],
+        finished: ['Finished', 'Stories taken to an ending'],
+        aside: ['Set aside', 'Books kept for later'],
+        endings: ['Endings found', 'The outcomes you have discovered'],
+        series: ['By series', 'Your progress, world by world'],
+        library: ['All stories', 'The shelves of the house'],
+        progress: ['Achievements & stats', 'Badges, reading time, records'],
         starter: ['First story', '{story} · ~15 min, free'],
         packFree: ['Free stories', 'To begin the journey'],
         packKids: ['Fableris Kids', 'Big adventures for little ones'],
@@ -181,8 +191,13 @@ window.SFMaison = (function () {
       resume: 'Continuar',
       items: {
         resume: ['Seguir leyendo', '{story}'],
-        library: ['Todas mis historias', 'Las estanterías de la casa'],
-        progress: ['Mi recorrido', 'Historias terminadas, finales, logros'],
+        reading: ['Leyendo', 'Libros abiertos, en la página que dejaste'],
+        finished: ['Terminadas', 'Historias llevadas hasta un final'],
+        aside: ['Apartadas', 'Libros guardados para más tarde'],
+        endings: ['Finales descubiertos', 'Los desenlaces que encontraste'],
+        series: ['Por series', 'Tu progreso, mundo por mundo'],
+        library: ['Todas las historias', 'Las estanterías de la casa'],
+        progress: ['Logros y estadísticas', 'Insignias, tiempo de lectura, récords'],
         starter: ['Primera historia', '{story} · ~15 min, gratis'],
         packFree: ['Historias gratuitas', 'Para empezar el viaje'],
         packKids: ['Fableris Niños', 'Grandes aventuras para los pequeños'],
@@ -225,11 +240,19 @@ window.SFMaison = (function () {
   }
   function kids() { return window.SFShared?.isKidsMode?.() || false; }
   function lastBookmark() {
+    // Dernière lecture en cours (registre SFLibrary), sinon dernier marque-page
     try {
+      if (window.SFLibrary) {
+        const e = SFLibrary.all()
+          .filter(x => (!x.finished || x.replaying) && !x.aside && (x.hasSave || x.scenes > 1))
+          .sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0))[0];
+        if (e) return { storyFile: e.file, storyName: e.name || '' };
+      }
       const list = JSON.parse(localStorage.getItem('sf_bookmarks') || '[]');
       return list.find(b => b && b.storyFile && !b.reachedEnd) || null;
     } catch (e) { return null; }
   }
+
   function starterTitle() { return window.SFShared?.getStarterTitle?.(lang()) || ''; }
   function starterUrl() { return window.SFShared?.getStarterGameUrl?.(lang()) || 'stories.html'; }
 
@@ -257,16 +280,21 @@ window.SFMaison = (function () {
     if (room === 'bibliotheque') {
       const bm = lastBookmark();
       if (bm) add('resume', '▶', () => goPage('game.html?story=' + encodeURIComponent(bm.storyFile)), { vars: { story: bm.storyName || '…' }, featured: true });
-      add('library', '📚', () => goPage('stories.html'));
-      add('progress', '🏆', () => goPage('progress.html'));
       if (!bm && window.SFShared?.shouldShowStarterHint?.()) add('starter', '✦', () => goPage(starterUrl()), { vars: { story: starterTitle() }, tag: T().tagNew });
+      const c = window.SFLibrary ? SFLibrary.counts() : { reading: 0, finished: 0, aside: 0, endings: 0 };
+      add('reading', '📖', () => goPage('bibliotheque.html#reading'), { tag: c.reading ? String(c.reading) : '' });
+      add('finished', '✓', () => goPage('bibliotheque.html#finished'), { tag: c.finished ? String(c.finished) : '' });
+      add('aside', '🔖', () => goPage('bibliotheque.html#aside'), { tag: c.aside ? String(c.aside) : '' });
+      add('endings', '✦', () => goPage('bibliotheque.html#endings'), { tag: c.endings ? String(c.endings) : '' });
+      add('series', '❖', () => goPage('bibliotheque.html#series'));
+      add('library', '📚', () => goPage('stories.html'));
     } else if (room === 'galerie') {
       const packs = kids()
         ? [['packKids', '🧒', 'kids'], ['packFree', '✦', 'free']]
         : [['packLames', '⚔', 'cinq_lames', true], ['packCosmos', '🪐', 'cosmos'], ['packAbysses', '🌊', 'abysses'], ['packFree', '✦', 'free'], ['packKids', '🧒', 'kids']];
       packs.forEach(([k, ic, id, feat]) => add(k, ic, () => goPage('stories.html#pack-' + id), { featured: !!feat }));
     } else if (room === 'bureau') {
-      add('progress', '📜', () => goPage('progress.html'));
+      add('progress', '🏆', () => goPage('progress.html'));
       add('options', '⚙', () => call(() => openOptions()));
       if (!kids()) add('ai', '✨', () => goPage('ai-guide.html'));
       if (!kids()) add('submit', '✍', () => call(() => openSubmitPopup()));

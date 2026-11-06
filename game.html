@@ -1429,6 +1429,18 @@ function goToScene(id, choiceText, externalStory) {
   // Track scene read
   trackStats('scene_read');
 
+  // Bibliothèque personnelle : registre de lecture + sauvegarde auto (solo)
+  if (!MP_MODE && window.SFLibrary) {
+    const libFile = currentStoryFile();
+    if (scene.isEnd) {
+      SFLibrary.touch(libFile, { name: story.name || '', endId: scene.id || id });
+    } else {
+      SFLibrary.touch(libFile, { name: story.name || '', sceneId: id, sceneTitle: scene.title || scene.location || '' });
+      // pas de sauvegarde sur la scène de départ (« Reprendre » y serait inutile)
+      if (history.length > 0) { try { localStorage.setItem(getSaveKey(), JSON.stringify(buildSaveData(false))); } catch (e) {} }
+    }
+  }
+
   // Update progress bar (rough estimate based on visited vs total)
   const total = Object.keys(story.scenes).length;
   const pct = Math.min(95, Math.round(history.length / total * 100));
@@ -1514,6 +1526,12 @@ async function loadExternalStory(storyFile, startScene) {
     if (!r) r = await fetch(storyFile);
     if (!r.ok) throw new Error('Fichier introuvable : ' + storyFile);
     window._currentStoryFile = storyFile;
+    try {
+      const qs = new URLSearchParams(location.search);
+      qs.set('story', storyFile);
+      window.history.replaceState(window.history.state, '', 'game.html?' + qs.toString());
+      localStorage.setItem('sf_game_file', storyFile);
+    } catch (e) {}
     const newStory = await r.json();
 
     // Attendre la fin de la transition

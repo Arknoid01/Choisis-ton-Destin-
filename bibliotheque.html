@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ma bibliothèque — Fableris</title>
+<script src="sf-theme.js"></script>
+<link rel="stylesheet" href="sf-theme.css">
+<script src="capacitor.js"></script>
+<link rel="stylesheet" href="sf-fonts.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#d8b878;--gold-dim:#a8874e;--cream:#f3e9d6;--dim:rgba(243,233,214,.62);
+  --safe-top:var(--android-safe-area-inset-top, env(safe-area-inset-top, 0px));
+}
+html,body{height:100%;background:#0b0907;color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* Décor : la bibliothèque de la Maison, très assombrie */
+.bg{position:fixed;inset:0;background:#0b0907 url('assets/maison/bibliotheque.webp') center 30%/cover no-repeat;filter:brightness(.32) saturate(.9);transform:scale(1.04)}
+.bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,6,4,.55),rgba(8,6,4,.2) 30%,rgba(8,6,4,.85))}
+
+/* En-tête */
+.top{position:fixed;left:0;right:0;top:0;z-index:5;padding:calc(var(--safe-top) + 10px) 14px 0;
+  background:linear-gradient(180deg,rgba(8,6,4,.96),rgba(8,6,4,.82) 70%,rgba(8,6,4,0))}
+.top-row{display:flex;align-items:center;gap:12px}
+.back{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(216,184,120,.45);background:rgba(18,14,10,.8);font-size:18px;text-decoration:none;color:var(--cream);flex:none}
+.title{flex:1;font-family:'Cinzel',serif;font-size:21px;letter-spacing:.04em;color:var(--cream)}
+.title small{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:var(--dim);letter-spacing:0}
+.trophy{height:40px;padding:0 12px;border-radius:20px;border:1px solid rgba(216,184,120,.45);background:rgba(18,14,10,.8);display:flex;align-items:center;gap:6px;font-family:'Cinzel',serif;font-size:11px;color:var(--gold);text-decoration:none;flex:none}
+
+/* Onglets */
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 0 10px;margin:0 -14px;padding-left:14px;padding-right:14px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:20px;border:1px solid rgba(216,184,120,.28);background:rgba(22,16,10,.85);font-family:'Cinzel',serif;font-size:12px;letter-spacing:.03em;color:rgba(243,233,214,.75)}
+.tab .n{font-family:'DM Mono',monospace;font-size:10px;min-width:18px;padding:1px 6px;border-radius:10px;background:rgba(216,184,120,.14);color:var(--gold)}
+.tab.on{border-color:var(--gold);color:var(--cream);background:linear-gradient(135deg,rgba(216,184,120,.28),rgba(216,184,120,.08))}
+
+/* Contenu */
+.scroll{position:fixed;inset:0;overflow-y:auto;padding:calc(var(--safe-top) + 122px) 14px calc(env(safe-area-inset-bottom,0px) + 30px)}
+.list{display:grid;gap:10px;max-width:760px;margin:0 auto}
+.intro{max-width:760px;margin:0 auto 12px;font-style:italic;font-size:15px;color:var(--dim)}
+.empty{max-width:560px;margin:40px auto;text-align:center;color:var(--dim);font-size:17px;line-height:1.5}
+.empty b{display:block;font-family:'Cinzel',serif;font-weight:normal;font-size:14px;color:var(--gold);letter-spacing:.08em;margin-bottom:8px}
+.empty a{display:inline-block;margin-top:14px;padding:9px 16px;border-radius:10px;border:1px solid var(--gold);color:var(--cream);text-decoration:none;font-family:'Cinzel',serif;font-size:12px}
+
+/* Carte de livre */
+.book{display:flex;gap:12px;padding:12px;border-radius:14px;background:linear-gradient(90deg,rgba(24,18,11,.94),rgba(20,15,9,.86));border:1px solid rgba(216,184,120,.24);animation:in .4s ease both;animation-delay:calc(var(--i,0)*.04s)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cover{flex:none;width:54px;height:76px;border-radius:3px 7px 7px 3px;display:grid;place-items:center;font-size:24px;position:relative;
+  background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 18%),var(--c,#5a3a20);box-shadow:inset -3px 0 6px rgba(0,0,0,.4),2px 3px 8px rgba(0,0,0,.5)}
+.cover::after{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:rgba(255,230,180,.25)}
+.info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.info h3{font-family:'Cinzel',serif;font-weight:normal;font-size:15.5px;line-height:1.25;color:var(--cream)}
+.meta{font-size:14px;color:var(--dim);line-height:1.35}
+.meta em{font-style:normal;color:var(--gold)}
+.bar{height:4px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,var(--gold-dim),var(--gold));border-radius:3px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.act{padding:6px 11px;border-radius:9px;border:1px solid rgba(216,184,120,.35);background:rgba(216,184,120,.06);font-family:'Cinzel',serif;font-size:11px;letter-spacing:.03em;color:var(--cream)}
+.act.main{border-color:var(--gold);background:linear-gradient(135deg,rgba(216,184,120,.32),rgba(216,184,120,.1))}
+.act.ghost{border-color:transparent;background:none;color:var(--dim)}
+.tag{display:inline-block;margin-left:6px;font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.06em;padding:1px 6px;border-radius:10px;border:1px solid rgba(216,184,120,.45);color:var(--gold);vertical-align:2px}
+
+/* Fins découvertes */
+.ends{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.end{display:flex;align-items:center;gap:8px;font-size:14.5px}
+.end i{font-style:normal;width:18px;text-align:center;color:var(--gold)}
+.end.lock{color:rgba(243,233,214,.35)}
+.end.lock i{color:rgba(243,233,214,.3)}
+
+/* Séries */
+.serie{padding:14px;border-radius:14px;background:linear-gradient(90deg,rgba(24,18,11,.94),rgba(20,15,9,.86));border:1px solid rgba(216,184,120,.24);animation:in .4s ease both;animation-delay:calc(var(--i,0)*.05s)}
+.serie-head{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:0}
+.serie-head .cover{width:44px;height:60px;font-size:20px}
+.serie-head .info h3{font-size:16px}
+.chev{flex:none;color:var(--gold);transition:transform .25s}
+.serie.open .chev{transform:rotate(90deg)}
+.serie-body{display:none;margin-top:12px;border-top:1px solid rgba(216,184,120,.16);padding-top:10px}
+.serie.open .serie-body{display:grid;gap:6px}
+.chap{display:flex;align-items:center;gap:10px;padding:7px 4px;border:0;background:none;text-align:left;width:100%;font-size:15.5px;color:var(--cream);border-radius:8px}
+.chap:active{background:rgba(216,184,120,.08)}
+.chap .st{flex:none;width:22px;text-align:center;font-size:13px}
+.chap .st.done{color:#9fd18b}.chap .st.read{color:var(--gold)}.chap .st.new{color:rgba(243,233,214,.35)}.chap .st.lock{color:rgba(243,233,214,.35)}
+.chap small{margin-left:auto;font-family:'DM Mono',monospace;font-size:10px;color:var(--dim);flex:none}
+
+/* Paysage : deux colonnes */
+@media (orientation:landscape) and (max-height:620px){
+  .top{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  .tabs{padding-top:8px;padding-bottom:8px}
+  .scroll{padding-top:calc(var(--safe-top) + 108px);padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  .list{max-width:1100px;grid-template-columns:1fr 1fr;align-items:start}
+  .intro{max-width:1100px}
+}
+@media (prefers-reduced-motion:reduce){.book,.serie{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<header class="top">
+  <div class="top-row">
+    <a class="back" href="index.html" aria-label="Retour">←</a>
+    <div class="title"><span id="t-title">Ma bibliothèque</span><small id="t-sub"></small></div>
+    <a class="trophy" href="progress.html" id="t-trophy">🏆 <span>Succès</span></a>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<main class="scroll" id="scroll">
+  <p class="intro" id="intro"></p>
+  <div class="list" id="list"></div>
+</main>
+<script src="sf-shared.js"></script>
+<script src="bibliotheque.js"></script>
+</body>
+</html>

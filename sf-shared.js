@@ -294,7 +294,7 @@ window.SFShared = (function () {
     'sf_lang_chosen', 'sf_demo_shown', 'sf_tuto_shown', 'sf_pin_setup_done',
     'sf_parent_pin', 'sf_game_immersive_hint_shown', 'sf_game_fab_hint_shown',
     'sf_rating_done', 'sf_rating_later', 'sf_rating_asks', 'sf_library_tip_dismissed', 'sf_library_view',
-    'sf_used_codes', 'sf_code_unlocks', 'sf_author_name', 'sf_author_email'
+    'sf_used_codes', 'sf_code_unlocks', 'sf_author_name', 'sf_author_email', 'sf_library'
   ];
   const ONBOARDING_HINT_KEYS = [
     'sf_lang_chosen', 'sf_demo_shown', 'sf_tuto_shown', 'sf_pin_setup_done',
@@ -451,4 +451,107 @@ window.SFHaptics = window.SFHaptics || (function () {
     portal() { if (!enabled()) return; vib([20, 60, 30, 60, 60]); },
     urgent() { if (!enabled()) return; vib([40, 50, 40, 50, 90]); }
   };
+})();
+
+// ── Registre de lecture (bibliothèque personnelle) ─────────────
+// sf_library = { [fichier]: { name, startedAt, lastAt, sceneId, sceneTitle,
+//                scenes, finished, endIds[], aside } }
+// Mis à jour par game.html ; complété à la lecture par l'historique ancien
+// (marque-pages, sauvegardes, histoires terminées, fins découvertes).
+window.SFLibrary = (function () {
+  const KEY = 'sf_library';
+  function read() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function write(lib) { try { localStorage.setItem(KEY, JSON.stringify(lib)); } catch (e) {} }
+
+  /** Met à jour l'entrée d'une histoire (crée si besoin). */
+  function touch(file, patch) {
+    if (!file) return null;
+    const lib = read();
+    const now = Date.now();
+    const e = lib[file] || { startedAt: now, scenes: 0, endIds: [], aside: false, finished: false };
+    if (patch.sceneId && patch.sceneId !== e.sceneId) e.scenes = (e.scenes || 0) + 1;
+    if (patch.endId) {
+      e.endIds = e.endIds || [];
+      if (!e.endIds.includes(patch.endId)) e.endIds.push(patch.endId);
+      e.finished = true;
+      e.replaying = false;
+    } else if (patch.sceneId && e.finished) {
+      e.replaying = true;                       // relecture d'une histoire déjà terminée
+    }
+    ['name', 'sceneId', 'sceneTitle'].forEach(k => { if (patch[k] !== undefined) e[k] = patch[k]; });
+    if (patch.restart) { e.scenes = 0; }
+    if (!patch.keepAside) e.aside = false;     // relire une histoire la remet « en cours »
+    e.lastAt = now;
+    lib[file] = e;
+    write(lib);
+    return e;
+  }
+
+  function setAside(file, aside) {
+    const lib = read();
+    if (!lib[file]) lib[file] = { startedAt: Date.now(), lastAt: Date.now(), scenes: 0, endIds: [], finished: false };
+    lib[file].aside = !!aside;
+    write(lib);
+  }
+
+  function forget(file) {
+    const lib = read(); delete lib[file]; write(lib);
+    try {
+      localStorage.removeItem('sf_save_' + String(file).replace(/[^a-z0-9]/gi, '_'));
+      const bms = JSON.parse(localStorage.getItem('sf_bookmarks') || '[]').filter(b => b.storyFile !== file);
+      localStorage.setItem('sf_bookmarks', JSON.stringify(bms));
+    } catch (e) {}
+  }
+
+  /** Vue complète : registre + historique des anciennes versions. */
+  function all() {
+    const lib = read();
+    const ensure = (file, seed) => (lib[file] = lib[file] || Object.assign({ startedAt: 0, lastAt: 0, scenes: 0, endIds: [], aside: false, finished: false }, seed));
+    try {
+      // Sauvegardes (auto ou marque-page)
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || !k.startsWith('sf_save_')) continue;
+        const d = JSON.parse(localStorage.getItem(k) || 'null');
+        if (!d || !d.storyFile) continue;
+        const e = ensure(d.storyFile, {});
+        if (!e.name && d.storyName) e.name = d.storyName;
+        if (!e.sceneTitle && d.sceneTitle) e.sceneTitle = d.sceneTitle;
+        if ((d.savedAt || 0) > (e.lastAt || 0)) e.lastAt = d.savedAt;
+        if (!e.startedAt) e.startedAt = d.savedAt || 0;
+        if (!e.scenes && Array.isArray(d.history)) e.scenes = d.history.length + 1;
+        if (d.reachedEnd) e.finished = true;
+        e.hasSave = !d.reachedEnd;
+      }
+      JSON.parse(localStorage.getItem('sf_bookmarks') || '[]').forEach(b => {
+        if (!b || !b.storyFile) return;
+        const e = ensure(b.storyFile, {});
+        if (!e.name && b.storyName) e.name = b.storyName;
+        if (!b.reachedEnd) e.hasSave = true;
+      });
+      const st = JSON.parse(localStorage.getItem('sf_player_stats') || '{}');
+      (st.finishedStories || []).forEach(f => { ensure(f, {}).finished = true; });
+      (st.endingIds || []).forEach(k => {
+        const i = String(k).lastIndexOf('#');
+        if (i < 1) return;
+        const f = k.slice(0, i), id = k.slice(i + 1);
+        const e = ensure(f, {});
+        e.finished = true;
+        if (id && !(e.endIds || []).includes(id)) (e.endIds = e.endIds || []).push(id);
+      });
+    } catch (e) {}
+    return Object.entries(lib).map(([file, e]) => Object.assign({ file }, e));
+  }
+
+  function counts() {
+    const list = all();
+    return {
+      reading: list.filter(e => (!e.finished || e.replaying) && !e.aside).length,
+      finished: list.filter(e => e.finished).length,
+      aside: list.filter(e => e.aside).length,
+      endings: list.reduce((n, e) => n + (e.endIds || []).length, 0)
+    };
+  }
+
+  return { touch, setAside, forget, all, counts, read };
 })();
