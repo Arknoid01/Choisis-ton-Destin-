@@ -181,7 +181,10 @@ body.portal-arrive #content > * { animation: portal-land 1.1s cubic-bezier(.2,.7
   #end-screen .bk-left .scene-text { text-align: justify; }
   #end-screen .bk-left .scene-text::first-letter { float: none; font-size: inherit; padding: 0; text-shadow: none; color: inherit; font-family: inherit; }
   #end-screen .end-title { margin-bottom: 12px; }
-  #end-screen .bk-right { justify-content: center; text-align: center; }
+  #end-screen .bk-right { text-align: center; }
+  /* centrage qui ne coupe pas le haut quand la page déborde */
+  #end-screen .bk-right > :first-child { margin-top: auto; }
+  #end-screen .bk-right > :last-child { margin-bottom: auto; }
   #end-screen .end-stats { margin-top: 0; }
 
   /* La barre du haut passe en surimpression (ne mange plus la hauteur) */

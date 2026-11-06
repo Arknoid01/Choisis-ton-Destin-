@@ -182,6 +182,14 @@ window.SFOnboarding = (function () {
         animation:sf-onb-fade-in .35s ease;
         padding:20px;box-sizing:border-box;overflow-y:auto;
       }
+      @media (orientation:landscape) and (max-height:620px){
+        .sf-onb-overlay{padding:10px}
+        .sf-onb-box{padding:16px 20px;max-width:620px}
+        .sf-onb-icon{font-size:22px;margin-bottom:6px}
+        .sf-onb-sub{margin-bottom:12px}
+        #sf-onb-lang .sf-onb-choices{flex-direction:row}
+        #sf-onb-lang .sf-onb-choice{flex:1;flex-direction:column;text-align:center;gap:6px;padding:10px}
+      }
       @keyframes sf-onb-fade-in{from{opacity:0}to{opacity:1}}
       @keyframes sf-onb-fade-out{from{opacity:1}to{opacity:0}}
       @keyframes sf-onb-scale-in{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}

@@ -556,6 +556,12 @@ html,body { height:100%; background:#0d0d0f; color:#e8e0d0; font-family:'Cormora
   from { opacity:0; transform:translateY(16px); }
   to   { opacity:1; transform:translateY(0); }
 }
+
+/* ── PAYSAGE (téléphone couché) : colonne élargie, plus de livres par rayon ── */
+@media (orientation: landscape) and (max-height: 620px) {
+  #content { max-width: min(94vw, 940px); padding: 12px max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)); }
+  .bookcase-row { padding-top: 44px; min-height: 220px; }
+}
 </style>
 
 <script>
