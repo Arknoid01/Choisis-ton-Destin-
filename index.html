@@ -1739,6 +1739,7 @@ function initHomeButtonEffects() {
 // PARTICLES
 // ══════════════════════════════════════════════
 function createParticles() {
+  if (document.body.classList.contains('maison-on')) return;
   const count = window.innerWidth < 480 ? 12 : 20;
   for (let i = 0; i < count; i++) {
     const p = document.createElement('div');
@@ -1789,6 +1790,8 @@ function initCanvas() {
       ctx.fill();
     });
     frame++;
+    // La Maison des Histoires recouvre ce fond : inutile de le dessiner.
+    if (document.body.classList.contains('maison-on')) return;
     requestAnimationFrame(draw);
   }
   draw();
