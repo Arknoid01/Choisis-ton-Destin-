@@ -1493,8 +1493,22 @@ async function loadExternalStory(storyFile, startScene) {
   requestAnimationFrame(() => overlay.style.opacity = '1');
 
   try {
-    const r = await fetch(storyFile);
+    // Un lien de suite suit la langue de l'histoire en cours (bug : une
+    // histoire EN/ES renvoyait vers stories/fr/…). Repli sur le lien d'origine.
+    let r = null;
+    const curFile = window._currentStoryFile
+      || new URLSearchParams(window.location.search).get('story')
+      || localStorage.getItem('sf_game_file') || '';
+    const curLang = (curFile.match(/stories\/(fr|en|es)\//) || [])[1];
+    const linkLang = (storyFile.match(/stories\/(fr|en|es)\//) || [])[1];
+    if (curLang && linkLang && curLang !== linkLang) {
+      const localized = storyFile.replace(`stories/${linkLang}/`, `stories/${curLang}/`);
+      const rl = await fetch(localized).catch(() => null);
+      if (rl && rl.ok) { r = rl; storyFile = localized; }
+    }
+    if (!r) r = await fetch(storyFile);
     if (!r.ok) throw new Error('Fichier introuvable : ' + storyFile);
+    window._currentStoryFile = storyFile;
     const newStory = await r.json();
 
     // Attendre la fin de la transition
