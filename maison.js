@@ -26,17 +26,17 @@ window.SFHaptics = window.SFHaptics || (function () {
 window.SFMaison = (function () {
   'use strict';
 
-  // ── Décors (provisoires = planche découpée ; remplacés par les images générées) ──
+  // ── Décors (générés par scripts/maison_art, sélection du 2026-11-06) ──
   const ART = {
     portrait: 'assets/maison/archiviste.webp',
     hall: {
       src: 'assets/maison/hall.webp',
       // x, y = centre de la porte ; w, h = taille, en fraction de l'image
       doors: {
-        galerie:      { x: .158, y: .57, w: .10, h: .30 },
-        bibliotheque: { x: .362, y: .57, w: .09, h: .26 },
-        bureau:       { x: .690, y: .57, w: .09, h: .26 },
-        salon:        { x: .870, y: .57, w: .09, h: .26 }
+        bibliotheque: { x: .235, y: .48, w: .08, h: .46 },
+        galerie:      { x: .507, y: .50, w: .07, h: .22 },
+        salon:        { x: .706, y: .50, w: .045, h: .40 },
+        bureau:       { x: .786, y: .48, w: .07, h: .46 }
       },
       start: .5
     },
@@ -45,11 +45,7 @@ window.SFMaison = (function () {
     bureau: 'assets/maison/bureau.webp',
     salon: 'assets/maison/salon.webp'
   };
-  const PLACEHOLDER = {
-    hall: 'assets/maison/tmp_hall.jpg', bibliotheque: 'assets/maison/tmp_bibliotheque.jpg',
-    galerie: 'assets/maison/tmp_galerie.jpg', bureau: 'assets/maison/tmp_bureau.jpg',
-    salon: 'assets/maison/tmp_salon.jpg'
-  };
+  const PLACEHOLDER = {};   // repli si un décor manque (vide : fond sombre)
 
   // Icônes dessinées (trait doré, currentColor) — cohérentes avec le décor
   const svg = d => `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
