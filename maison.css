@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════════════════════════════
    La Maison des Histoires — accueil immersif de Fableris
-   Hall en vue subjective (on regarde autour en glissant), portes
-   vers les pièces, l'Archiviste qui parle à la place des popups.
+   Une fresque peinte en 5 zones (une par onglet du bas) qui défile
+   d'une pièce à l'autre ; l'Archiviste parle à la place des popups.
    ══════════════════════════════════════════════════════════════ */
 body.maison-on #shell,
 body.maison-on .footer,
@@ -24,34 +24,23 @@ body.maison-on .version { z-index: 60; opacity: .35; }
   user-select: none; -webkit-user-select: none;
 }
 
-/* ── Vues (hall + pièces) ───────────────────────────────────── */
-.m-view {
-  position: absolute; inset: 0; opacity: 0; visibility: hidden;
-  transition: opacity .55s ease, visibility 0s linear .55s;
+/* ── Fresque (couche fixe, déplacée en JS) ─────────────────── */
+.m-fresque { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.m-fresque > img {
+  position: absolute; left: 0; top: 0; max-width: none; height: 100%;
+  will-change: transform; pointer-events: none;
 }
-.m-view.active { opacity: 1; visibility: visible; transition: opacity .55s ease; }
 
-/* Hall : panorama qu'on fait défiler du doigt */
-.m-pano {
-  position: absolute; inset: 0; overflow-x: auto; overflow-y: hidden;
-  scrollbar-width: none; overscroll-behavior: contain;
-  touch-action: pan-x; cursor: grab;
+/* ── Pages qui défilent (une par pièce, calées par scroll-snap) ── */
+.m-track {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; overscroll-behavior: contain;
+  scrollbar-width: none; touch-action: pan-x pan-y;
 }
-.m-pano::-webkit-scrollbar { display: none; }
-.m-pano.dragging { cursor: grabbing; }
-.m-stage {
-  position: relative; height: 100%;
-  aspect-ratio: var(--m-ar, 2.4);
-  min-width: 100%;
-  transform-origin: var(--m-ox, 50%) var(--m-oy, 50%);
-}
-.m-stage > img, .m-bg > img {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; pointer-events: none;
-}
-.m-bg { position: absolute; inset: -4%; transform-origin: 50% 60%; will-change: transform; }
-.m-view.active .m-bg { animation: m-drift 26s ease-in-out infinite alternate; }
-@keyframes m-drift { from { transform: scale(1) translateX(0); } to { transform: scale(1.06) translateX(-1.5%); } }
+.m-track::-webkit-scrollbar { display: none; }
+.m-track.dragging { scroll-snap-type: none; cursor: grabbing; }
+.m-view { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: center; scroll-snap-stop: always; overflow: clip; }
 
 /* Assombrir haut et bas pour lire l'interface */
 .m-shade {
@@ -73,48 +62,23 @@ body.maison-on .version { z-index: 60; opacity: .35; }
 }
 @keyframes m-dust { to { transform: translateY(-18px) translateX(10px); opacity: .3; } }
 
-/* ── Portes (zones touchables du hall) ──────────────────────── */
-.m-door {
-  position: absolute; transform: translate(-50%, -50%);
-  border: 0; background: transparent; padding: 0; cursor: pointer;
-  border-radius: 46% 46% 6px 6px / 22% 22% 6px 6px;
-}
-.m-door::after {   /* halo au survol / pendant le choix */
-  content: ''; position: absolute; inset: 0; border-radius: inherit;
-  box-shadow: 0 0 0 1px rgba(232,200,130,.0), 0 0 40px rgba(255,200,110,0);
-  transition: box-shadow .35s;
-}
-.m-door:hover::after, .m-door:focus-visible::after, .m-door.chosen::after {
-  box-shadow: 0 0 0 1px rgba(232,200,130,.55), 0 0 46px rgba(255,200,110,.45);
-}
-.m-door-label {
-  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%);
-  white-space: nowrap; pointer-events: none;
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
-  font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: .08em;
-  color: var(--m-cream); text-shadow: 0 2px 8px #000, 0 0 18px rgba(0,0,0,.9);
-}
-.m-door-label i { font-style: normal; font-size: 20px; color: var(--m-gold); filter: drop-shadow(0 0 8px rgba(255,200,110,.7)); }
-.m-door.pulse .m-door-label i { animation: m-pulse 2.2s ease-in-out infinite; }
-@keyframes m-pulse { 50% { transform: scale(1.18); filter: drop-shadow(0 0 14px rgba(255,210,130,1)); } }
-
 .m-look-hint {
-  position: absolute; left: 50%; top: calc(var(--m-safe-top) + 92px); transform: translateX(-50%);
-  font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(243,233,214,.7);
+  position: absolute; z-index: 3; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); transform: translateX(-50%);
+  font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(243,233,214,.75);
   pointer-events: none; white-space: nowrap; transition: opacity .6s;
   text-shadow: 0 2px 8px #000;
 }
-.m-look-hint.gone { opacity: 0; }
+.m-look-hint.gone, #maison.narrating .m-look-hint { opacity: 0; }
 
 /* ── Barre du haut ──────────────────────────────────────────── */
 .m-top {
   position: absolute; left: 0; right: 0; top: 0; z-index: 4;
   padding: calc(var(--m-safe-top) + 10px) 14px 0;
-  display: flex; align-items: flex-start; justify-content: space-between; pointer-events: none;
+  display: flex; align-items: flex-start; justify-content: flex-end; pointer-events: none;
 }
 .m-top > * { pointer-events: auto; }
-.m-brand { text-align: center; flex: 1; pointer-events: none; transition: opacity .4s; }
-#maison:not(.in-hall) .m-brand { opacity: 0; }
+.m-brand { text-align: center; pointer-events: none; margin-top: -48px; }
+.m-view.is-hall .m-room-sub { text-align: center; }
 .m-brand h1 {
   margin: 0; font-family: 'Cinzel', serif; font-weight: 600; font-size: 30px; letter-spacing: .14em;
   color: var(--m-gold); text-shadow: 0 2px 14px rgba(0,0,0,.9), 0 0 30px rgba(255,190,90,.25);
@@ -126,7 +90,6 @@ body.maison-on .version { z-index: 60; opacity: .35; }
   border: 1px solid rgba(216,184,120,.45); background: rgba(18,14,10,.82); color: var(--m-cream);
   font-size: 17px; cursor: pointer;
 }
-.m-icon-btn[hidden] { visibility: hidden; display: grid; }
 
 /* ── Pièces : titre + liste ────────────────────────────────── */
 .m-room-ui {
@@ -158,12 +121,9 @@ body.maison-on .version { z-index: 60; opacity: .35; }
   background: linear-gradient(90deg, rgba(22,16,10,.94), rgba(22,16,10,.8));
   border: 1px solid rgba(216,184,120,.28); color: var(--m-cream);
   font-family: inherit; font-size: 17px;
-  transition: border-color .2s, transform .15s, background .2s;
-  opacity: 0; transform: translateY(10px);
+  transition: border-color .2s, background .2s;
 }
-.m-view.active .m-item { animation: m-item-in .45s ease forwards; animation-delay: calc(.12s + var(--i, 0) * .06s); }
-@keyframes m-item-in { to { opacity: 1; transform: none; } }
-.m-item:active { transform: scale(.985); }
+.m-item:active { border-color: var(--m-gold); background: linear-gradient(90deg, rgba(70,50,26,.95), rgba(30,22,14,.85)); }
 .m-item:hover, .m-item:focus-visible { border-color: rgba(216,184,120,.7); background: linear-gradient(90deg, rgba(48,34,18,.92), rgba(22,16,10,.7)); }
 .m-item .ic {
   flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
@@ -217,9 +177,6 @@ body.maison-on .version { z-index: 60; opacity: .35; }
   font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: .04em;
 }
 .m-choice.primary { background: linear-gradient(135deg, rgba(216,184,120,.38), rgba(216,184,120,.14)); border-color: var(--m-gold); }
-.m-narrator-toggle {
-  position: absolute; z-index: 5; right: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 72px);
-}
 
 /* ── Navigation basse ──────────────────────────────────────── */
 .m-nav {
@@ -236,34 +193,9 @@ body.maison-on .version { z-index: 60; opacity: .35; }
 }
 .m-nav button i { font-style: normal; font-size: 18px; }
 .m-nav button.active { color: var(--m-gold); }
-
-/* ── Déplacement subjectif : on avance vers la porte ───────── */
-.m-veil {
-  position: absolute; inset: 0; z-index: 8; pointer-events: none; opacity: 0;
-  background: radial-gradient(circle at var(--m-vx, 50%) var(--m-vy, 50%), rgba(255,226,160,.95) 0%, rgba(150,100,45,.75) 14%, #0b0907 62%);
-}
-#maison.walking .m-view.leaving .m-stage,
-#maison.walking .m-view.leaving .m-bg { animation: m-walk .9s cubic-bezier(.55,0,.25,1) forwards; }
-#maison.walking .m-view.leaving .m-room-ui,
-#maison.walking .m-view.leaving .m-door-label,
-#maison.walking .m-narrator { opacity: 0; transition: opacity .25s; }
-#maison.walking .m-veil { animation: m-veil 1.05s ease forwards; }
-@keyframes m-walk {
-  0%   { transform: scale(1); filter: blur(0) brightness(1); }
-  55%  { transform: scale(1.7); filter: blur(2px) brightness(1.15); }
-  100% { transform: scale(3.3); filter: blur(7px) brightness(1.5); }
-}
-@keyframes m-veil { 0%, 35% { opacity: 0; } 75% { opacity: 1; } 100% { opacity: 1; } }
-.m-view.arriving .m-bg, .m-view.arriving .m-stage { animation: m-arrive .9s cubic-bezier(.2,.7,.2,1) both !important; }
-@keyframes m-arrive { from { transform: scale(1.22); filter: blur(6px) brightness(1.4); } to { transform: scale(1); filter: none; } }
-#maison.arrived .m-veil { animation: m-veil-out .7s ease forwards; }
-@keyframes m-veil-out { from { opacity: 1; } to { opacity: 0; } }
-/* Retour au hall : on recule */
-#maison.backing .m-view.leaving .m-bg { animation: m-back .6s ease-in forwards; }
-#maison.backing .m-view.leaving .m-room-ui { opacity: 0; transition: opacity .2s; }
-#maison.backing .m-narrator { opacity: 0; }
-#maison.backing .m-veil { background: #0b0907; animation: m-veil .6s ease forwards; }
-@keyframes m-back { to { transform: scale(.82); filter: blur(4px) brightness(.5); opacity: 0; } }
+.m-nav button.active i { filter: drop-shadow(0 0 8px rgba(255,200,110,.6)); }
+.m-nav.pulse button:not(.active) i { animation: m-pulse 2.2s ease-in-out infinite; }
+@keyframes m-pulse { 50% { transform: scale(1.18); color: var(--m-gold); } }
 
 @media (min-width: 700px) {
   .m-room-ui { max-width: 560px; margin: 0 auto; left: 0; right: 0; }
@@ -277,61 +209,76 @@ body.maison-on .version { z-index: 60; opacity: .35; }
   #maison *, #maison *::before, #maison *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 body.no-anim #maison *, body.no-anim #maison *::before { animation: none !important; }
-body.no-anim #maison .m-item { opacity: 1; transform: none; }
-
-/* ══════════════════════════════════════════════════════════════
-   PAYSAGE (téléphone couché) : rail de navigation à gauche,
-   liste de la pièce à gauche, l'Archiviste en bas à droite.
-   ══════════════════════════════════════════════════════════════ */
-@media (orientation: landscape) and (max-height: 620px) {
-  #maison { --m-rail: calc(72px + env(safe-area-inset-left, 0px)); }
-  .m-nav {
-    top: 0; bottom: 0; right: auto; width: var(--m-rail);
-    flex-direction: column; justify-content: center; gap: 6px;
-    padding: 10px 4px 10px env(safe-area-inset-left, 0px);
-    background: linear-gradient(90deg, rgba(8,6,4,.97), rgba(8,6,4,.82));
-    border-top: 0; border-right: 1px solid rgba(216,184,120,.22);
-  }
-  .m-nav button { flex: 0 0 auto; padding: 6px 0; }
-  .m-top { padding: calc(var(--m-safe-top) + 8px) 14px 0 calc(var(--m-rail) + 10px); }
-  .m-brand h1 { font-size: 22px; }
-  .m-brand h1::before { font-size: 12px; }
-  .m-brand p { font-size: 13px; }
-  .m-look-hint { top: calc(var(--m-safe-top) + 70px); left: calc(50% + var(--m-rail) / 2); }
-  .m-home { display: none !important; }       /* le rail suffit */
-  /* Noms des portes dans l'encadrement (au-dessus, ils heurtaient le titre) */
-  .m-door-label { bottom: auto; top: 14%; font-size: 11px; }
-  .m-door-label i { font-size: 17px; }
-  .m-look-hint { display: none; }
-  .m-icon-btn { width: 36px; height: 36px; }
-
-  .m-narrator {
-    left: auto; right: max(12px, env(safe-area-inset-right, 0px)); bottom: 12px;
-    width: min(46%, 520px); min-height: 96px; padding: 12px 14px 12px 92px;
-  }
-  .m-portrait { width: 92px; height: 116px; }
-  .m-narrator p { font-size: 15px; }
-
-  .m-room-ui {
-    padding: calc(var(--m-safe-top) + 12px) 12px 12px calc(var(--m-rail) + 14px);
-    width: 54%; max-width: 560px; margin: 0;
-  }
-  .m-plaque { font-size: 17px; padding: 6px 14px 6px 8px; }
-  .m-plaque i { width: 28px; height: 28px; font-size: 15px; }
-  .m-room-sub { font-size: 14px; margin-top: 6px; }
-  .m-items, #maison.narrating .m-items {
-    margin: 12px 0 0; max-height: none; flex: 1 1 auto; min-height: 0; align-content: start;
-  }
-  .m-item { padding: 9px 12px; font-size: 16px; }
-  .m-item .ic { width: 30px; height: 30px; font-size: 14px; }
-  .m-item small { font-size: 12.5px; }
-  /* Ombre côté gauche pour lire la liste sur le décor */
-  .m-view:not([data-room="hall"]) .m-shade {
-    background:
-      linear-gradient(90deg, rgba(8,6,4,.88) 0%, rgba(8,6,4,.55) 45%, rgba(8,6,4,0) 70%),
-      linear-gradient(0deg, rgba(8,6,4,.6) 0%, rgba(8,6,4,0) 40%);
-  }
-}
 
 /* Sortie vers une autre page : la maison s'estompe */
 #maison.leaving-page { opacity: 0; transform: scale(1.03); transition: opacity .18s ease, transform .18s ease; }
+
+/* ══════════════════════════════════════════════════════════════
+   TRANSITIONS PILOTÉES PAR LE DÉFILEMENT (compositeur, suit le doigt)
+   Uniquement si le WebView les comprend ; sinon repli JS (fresque) et
+   pas d'effet de fondu (le contenu reste simplement visible).
+   ══════════════════════════════════════════════════════════════ */
+.m-pass { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; }
+.m-nav-ind { display: none; }
+#maison.m-scrolling .m-dust { animation-play-state: paused; }
+
+@supports (animation-timeline: --a) and (timeline-scope: --a) {
+  #maison { timeline-scope: --m-track; }
+  .m-track { scroll-timeline: --m-track x; }
+
+  /* Fresque : du centre de la 1re zone au centre de la dernière */
+  #maison.m-tl .m-fresque > img {
+    animation: m-fresque linear both; animation-timeline: --m-track;
+  }
+  @keyframes m-fresque {
+    from { transform: translate3d(var(--m-f0), 0, 0); }
+    to   { transform: translate3d(var(--m-f1), 0, 0); }
+  }
+
+  /* Entre deux pièces : on « passe derrière le pilier » (bords assombris) */
+  .m-pass {
+    background:
+      radial-gradient(ellipse 75% 60% at 50% 45%, rgba(8,6,4,0) 35%, rgba(8,6,4,.75) 100%),
+      linear-gradient(90deg, rgba(8,6,4,.35), rgba(8,6,4,0) 30%, rgba(8,6,4,0) 70%, rgba(8,6,4,.35));
+    animation: m-pass linear both; animation-timeline: --m-track;
+  }
+  @keyframes m-pass {
+    0%, 25%, 50%, 75%, 100% { opacity: 0; }
+    12.5%, 37.5%, 62.5%, 87.5% { opacity: 1; }
+  }
+
+  /* Contenu de chaque pièce : chaque tuile est animée séparément (position +
+     transparence d'une image déjà dessinée = travail du compositeur seul).
+     Pas de fondu sur le bloc entier ni de zoom : ça forçait le téléphone à
+     redessiner toute la pièce à chaque image. Décalage par tuile = cascade. */
+  .m-view { view-timeline: --m-page x; }
+  .m-item, .m-plaque, .m-brand, .m-room-sub {
+    animation: m-tile linear both; animation-timeline: --m-page; animation-range: cover 0% cover 100%;
+    --m-push: calc(26% + var(--i, 0) * 7%);
+  }
+  .m-plaque, .m-brand { --m-push: 42%; }
+  .m-room-sub { --m-push: 34%; }
+  @keyframes m-tile {
+    0%   { opacity: 0; transform: translate3d(var(--m-push), 0, 0); }
+    30%  { opacity: 0; }
+    50%  { opacity: 1; transform: translate3d(0, 0, 0); }
+    70%  { opacity: 0; }
+    100% { opacity: 0; transform: translate3d(calc(-1 * var(--m-push)), 0, 0); }
+  }
+
+  /* Trait doré sous les onglets, qui suit le doigt */
+  .m-nav-ind {
+    display: block; position: absolute; top: 0; left: 0; width: 20%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--m-gold), transparent);
+    box-shadow: 0 0 12px rgba(255,200,110,.7);
+    animation: m-ind linear both; animation-timeline: --m-track;
+  }
+  @keyframes m-ind { from { transform: translateX(0); } to { transform: translateX(400%); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-item, .m-plaque, .m-brand, .m-room-sub, .m-pass { animation: none !important; }
+  .m-nav-ind { display: none !important; }
+}
+body.no-anim .m-nav-ind { display: none !important; }
+body.no-anim #maison .m-item, body.no-anim #maison .m-plaque, body.no-anim #maison .m-brand, body.no-anim #maison .m-room-sub { opacity: 1; transform: none; }
+body.no-anim #maison .m-pass { opacity: 0; }

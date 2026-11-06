@@ -1,7 +1,8 @@
 /* ══════════════════════════════════════════════════════════════
    La Maison des Histoires — accueil immersif (index.html)
-   - Hall en vue subjective : on glisse pour regarder, on touche une porte,
-     la caméra avance vers elle (zoom + flou + vibration) puis la pièce apparaît.
+   - Une seule fresque peinte (Galerie · Bibliothèque · Hall · Bureau · Salon) :
+     chaque onglet du bas = une zone de l'image ; on glisse le doigt ou on touche
+     un onglet, et le décor défile jusqu'à la pièce voulue. Portrait uniquement.
    - L'Archiviste remplace les popups d'accueil (langue, démo, astuces) :
      il parle dans une boîte de dialogue, on touche pour continuer.
    - Les pièces réutilisent les fonctions existantes de l'accueil
@@ -12,26 +13,12 @@
 window.SFMaison = (function () {
   'use strict';
 
-  // ── Décors (générés par scripts/maison_art, sélection du 2026-11-06) ──
+  // ── Décor : fresque à l'huile (maison_3d.py → gen_huile.py, 2026-11-06) ──
+  // 5 zones de même largeur, dans l'ordre de ROOM_ORDER.
   const ART = {
     portrait: 'assets/maison/archiviste.webp',
-    hall: {
-      src: 'assets/maison/hall.webp',
-      // x, y = centre de la porte ; w, h = taille, en fraction de l'image
-      doors: {
-        bibliotheque: { x: .235, y: .48, w: .08, h: .46 },
-        galerie:      { x: .507, y: .50, w: .07, h: .22 },
-        salon:        { x: .706, y: .50, w: .045, h: .40 },
-        bureau:       { x: .786, y: .48, w: .07, h: .46 }
-      },
-      start: .5
-    },
-    bibliotheque: 'assets/maison/bibliotheque.webp',
-    galerie: 'assets/maison/galerie.webp',
-    bureau: 'assets/maison/bureau.webp',
-    salon: 'assets/maison/salon.webp'
+    fresque: 'assets/maison/fresque.webp'
   };
-  const PLACEHOLDER = {};   // repli si un décor manque (vide : fond sombre)
 
   // Icônes dessinées (trait doré, currentColor) — cohérentes avec le décor
   const svg = d => `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -47,11 +34,12 @@ window.SFMaison = (function () {
   const TXT = {
     fr: {
       tagline: 'La Maison des Histoires',
-      lookHint: '← Glisse pour regarder autour →',
+      lookHint: '← Glisse pour changer de pièce →',
       archivist: "L'Archiviste",
       rooms: { hall: 'Hall', bibliotheque: 'Bibliothèque', galerie: 'Galerie des Mondes', bureau: 'Bureau', salon: 'Salon des Voyageurs' },
       navShort: { hall: 'Hall', bibliotheque: 'Biblio', galerie: 'Galerie', bureau: 'Bureau', salon: 'Salon' },
       subs: {
+        hall: 'Où allons-nous aujourd\'hui ?',
         bibliotheque: 'Tes lectures, tes fins, ton chemin.',
         galerie: 'Chaque portail ouvre un univers.',
         bureau: 'Ton journal et les réglages de ton voyage.',
@@ -68,7 +56,7 @@ window.SFMaison = (function () {
       intro: [
         'Bienvenue dans la Maison des Histoires. Je suis l\'Archiviste, le gardien de ces lieux.',
         'Ici, chaque livre est un monde dont tu es le héros. Tes choix décident de la suite… et de la fin.',
-        'Glisse le doigt pour regarder autour de toi. Chaque porte ouvre une pièce : la Galerie des Mondes, la Bibliothèque, le Bureau et le Salon.',
+        'Glisse le doigt sur le côté, ou touche les onglets en bas, pour passer d\'une pièce à l\'autre : la Galerie des Mondes, la Bibliothèque, le Bureau et le Salon.',
         'Pendant une lecture, touche le point doré en haut de l\'écran pour ouvrir le menu, et le marque-page 🔖 pour garder ta place.',
         'Veux-tu commencer par une histoire courte ? Un quart d\'heure à peine, et elle t\'est offerte.'
       ],
@@ -104,11 +92,12 @@ window.SFMaison = (function () {
     },
     en: {
       tagline: 'The House of Stories',
-      lookHint: '← Swipe to look around →',
+      lookHint: '← Swipe to change room →',
       archivist: 'The Archivist',
       rooms: { hall: 'Hall', bibliotheque: 'Library', galerie: 'Gallery of Worlds', bureau: 'Study', salon: 'Travellers\' Lounge' },
       navShort: { hall: 'Hall', bibliotheque: 'Library', galerie: 'Gallery', bureau: 'Study', salon: 'Lounge' },
       subs: {
+        hall: 'Where shall we go today?',
         bibliotheque: 'Your reads, your endings, your path.',
         galerie: 'Every portal opens a universe.',
         bureau: 'Your journal and your journey\'s settings.',
@@ -125,7 +114,7 @@ window.SFMaison = (function () {
       intro: [
         'Welcome to the House of Stories. I am the Archivist, keeper of this place.',
         'Here, every book is a world where you are the hero. Your choices decide what comes next… and how it ends.',
-        'Swipe to look around. Each door opens a room: the Gallery of Worlds, the Library, the Study and the Lounge.',
+        'Swipe sideways, or tap the tabs at the bottom, to move from room to room: the Gallery of Worlds, the Library, the Study and the Lounge.',
         'While reading, tap the golden dot at the top of the screen to open the menu, and the 🔖 bookmark to keep your place.',
         'Shall we begin with a short story? Barely fifteen minutes, and it is on the house.'
       ],
@@ -161,11 +150,12 @@ window.SFMaison = (function () {
     },
     es: {
       tagline: 'La Casa de las Historias',
-      lookHint: '← Desliza para mirar alrededor →',
+      lookHint: '← Desliza para cambiar de sala →',
       archivist: 'El Archivero',
       rooms: { hall: 'Vestíbulo', bibliotheque: 'Biblioteca', galerie: 'Galería de los Mundos', bureau: 'Despacho', salon: 'Salón de los Viajeros' },
       navShort: { hall: 'Vestíbulo', bibliotheque: 'Biblioteca', galerie: 'Galería', bureau: 'Despacho', salon: 'Salón' },
       subs: {
+        hall: '¿Adónde vamos hoy?',
         bibliotheque: 'Tus lecturas, tus finales, tu camino.',
         galerie: 'Cada portal abre un universo.',
         bureau: 'Tu diario y los ajustes de tu viaje.',
@@ -182,7 +172,7 @@ window.SFMaison = (function () {
       intro: [
         'Bienvenido a la Casa de las Historias. Soy el Archivero, guardián de este lugar.',
         'Aquí, cada libro es un mundo en el que tú eres el héroe. Tus decisiones deciden lo que sigue… y el final.',
-        'Desliza el dedo para mirar alrededor. Cada puerta abre una sala: la Galería de los Mundos, la Biblioteca, el Despacho y el Salón.',
+        'Desliza el dedo hacia un lado, o toca las pestañas de abajo, para pasar de una sala a otra: la Galería de los Mundos, la Biblioteca, el Despacho y el Salón.',
         'Durante la lectura, toca el punto dorado arriba para abrir el menú, y el marcapáginas 🔖 para guardar tu lugar.',
         '¿Empezamos con una historia corta? Apenas un cuarto de hora, y es un regalo de la casa.'
       ],
@@ -225,7 +215,7 @@ window.SFMaison = (function () {
 
   // ── État ───────────────────────────────────────────────────
   let root, current = 'hall', busy = false, lineQueue = [], typing = null, onLinesDone = null;
-  const ROOM_ORDER = ['hall', 'galerie', 'bibliotheque', 'bureau', 'salon'];
+  const ROOM_ORDER = ['galerie', 'bibliotheque', 'hall', 'bureau', 'salon'];   // de gauche à droite dans la fresque
 
   function lang() {
     const l = (typeof currentLang === 'string' && currentLang) || localStorage.getItem('sf_lang') || 'fr';
@@ -256,15 +246,6 @@ window.SFMaison = (function () {
   function starterTitle() { return window.SFShared?.getStarterTitle?.(lang()) || ''; }
   function starterUrl() { return window.SFShared?.getStarterGameUrl?.(lang()) || 'stories.html'; }
 
-  // Charge l'image définitive, sinon le provisoire.
-  function artImg(key, src) {
-    const img = new Image();
-    img.alt = ''; img.decoding = 'async'; img.draggable = false;
-    img.onerror = () => { if (PLACEHOLDER[key] && img.dataset.fb !== '1') { img.dataset.fb = '1'; img.src = PLACEHOLDER[key]; } };
-    img.src = src;
-    return img;
-  }
-
   // ── Actions des pièces ─────────────────────────────────────
   function goPage(url) {
     try { sessionStorage.setItem('sf_maison_room', current); } catch (e) {}
@@ -277,10 +258,14 @@ window.SFMaison = (function () {
   function roomItems(room) {
     const it = T().items, out = [];
     const add = (key, ic, action, opts = {}) => out.push({ key, ic, action, ...opts });
-    if (room === 'bibliotheque') {
+    if (room === 'hall') {
       const bm = lastBookmark();
       if (bm) add('resume', '▶', () => goPage('game.html?story=' + encodeURIComponent(bm.storyFile)), { vars: { story: bm.storyName || '…' }, featured: true });
-      if (!bm && window.SFShared?.shouldShowStarterHint?.()) add('starter', '✦', () => goPage(starterUrl()), { vars: { story: starterTitle() }, tag: T().tagNew });
+      if (!bm && window.SFShared?.shouldShowStarterHint?.()) add('starter', '✦', () => goPage(starterUrl()), { vars: { story: starterTitle() }, tag: T().tagNew, featured: true });
+      add('library', '📚', () => goPage('stories.html'), { featured: !bm && !window.SFShared?.shouldShowStarterHint?.() });
+    } else if (room === 'bibliotheque') {
+      const bm = lastBookmark();
+      if (bm) add('resume', '▶', () => goPage('game.html?story=' + encodeURIComponent(bm.storyFile)), { vars: { story: bm.storyName || '…' }, featured: true });
       const c = window.SFLibrary ? SFLibrary.counts() : { reading: 0, finished: 0, aside: 0, endings: 0 };
       add('reading', '📖', () => goPage('bibliotheque.html#reading'), { tag: c.reading ? String(c.reading) : '' });
       add('finished', '✓', () => goPage('bibliotheque.html#finished'), { tag: c.finished ? String(c.finished) : '' });
@@ -310,27 +295,27 @@ window.SFMaison = (function () {
   }
 
   // ── Construction ───────────────────────────────────────────
+  // Une couche fixe porte la fresque (déplacée en JS selon le défilement) ;
+  // par-dessus, un conteneur qui défile horizontalement, une page par pièce
+  // (scroll-snap natif : le doigt glisse, la page se cale).
   function build() {
     root = document.createElement('div');
     root.id = 'maison';
     root.innerHTML = `
-      <section class="m-view active" data-room="hall">
-        <div class="m-pano"><div class="m-stage"></div></div>
-        <div class="m-shade"></div><div class="m-dust"></div>
-        <div class="m-look-hint"></div>
-      </section>
-      ${['bibliotheque', 'galerie', 'bureau', 'salon'].map(r => `
-      <section class="m-view" data-room="${r}">
-        <div class="m-bg"></div><div class="m-shade"></div><div class="m-dust"></div>
-        <div class="m-room-ui">
-          <div class="m-plaque"><i>${ICONS[r]}</i><span class="m-room-title"></span></div>
-          <p class="m-room-sub"></p>
-          <div class="m-items"></div>
-        </div>
-      </section>`).join('')}
+      <div class="m-fresque"></div>
+      <div class="m-shade"></div><div class="m-pass"></div><div class="m-dust"></div>
+      <div class="m-track">
+        ${ROOM_ORDER.map(r => `
+        <section class="m-view${r === 'hall' ? ' is-hall' : ''}" data-room="${r}">
+          <div class="m-room-ui">
+            ${r === 'hall' ? '<div class="m-brand"><h1>FABLERIS</h1><p class="m-tagline"></p></div>' : `<div class="m-plaque"><i>${ICONS[r]}</i><span class="m-room-title"></span></div>`}
+            <p class="m-room-sub"></p>
+            <div class="m-items"></div>
+          </div>
+        </section>`).join('')}
+      </div>
+      <div class="m-look-hint"></div>
       <header class="m-top">
-        <button class="m-icon-btn m-home" type="button" aria-label="Hall" hidden>⌂</button>
-        <div class="m-brand"><h1>FABLERIS</h1><p class="m-tagline"></p></div>
         <button class="m-icon-btn m-settings" type="button" aria-label="Options">⚙</button>
       </header>
       <div class="m-narrator hidden" role="status" aria-live="polite">
@@ -338,36 +323,16 @@ window.SFMaison = (function () {
         <b class="m-name"></b><p class="m-line"></p>
         <div class="m-choices"></div><span class="m-next">▼</span>
       </div>
-      <nav class="m-nav">${ROOM_ORDER.map(r => `<button type="button" data-room="${r}"><i>${ICONS[r]}</i><span></span></button>`).join('')}</nav>
-      <div class="m-veil"></div>`;
+      <nav class="m-nav"><span class="m-nav-ind"></span>${ROOM_ORDER.map(r => `<button type="button" data-room="${r}"><i>${ICONS[r]}</i><span></span></button>`).join('')}</nav>`;
     document.body.appendChild(root);
     document.body.classList.add('maison-on');
 
-    // Hall
-    const stage = root.querySelector('.m-stage');
-    const hallImg = artImg('hall', ART.hall.src);
-    const onHall = () => {
-      stage.style.setProperty('--m-ar', (hallImg.naturalWidth / hallImg.naturalHeight).toFixed(4));
-      centerPano();
-    };
-    hallImg.addEventListener('load', onHall);
-    if (hallImg.complete && hallImg.naturalWidth) onHall();
-    // Le WebView calcule la largeur du panorama tard : on recentre dès qu'elle change
-    // (tant que le joueur n'a pas encore regardé autour de lui).
-    if (window.ResizeObserver) new ResizeObserver(() => { if (!panTouched) centerPano(); }).observe(stage);
-    stage.appendChild(hallImg);
-    Object.entries(ART.hall.doors).forEach(([room, d]) => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'm-door'; b.dataset.room = room;
-      b.style.cssText = `left:${d.x * 100}%;top:${d.y * 100}%;width:${d.w * 100}%;height:${d.h * 100}%`;
-      b.innerHTML = `<span class="m-door-label"><i>${ICONS[room]}</i><span></span></span>`;
-      b.addEventListener('click', e => { if (!panMoved) go(room, b); });
-      stage.appendChild(b);
-    });
-    // Pièces
-    ['bibliotheque', 'galerie', 'bureau', 'salon'].forEach(r => {
-      root.querySelector(`.m-view[data-room="${r}"] .m-bg`).appendChild(artImg(r, ART[r]));
-    });
+    fresqueImg = new Image();
+    fresqueImg.alt = ''; fresqueImg.decoding = 'async'; fresqueImg.draggable = false;
+    fresqueImg.addEventListener('load', layout);
+    fresqueImg.src = ART.fresque;
+    root.querySelector('.m-fresque').appendChild(fresqueImg);
+
     const portrait = root.querySelector('.m-portrait');
     const p = new Image();
     p.onload = () => portrait.style.setProperty('--m-portrait', `url("${ART.portrait}")`);
@@ -375,15 +340,22 @@ window.SFMaison = (function () {
     p.src = ART.portrait;
 
     // Événements
+    track = root.querySelector('.m-track');
+    track.addEventListener('scroll', onScroll, { passive: true });
+    track.addEventListener('scrollend', onSettle);
+    window.addEventListener('resize', () => { layout(); snapTo(current, false); });
+    if (window.ResizeObserver) new ResizeObserver(() => { layout(); if (!userScrolled) snapTo(current, false); }).observe(root);
+    initMouseDrag();
     root.querySelectorAll('.m-nav button').forEach(b => b.addEventListener('click', () => go(b.dataset.room)));
-    root.querySelector('.m-home').addEventListener('click', () => go('hall'));
     root.querySelector('.m-settings').addEventListener('click', () => call(() => openOptions()));
     root.querySelector('.m-narrator').addEventListener('click', e => { if (!e.target.closest('.m-choice')) advance(); });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && current !== 'hall' && !document.querySelector('#options-panel.open, #submit-overlay.open')) go('hall');
+      if (document.querySelector('#options-panel.open, #submit-overlay.open')) return;
+      const i = ROOM_ORDER.indexOf(current);
+      if (e.key === 'ArrowLeft' && i > 0) go(ROOM_ORDER[i - 1]);
+      else if (e.key === 'ArrowRight' && i < ROOM_ORDER.length - 1) go(ROOM_ORDER[i + 1]);
+      else if (e.key === 'Escape' && current !== 'hall') go('hall');
     });
-    initPanDrag();
-    window.addEventListener('popstate', () => { if (current !== 'hall') go('hall', null, { fromPop: true }); });
     // Bouton retour Android : fermer un panneau ouvert, sinon revenir au hall
     window.SFBackHandler = () => {
       const open = document.querySelector('#options-panel.open, #submit-overlay.open, #mp-beta-overlay.open');
@@ -392,43 +364,89 @@ window.SFMaison = (function () {
         const el = document.getElementById(id);
         if (el && el.style.display && el.style.display !== 'none') { el.style.display = 'none'; return true; }
       }
-      if (current !== 'hall') { go('hall', null, { fromPop: true }); return true; }
+      if (current !== 'hall') { go('hall'); return true; }
       return false;
     };
     applyTexts();
+    layout();
   }
 
-  // Défilement à la souris (au doigt, c'est le scroll natif)
-  let panMoved = false, panTouched = false;
-  function initPanDrag() {
-    const pano = root.querySelector('.m-pano');
-    let down = false, sx = 0, sl = 0;
-    pano.addEventListener('touchstart', () => { panTouched = true; }, { passive: true });
-    pano.addEventListener('pointerdown', e => {
-      panMoved = false; panTouched = true;
-      if (e.pointerType !== 'mouse') return;
-      down = true; sx = e.clientX; sl = pano.scrollLeft; pano.classList.add('dragging');
-    });
-    window.addEventListener('pointermove', e => {
-      if (!down) return;
-      const dx = e.clientX - sx;
-      if (Math.abs(dx) > 5) panMoved = true;
-      pano.scrollLeft = sl - dx;
-    });
-    window.addEventListener('pointerup', () => { down = false; pano.classList.remove('dragging'); setTimeout(() => { panMoved = false; }, 0); });
-    pano.addEventListener('scroll', () => {
-      const hint = root.querySelector('.m-look-hint');
-      if (hint && Math.abs(pano.scrollLeft - pano._start) > 30) { hint.classList.add('gone'); localStorage.setItem('sf_maison_looked', '1'); }
-    }, { passive: true });
+  // ── Fresque : quelle partie de l'image montrer ─────────────
+  // Hauteur de l'image = hauteur de l'écran ; une zone fait donc zw = largeur/5.
+  // Pour la position de défilement s (en pages), on centre le point (s + ½)·zw
+  // de la fresque au milieu de l'écran → chaque page montre le centre de sa zone,
+  // et entre deux pages le décor glisse d'une zone à l'autre.
+  // Fluidité : si le WebView sait animer selon le défilement (CSS animation-timeline,
+  // Chrome/WebView ≥ 115), la fresque et les transitions sont calculées par le
+  // compositeur, au même rythme que le doigt. Sinon (ou écran plus large qu'une
+  // zone, où il faut borner), repli en JS synchronisé sur requestAnimationFrame.
+  const SCROLL_TL = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: --a') && CSS.supports('timeline-scope: --a'));
+  let fresqueImg, track, zw = 0, fw = 0, userScrolled = false, jsFresque = !SCROLL_TL, rafPending = false;
+  function layout() {
+    if (!fresqueImg || !fresqueImg.naturalWidth) return;
+    const h = root.clientHeight, vw = track.clientWidth || root.clientWidth;
+    fw = h * fresqueImg.naturalWidth / fresqueImg.naturalHeight;
+    zw = fw / ROOM_ORDER.length;
+    fresqueImg.style.width = fw + 'px';
+    fresqueImg.style.height = h + 'px';
+    // Début et fin du trajet : centre de la 1re zone → centre de la dernière
+    const n = ROOM_ORDER.length;
+    root.style.setProperty('--m-f0', (-(0.5 * zw - vw / 2)) + 'px');
+    root.style.setProperty('--m-f1', (-((n - 0.5) * zw - vw / 2)) + 'px');
+    jsFresque = !SCROLL_TL || zw < vw || animOff();    // animations coupées : la fresque doit quand même suivre
+    root.classList.toggle('m-tl', !jsFresque);
+    if (jsFresque) paintFresque(); else fresqueImg.style.transform = '';
   }
-  function centerPano(tries = 0) {
-    const pano = root.querySelector('.m-pano');
-    const room = pano.scrollWidth - pano.clientWidth;
-    if (room < 20 && tries < 30) { requestAnimationFrame(() => centerPano(tries + 1)); return; }
-    pano.scrollLeft = room * ART.hall.start;
-    pano._start = pano.scrollLeft;
-    const hint = root.querySelector('.m-look-hint');
-    hint.classList.toggle('gone', room < 20 || !!localStorage.getItem('sf_maison_looked'));
+  function paintFresque() {
+    rafPending = false;
+    if (!zw) return;
+    const vw = track.clientWidth || 1, sp = track.scrollLeft / vw;
+    const off = Math.max(0, Math.min(fw - vw, (sp + 0.5) * zw - vw / 2));
+    fresqueImg.style.transform = `translate3d(${-off}px,0,0)`;
+  }
+  // Pendant le glissement : seulement l'onglet allumé (léger). Le reste
+  // (liste rafraîchie, Archiviste, vibration) attend que la page soit posée.
+  let settleTimer = null, lastScrollAt = 0;
+  function onScroll() {
+    if (jsFresque && !rafPending) { rafPending = true; requestAnimationFrame(paintFresque); }
+    const vw = track.clientWidth || 1;
+    const room = ROOM_ORDER[Math.max(0, Math.min(ROOM_ORDER.length - 1, Math.round(track.scrollLeft / vw)))];
+    if (!busy) {
+      if (room !== shownRoom) { shownRoom = room; updateNav(room); }
+      if (!scrolling) { scrolling = true; root.classList.add('m-scrolling'); if (!introRunning) hideNarrator(); }
+      clearTimeout(settleTimer);
+      if (!('onscrollend' in window)) settleTimer = setTimeout(onSettle, 140);
+    }
+    if (userScrolled && !hintGone) { hintGone = true; root.querySelector('.m-look-hint').classList.add('gone'); localStorage.setItem('sf_maison_looked', '1'); }
+  }
+  let scrolling = false, shownRoom = 'hall', hintGone = false;
+  function onSettle() {
+    if (busy) return;
+    const vw = track.clientWidth || 1, sp = track.scrollLeft / vw;
+    if (Math.abs(sp - Math.round(sp)) > 0.02) return;      // pas encore calé
+    scrolling = false; root.classList.remove('m-scrolling');
+    const room = ROOM_ORDER[Math.round(sp)];
+    if (room !== current) arrive(room);
+  }
+  function snapTo(room, smooth) {
+    const i = ROOM_ORDER.indexOf(room);
+    track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !animOff() ? 'smooth' : 'auto' });
+  }
+  // Glisser à la souris (au doigt, c'est le défilement natif)
+  function initMouseDrag() {
+    let down = false, sx = 0, sl = 0;
+    track.addEventListener('touchstart', () => { userScrolled = true; }, { passive: true });
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.target.closest('button, a, .m-items')) return;
+      down = true; sx = e.clientX; sl = track.scrollLeft; userScrolled = true;
+      track.classList.add('dragging');
+    });
+    window.addEventListener('pointermove', e => { if (down) track.scrollLeft = sl - (e.clientX - sx); });
+    window.addEventListener('pointerup', () => {
+      if (!down) return;
+      down = false; track.classList.remove('dragging');
+      snapTo(ROOM_ORDER[Math.round(track.scrollLeft / track.clientWidth)], true);
+    });
   }
 
   function applyTexts() {
@@ -437,22 +455,26 @@ window.SFMaison = (function () {
     root.querySelector('.m-tagline').textContent = t.tagline;
     root.querySelector('.m-look-hint').textContent = t.lookHint;
     root.querySelector('.m-name').textContent = t.archivist;
-    root.querySelectorAll('.m-door').forEach(b => { b.querySelector('.m-door-label span').textContent = t.rooms[b.dataset.room]; b.setAttribute('aria-label', t.rooms[b.dataset.room]); });
-    root.querySelectorAll('.m-nav button').forEach(b => { b.querySelector('span').textContent = t.navShort[b.dataset.room]; });
-    ['bibliotheque', 'galerie', 'bureau', 'salon'].forEach(r => {
+    root.querySelectorAll('.m-nav button').forEach(b => { b.querySelector('span').textContent = t.navShort[b.dataset.room]; b.setAttribute('aria-label', t.rooms[b.dataset.room]); });
+    ROOM_ORDER.forEach(r => {
       const v = root.querySelector(`.m-view[data-room="${r}"]`);
-      v.querySelector('.m-room-title').textContent = t.rooms[r];
+      const title = v.querySelector('.m-room-title');
+      if (title) title.textContent = t.rooms[r];
       v.querySelector('.m-room-sub').textContent = t.subs[r];
       renderItems(r);
     });
     updateNav();
   }
 
-  function renderItems(room) {
+  function renderItems(room, onlyIfChanged) {
     const box = root.querySelector(`.m-view[data-room="${room}"] .m-items`);
     const t = T();
+    const items = roomItems(room);
+    const sig = lang() + '|' + items.map(it => it.key + ':' + (it.tag || '') + ':' + JSON.stringify(it.vars || '')).join(',');
+    if (onlyIfChanged && box.dataset.sig === sig) return;     // rien de neuf : on ne touche pas au DOM
+    box.dataset.sig = sig;
     box.innerHTML = '';
-    roomItems(room).forEach((it, i) => {
+    items.forEach((it, i) => {
       const [title, sub] = t.items[it.key];
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'm-item' + (it.featured ? ' featured' : '');
@@ -463,65 +485,33 @@ window.SFMaison = (function () {
     });
   }
 
-  function updateNav() {
-    root.querySelectorAll('.m-nav button').forEach(b => b.classList.toggle('active', b.dataset.room === current));
-    root.querySelector('.m-home').hidden = current === 'hall';
-    root.classList.toggle('in-hall', current === 'hall');
+  function updateNav(room = current) {
+    root.querySelectorAll('.m-nav button').forEach(b => b.classList.toggle('active', b.dataset.room === room));
+    root.querySelectorAll('.m-view').forEach(v => v.classList.toggle('active', v.dataset.room === room));
+    root.classList.toggle('in-hall', room === 'hall');
   }
 
   // ── Déplacements ───────────────────────────────────────────
-  function go(room, doorEl, opts = {}) {
-    if (busy || room === current || !root.querySelector(`.m-view[data-room="${room}"]`)) return;
-    busy = true;
-    const from = root.querySelector(`.m-view[data-room="${current}"]`);
-    const to = root.querySelector(`.m-view[data-room="${room}"]`);
-    const backward = room === 'hall';
-    stopTalking();
-    if (room !== 'hall') renderItems(room);
-
-    // Point visé : la porte (hall) ou le centre de l'écran
-    let vx = 50, vy = 50;
-    if (current === 'hall') {
-      const door = doorEl || root.querySelector(`.m-door[data-room="${room}"]`);
-      const stage = root.querySelector('.m-stage');
-      if (door) {
-        const r = door.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-        stage.style.setProperty('--m-ox', ((r.left + r.width / 2 - sr.left) / sr.width * 100) + '%');
-        stage.style.setProperty('--m-oy', ((r.top + r.height / 2 - sr.top) / sr.height * 100) + '%');
-        vx = (r.left + r.width / 2) / innerWidth * 100; vy = (r.top + r.height / 2) / innerHeight * 100;
-        door.classList.add('chosen');
-      }
-    }
-    root.style.setProperty('--m-vx', vx + '%'); root.style.setProperty('--m-vy', vy + '%');
-    if (!opts.silent) SFHaptics.door();
-
-    const noAnim = animOff();
-    const swap = () => {
-      from.classList.remove('active', 'leaving');
-      to.classList.add('active', 'arriving');
-      root.classList.remove('walking', 'backing');
-      root.classList.add('arrived');
-      current = room;
-      try {
-        if (room !== 'hall' && !(history.state && history.state.maison)) history.pushState({ maison: room }, '');
-        else if (room !== 'hall') history.replaceState({ maison: room }, '');
-        else if (history.state && history.state.maison && !opts.fromPop) history.back();
-      } catch (e) {}
-      try { room === 'hall' ? sessionStorage.removeItem('sf_maison_room') : sessionStorage.setItem('sf_maison_room', room); } catch (e) {}
-      root.querySelectorAll('.m-door.chosen').forEach(d => d.classList.remove('chosen'));
-      updateNav();
-      setTimeout(() => { to.classList.remove('arriving'); root.classList.remove('arrived'); busy = false; }, noAnim ? 0 : 900);
-      if (room === 'hall') requestAnimationFrame(centerPanoIfNeeded);
-      greet(room);
-    };
-    if (noAnim) { swap(); return; }
-    from.classList.add('leaving');
-    root.classList.add(backward ? 'backing' : 'walking');
-    setTimeout(swap, backward ? 560 : 920);
+  // go() : onglet touché → le décor défile jusqu'à la pièce.
+  // arrive() : appelé quand la page la plus proche change (doigt ou go()).
+  let arriveTimer = null, navTarget = null, silentNav = false;
+  function go(room, opts = {}) {
+    if (!ROOM_ORDER.includes(room)) return;
+    navTarget = room; silentNav = !!opts.silent;
+    if (room === current) navTarget = null;
+    snapTo(room, true);
   }
-  function centerPanoIfNeeded() {
-    const pano = root.querySelector('.m-pano');
-    if (pano.scrollLeft === 0 && pano.scrollWidth > pano.clientWidth) centerPano();
+  function arrive(room) {
+    current = room; shownRoom = room;
+    if (!introRunning) stopTalking();
+    renderItems(room, true);
+    updateNav();
+    // Une vibration à l'arrivée, pas pour les pièces traversées en chemin
+    if (!navTarget || navTarget === room) { if (!silentNav) SFHaptics.tap(); navTarget = null; silentNav = false; }
+    try { room === 'hall' ? sessionStorage.removeItem('sf_maison_room') : sessionStorage.setItem('sf_maison_room', room); } catch (e) {}
+    // L'Archiviste ne parle qu'une fois le défilement posé sur la pièce
+    clearTimeout(arriveTimer);
+    arriveTimer = setTimeout(() => { if (current === room && !navTarget && !scrolling) greet(room); }, 220);
   }
 
   // ── L'Archiviste ───────────────────────────────────────────
@@ -625,18 +615,18 @@ window.SFMaison = (function () {
   }
   function startIntro(replay) {
     introRunning = true;
-    if (current !== 'hall' && replay) { go('hall', null, { silent: true }); setTimeout(() => startIntro(false), 1000); return; }
+    if (current !== 'hall' && replay) { go('hall', { silent: true }); setTimeout(() => startIntro(false), 900); return; }
     const t = T();
     const finish = () => {
       introRunning = false;
       ['sf_demo_shown', 'sf_tuto_shown', 'sf_maison_intro'].forEach(k => localStorage.setItem(k, '1'));
     };
-    root.querySelectorAll('.m-door').forEach(d => d.classList.add('pulse'));
+    root.querySelector('.m-nav').classList.add('pulse');
     say(t.intro, [
       { label: fill(t.introStart, { story: starterTitle() }), primary: true, action: () => { finish(); goPage(starterUrl()); } },
       { label: t.introVisit, action: () => {
         finish(); hideNarrator();
-        setTimeout(() => root.querySelectorAll('.m-door').forEach(d => d.classList.remove('pulse')), 6000);
+        setTimeout(() => root.querySelector('.m-nav').classList.remove('pulse'), 6000);
         afterIntro();
       } }
     ]);
@@ -653,18 +643,18 @@ window.SFMaison = (function () {
     try { back = sessionStorage.getItem('sf_maison_room'); } catch (e) {}
     const firstTime = !localStorage.getItem('sf_maison_intro') && !localStorage.getItem('sf_tuto_shown');
     const needLang = !localStorage.getItem('sf_lang_chosen');
-    if (back && back !== 'hall' && !firstTime && !needLang) {
-      // Retour d'une page : on revient dans la pièce quittée
-      const v = root.querySelector(`.m-view[data-room="${back}"]`);
-      if (v) {
-        root.querySelector('.m-view.active').classList.remove('active');
-        renderItems(back); v.classList.add('active', 'arriving'); current = back; updateNav();
-        try { history.pushState({ maison: back }, ''); } catch (e) {}
-        setTimeout(() => v.classList.remove('arriving'), 900);
-      }
-      afterIntro();
-      return;
-    }
+    const startRoom = back && ROOM_ORDER.includes(back) && !firstTime && !needLang ? back : 'hall';
+    // Position de départ sans animation (le WebView calcule la largeur tard : on réessaie)
+    busy = true; current = startRoom; shownRoom = startRoom; updateNav();
+    const place = (n = 0) => {
+      if (!track.clientWidth && n < 30) { requestAnimationFrame(() => place(n + 1)); return; }
+      snapTo(startRoom, false); layout();
+      requestAnimationFrame(() => { busy = false; });
+    };
+    place();
+    hintGone = !!localStorage.getItem('sf_maison_looked');
+    root.querySelector('.m-look-hint').classList.toggle('gone', hintGone);
+    if (startRoom !== 'hall') { afterIntro(); return; }   // retour d'une page : pas de discours
     setTimeout(() => {
       if (needLang) pickLanguage(() => firstTime ? startIntro() : (introRunning = false, greet('hall'), afterIntro()));
       else if (firstTime) startIntro();
