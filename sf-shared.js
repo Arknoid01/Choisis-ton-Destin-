@@ -420,3 +420,18 @@ window.SFShared = (function () {
     resetGameHints
   };
 })();
+
+// ── Bouton retour Android (plugin @capacitor/app) ─────────────
+// Une page peut définir window.SFBackHandler() → true si elle a géré le retour
+// (ex. : la Maison ramène au hall). Sinon : page précédente, ou quitter l'app.
+(function () {
+  const App = window.Capacitor?.Plugins?.App;
+  if (!App || !App.addListener) return;
+  App.addListener('backButton', ({ canGoBack }) => {
+    try { if (typeof window.SFBackHandler === 'function' && window.SFBackHandler()) return; } catch (e) { console.error(e); }
+    const onHome = /(^|\/)(index\.html)?$/.test(location.pathname);
+    if (!onHome && canGoBack) history.back();
+    else if (!onHome) location.href = 'index.html';
+    else App.exitApp();
+  });
+})();

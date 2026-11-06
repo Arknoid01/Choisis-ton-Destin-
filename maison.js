@@ -332,10 +332,15 @@ window.SFMaison = (function () {
     // Hall
     const stage = root.querySelector('.m-stage');
     const hallImg = artImg('hall', ART.hall.src);
-    hallImg.onload = () => {
+    const onHall = () => {
       stage.style.setProperty('--m-ar', (hallImg.naturalWidth / hallImg.naturalHeight).toFixed(4));
-      requestAnimationFrame(centerPano);
+      centerPano();
     };
+    hallImg.addEventListener('load', onHall);
+    if (hallImg.complete && hallImg.naturalWidth) onHall();
+    // Le WebView calcule la largeur du panorama tard : on recentre dès qu'elle change
+    // (tant que le joueur n'a pas encore regardé autour de lui).
+    if (window.ResizeObserver) new ResizeObserver(() => { if (!panTouched) centerPano(); }).observe(stage);
     stage.appendChild(hallImg);
     Object.entries(ART.hall.doors).forEach(([room, d]) => {
       const b = document.createElement('button');
@@ -364,16 +369,29 @@ window.SFMaison = (function () {
       if (e.key === 'Escape' && current !== 'hall' && !document.querySelector('#options-panel.open, #submit-overlay.open')) go('hall');
     });
     initPanDrag();
+    window.addEventListener('popstate', () => { if (current !== 'hall') go('hall', null, { fromPop: true }); });
+    // Bouton retour Android : fermer un panneau ouvert, sinon revenir au hall
+    window.SFBackHandler = () => {
+      const open = document.querySelector('#options-panel.open, #submit-overlay.open, #mp-beta-overlay.open');
+      if (open) { open.classList.remove('open'); return true; }
+      for (const id of ['code-overlay', 'pin-overlay']) {
+        const el = document.getElementById(id);
+        if (el && el.style.display && el.style.display !== 'none') { el.style.display = 'none'; return true; }
+      }
+      if (current !== 'hall') { go('hall', null, { fromPop: true }); return true; }
+      return false;
+    };
     applyTexts();
   }
 
   // Défilement à la souris (au doigt, c'est le scroll natif)
-  let panMoved = false;
+  let panMoved = false, panTouched = false;
   function initPanDrag() {
     const pano = root.querySelector('.m-pano');
     let down = false, sx = 0, sl = 0;
+    pano.addEventListener('touchstart', () => { panTouched = true; }, { passive: true });
     pano.addEventListener('pointerdown', e => {
-      panMoved = false;
+      panMoved = false; panTouched = true;
       if (e.pointerType !== 'mouse') return;
       down = true; sx = e.clientX; sl = pano.scrollLeft; pano.classList.add('dragging');
     });
@@ -389,12 +407,14 @@ window.SFMaison = (function () {
       if (hint && Math.abs(pano.scrollLeft - pano._start) > 30) { hint.classList.add('gone'); localStorage.setItem('sf_maison_looked', '1'); }
     }, { passive: true });
   }
-  function centerPano() {
+  function centerPano(tries = 0) {
     const pano = root.querySelector('.m-pano');
-    pano.scrollLeft = (pano.scrollWidth - pano.clientWidth) * ART.hall.start;
+    const room = pano.scrollWidth - pano.clientWidth;
+    if (room < 20 && tries < 30) { requestAnimationFrame(() => centerPano(tries + 1)); return; }
+    pano.scrollLeft = room * ART.hall.start;
     pano._start = pano.scrollLeft;
     const hint = root.querySelector('.m-look-hint');
-    if (pano.scrollWidth - pano.clientWidth < 20 || localStorage.getItem('sf_maison_looked')) hint.classList.add('gone');
+    hint.classList.toggle('gone', room < 20 || !!localStorage.getItem('sf_maison_looked'));
   }
 
   function applyTexts() {
@@ -468,6 +488,11 @@ window.SFMaison = (function () {
       root.classList.remove('walking', 'backing');
       root.classList.add('arrived');
       current = room;
+      try {
+        if (room !== 'hall' && !(history.state && history.state.maison)) history.pushState({ maison: room }, '');
+        else if (room !== 'hall') history.replaceState({ maison: room }, '');
+        else if (history.state && history.state.maison && !opts.fromPop) history.back();
+      } catch (e) {}
       try { room === 'hall' ? sessionStorage.removeItem('sf_maison_room') : sessionStorage.setItem('sf_maison_room', room); } catch (e) {}
       root.querySelectorAll('.m-door.chosen').forEach(d => d.classList.remove('chosen'));
       updateNav();
@@ -620,6 +645,7 @@ window.SFMaison = (function () {
       if (v) {
         root.querySelector('.m-view.active').classList.remove('active');
         renderItems(back); v.classList.add('active', 'arriving'); current = back; updateNav();
+        try { history.pushState({ maison: back }, ''); } catch (e) {}
         setTimeout(() => v.classList.remove('arriving'), 900);
       }
       afterIntro();
