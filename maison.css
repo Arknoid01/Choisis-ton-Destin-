@@ -332,3 +332,6 @@ body.no-anim #maison .m-item { opacity: 1; transform: none; }
       linear-gradient(0deg, rgba(8,6,4,.6) 0%, rgba(8,6,4,0) 40%);
   }
 }
+
+/* Sortie vers une autre page : la maison s'estompe */
+#maison.leaving-page { opacity: 0; transform: scale(1.03); transition: opacity .18s ease, transform .18s ease; }
