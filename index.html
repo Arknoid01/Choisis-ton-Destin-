@@ -10,6 +10,7 @@
 <!-- Preconnect pour accélérer Google Fonts -->
 <!-- Chargement non-bloquant des polices -->
 <link rel="stylesheet" href="sf-fonts.css">
+<link rel="stylesheet" href="maison.css">
 <style>
 /* ── RESET ── */
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
@@ -1184,6 +1185,7 @@ body {
 <script src="story-meta.js"></script>
 <script src="community.js"></script>
 <script src="onboarding.js"></script>
+<script src="maison.js"></script>
 <script>
 // ══════════════════════════════════════════════
 // THÈME SAISONNIER (interrupteur : sf-theme.js → SF_THEME)
@@ -1565,6 +1567,7 @@ function applyLang() {
   document.title = t.docTitle;
   document.documentElement.lang = currentLang;
   updateHomeStarterHint();
+  if (window.SFMaison) SFMaison.applyTexts();
 }
 
 function updateHomeStarterHint() {
@@ -2060,7 +2063,11 @@ async function submitCode() {
   loadOptions();
   setLang(currentLang);
   // Lancer l'onboarding tout de suite — ne pas attendre games.json
-  if (window.SFOnboarding) {
+  // Accueil immersif : la Maison des Histoires (l'Archiviste gère la langue
+  // et la visite, puis passe la main à l'onboarding pour le code parental).
+  if (window.SFMaison) {
+    SFMaison.start();
+  } else if (window.SFOnboarding) {
     SFOnboarding.start({
       onLangChange: lang => setLang(lang),
       onComplete: () => updateHomeStarterHint()
