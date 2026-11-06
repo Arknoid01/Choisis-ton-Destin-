@@ -47,6 +47,20 @@ SCENES = {
         "brown hooded scholar robe with leather straps, head and shoulders, three quarter view, "
         "dark warm library background softly blurred, candlelight rim light, fantasy character portrait, "
         "painterly, highly detailed face", "crowd, two people, hands, ", [9601, 9602, 9603, 9604]),
+    # 2e passe (2026-11-06) : Archiviste peint (pas photo), Galerie avec 3 vrais portails
+    'archiviste2': (1024, 1024, 1.5,
+        "digital painting of a kind old archivist storyteller, storybook fantasy illustration, painterly brush "
+        "strokes, long white hair and white beard, round brass spectacles, warm gentle smile, brown hooded scholar "
+        "robe with leather straps and a quill pen tucked in, head and shoulders, three quarter view, dark warm "
+        "library background softly blurred, candlelight rim light, rich golden palette",
+        "photo, photograph, photorealistic, realistic skin texture, 3d render, wizard hat, staff, crowd, two people, hands, ",
+        [9701, 9702, 9703, 9704, 9705, 9706]),
+    'galerie2': (832, 1216, 1.6,
+        "triptych of three tall gothic arched magic portals side by side in a grand candlelit stone gallery, "
+        "the left portal opens onto a purple twilight fairytale castle, the middle portal opens onto deep blue outer "
+        "space with stars, planets and a nebula, the right portal opens onto a glowing emerald enchanted forest "
+        "with a giant tree, each portal casting its own colored light on a reflective marble floor, red banners, "
+        + STYLE, NOBODY, [9801, 9802, 9803, 9804, 9805, 9806, 9807, 9808]),
 }
 
 
