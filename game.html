@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="sf-theme.css">
 <script src="capacitor.js"></script>
 <script src="sf-shared.js"></script>
+<script src="livre.js"></script>
 <script src="multiplayer.js"></script>
 <link rel="stylesheet" href="sf-fonts.css">
 <style>
@@ -989,6 +990,7 @@ body {
     }
   });
 </script>
+<link rel="stylesheet" href="livre.css">
 </head>
 <body>
 
@@ -1281,7 +1283,8 @@ async function loadStory() {
 
   // Attendre 4.5s pour laisser l'animation se jouer, puis fondu
   setTimeout(() => {
-    hideLoading();
+    const portalDelay = hideLoading() ? 1500 : 0;
+    setTimeout(() => {
     applyGameUI();
     showUI();
 
@@ -1297,6 +1300,7 @@ async function loadStory() {
     } else {
       trackStats("story_start"); goToScene(startScene.id);
     }
+    }, portalDelay);
   }, 4500);
 }
 
@@ -1453,6 +1457,7 @@ function goToScene(id, choiceText, externalStory) {
 
   // Scroll to top
   document.getElementById('scroll-area').scrollTo({ top: 0, behavior: 'smooth' });
+  if (window.SFLivre && SFLivre.active()) { const sc = SFLivre.scroller(); if (sc) sc.scrollTop = 0; }
 }
 
 function hasUnlock(feature) {
@@ -1625,6 +1630,8 @@ function renderScene(scene) {
 
   document.getElementById('content').innerHTML = `
     <div class="scene-in">
+     <div class="bk-page bk-left">
+      ${story.name ? `<div class="bk-runhead">${escHtml(story.name)}</div>` : ''}
       ${scene.location
         ? `<div class="location-pill">${escHtml(scene.location)}</div>`
         : ''}
@@ -1636,13 +1643,18 @@ function renderScene(scene) {
       </div>` : ''}
       ${scene.narrator ? `<div class="narrator-text" id="narrator-text"></div>` : ''}
       <div class="scene-text" id="typewriter-text"></div>
+     </div>
+     <div class="bk-page bk-right"><div class="bk-right-inner">
+      <div class="bk-ask">${escHtml(window.SFLivre ? SFLivre.askLabel() : '')}</div>
       <div id="choice-timer">
         <div class="timer-label">${gt('timeLeft')} <span id="timer-count"></span></div>
         <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
       </div>
       <div id="mp-vote-progress" class="mp-vote-progress"><span class="dot"></span><span id="mp-vote-progress-text"></span></div>
       <div id="choices-area" class="hidden">${choicesHTML}</div>
+     </div></div>
     </div>`;
+  if (window.SFLivre) SFLivre.setFolio(history.length);
 
   const showChoices = () => {
     const ca = document.getElementById('choices-area');
@@ -2099,10 +2111,11 @@ function typewrite(html, container, onDone, narratorMode = false) {
 
     // Auto-scroll pour suivre le texte
     // (on ne descend que si le curseur sort de l'écran — plus de saut vers le bas de page)
-    const scrollArea = document.getElementById('scroll-area');
+    const scrollArea = window.SFLivre ? SFLivre.scroller() : document.getElementById('scroll-area');
     const cursor = container.querySelector('.cursor');
     if (scrollArea && cursor) {
-      const overflow = cursor.getBoundingClientRect().bottom - (scrollArea.getBoundingClientRect().bottom - 90);
+      const margin = window.SFLivre && SFLivre.active() ? 40 : 90;
+      const overflow = cursor.getBoundingClientRect().bottom - (scrollArea.getBoundingClientRect().bottom - margin);
       if (overflow > 0) scrollArea.scrollTo({ top: scrollArea.scrollTop + overflow, behavior: 'instant' });
     }
 
@@ -2170,15 +2183,19 @@ function renderEndScene(scene) {
 
   document.getElementById('content').innerHTML = `
     <div id="end-screen">
+     <div class="bk-page bk-left">
       <div class="end-title">✦ ${escHtml(scene.title || 'Fin')} ✦</div>
       ${scene.location
         ? `<div class="location-pill" style="justify-content:center;margin-bottom:16px">${escHtml(scene.location)}</div>`
         : ''}
       <div class="scene-text">${formatText(scene.text || '')}</div>
+     </div>
+     <div class="bk-page bk-right">
       ${statsRows ? `<div class="end-stats">${statsRows}</div>` : ''}
       ${firstFinishHtml}
       ${mpEndButtonsHtml()}
       ${!MP_MODE && canShareEnding() ? `<button class="end-share-btn" id="end-share-btn" onclick="shareEnding()">⤴ ${gt('shareEnd')}</button>` : ''}
+     </div>
     </div>`;
 
   if (MP_MODE === 'join') {
@@ -2605,10 +2622,12 @@ function commitChoice(targetId, choiceIndex, btnEl, externalStory) {
   // Show notification if effects
   if (notifParts.length) {
     const notif = document.createElement('div');
-    notif.className = 'stat-notif';
+    notif.className = 'stat-notif stat-toast';
     notif.innerHTML = '⚡ ' + notifParts.join(' · ');
-    document.getElementById('content').prepend(notif);
-    setTimeout(() => notif.remove(), 2500);
+    // Bandeau flottant : survit au changement de scène (avant : effacé au bout de 0,26 s)
+    document.body.appendChild(notif);
+    setTimeout(() => notif.classList.add('out'), 2200);
+    setTimeout(() => notif.remove(), 2600);
   }
 
   // Délai léger pour laisser l'effet au clic se jouer
@@ -2637,6 +2656,7 @@ function playTransition(type, callback) {
       setTimeout(callback, 300);
       break;
     case 'fade':
+      if (window.SFLivre) { SFLivre.transition(callback); return; }
       // Fondu via le content
       const content = document.getElementById('content');
       content.style.transition = 'opacity .25s ease';
@@ -2829,6 +2849,8 @@ function startChoiceTimer(duration, autoMode) {
   if (!timerEl) return;
 
   timerEl.classList.add('active');
+  if (window.SFHaptics) SFHaptics.urgent();
+  let hurried = false;
   fillEl.style.width = '100%';
   fillEl.classList.remove('urgent');
   countEl.textContent = duration + 's';
@@ -2840,7 +2862,10 @@ function startChoiceTimer(duration, autoMode) {
     const pct = (remaining / (duration * 1000)) * 100;
     fillEl.style.width = pct + '%';
     countEl.textContent = Math.ceil(remaining / 1000) + 's';
-    if (pct < 30) fillEl.classList.add('urgent');
+    if (pct < 30) {
+      fillEl.classList.add('urgent');
+      if (!hurried) { hurried = true; if (window.SFHaptics) SFHaptics.urgent(); }
+    }
     if (remaining <= 0) { stopChoiceTimer(); autoPickChoice(autoMode); }
   }, 100);
 }
@@ -3130,7 +3155,7 @@ function restartGame() {
   if (loading) {
     loading.style.display = 'flex';
     loading.style.opacity = '1';
-    loading.classList.remove('fade');
+    loading.classList.remove('fade', 'portal');
     // Reset animations
     const els = loading.querySelectorAll('.intro-logo,.intro-studio,.intro-title,.intro-brand,.intro-divider');
     els.forEach(el => {
@@ -3141,9 +3166,11 @@ function restartGame() {
       el.style.animation = '';
     });
     setTimeout(() => {
-      hideLoading();
-      const startScene = Object.values(story.scenes).find(s => s.isStart);
-      if (startScene) { trackStats('story_start'); goToScene(startScene.id); }
+      const delay = hideLoading() ? 1500 : 0;
+      setTimeout(() => {
+        const startScene = Object.values(story.scenes).find(s => s.isStart);
+        if (startScene) { trackStats('story_start'); goToScene(startScene.id); }
+      }, delay);
     }, 4500);
   } else {
     const startScene = Object.values(story.scenes).find(s => s.isStart);
@@ -3185,7 +3212,8 @@ function escHtml(s) {
 
 function hideLoading() {
   const el = document.getElementById('loading');
-  if (!el) return;
+  if (!el) return false;
+  if (window.SFLivre && SFLivre.portal()) return true;
   el.classList.add('fade');
   setTimeout(() => { el.style.display = 'none'; }, 900);
 }
@@ -3529,6 +3557,8 @@ function mpStartVoterCountdown(duration) {
   const countEl = document.getElementById('timer-count');
   if (!timerEl) return;
   timerEl.classList.add('active');
+  if (window.SFHaptics) SFHaptics.urgent();
+  let hurried = false;
   fillEl.style.width = '100%';
   fillEl.classList.remove('urgent');
   countEl.textContent = Math.ceil(duration) + 's';
@@ -3539,7 +3569,10 @@ function mpStartVoterCountdown(duration) {
     const pct = (remaining / (duration * 1000)) * 100;
     fillEl.style.width = pct + '%';
     countEl.textContent = Math.ceil(remaining / 1000) + 's';
-    if (pct < 30) fillEl.classList.add('urgent');
+    if (pct < 30) {
+      fillEl.classList.add('urgent');
+      if (!hurried) { hurried = true; if (window.SFHaptics) SFHaptics.urgent(); }
+    }
     if (remaining <= 0) { clearInterval(_mpVoterTimerInterval); _mpVoterTimerInterval = null; }
   }, 100);
 }

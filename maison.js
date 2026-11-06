@@ -7,21 +7,7 @@
    - Les pièces réutilisent les fonctions existantes de l'accueil
      (openOptions, SFCommunity.open, openSubmitPopup…) et les autres pages.
    ══════════════════════════════════════════════════════════════ */
-window.SFHaptics = window.SFHaptics || (function () {
-  // Capacitor Haptics si le plugin est là, sinon l'API vibrate du WebView.
-  function plugin() { return window.Capacitor?.Plugins?.Haptics || null; }
-  function enabled() {
-    try { return (JSON.parse(localStorage.getItem('sf_options') || '{}').haptics) !== false; }
-    catch (e) { return true; }
-  }
-  function vib(pattern) { try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {} }
-  return {
-    tap() { if (!enabled()) return; const h = plugin(); h ? h.impact({ style: 'LIGHT' }).catch(() => vib(10)) : vib(10); },
-    door() { if (!enabled()) return; const h = plugin(); h ? h.impact({ style: 'MEDIUM' }).catch(() => vib([18, 40, 28])) : vib([18, 40, 28]); },
-    portal() { if (!enabled()) return; vib([20, 60, 30, 60, 60]); },
-    urgent() { if (!enabled()) return; vib([40, 50, 40, 50, 90]); }
-  };
-})();
+// SFHaptics (vibrations) : défini dans sf-shared.js
 
 window.SFMaison = (function () {
   'use strict';
