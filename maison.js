@@ -17,7 +17,10 @@ window.SFMaison = (function () {
   // 5 zones de même largeur, dans l'ordre de ROOM_ORDER.
   const ART = {
     portrait: 'assets/maison/archiviste.webp',
-    fresque: 'assets/maison/fresque.webp'
+    // Fresque coupée en bandes verticales (fresque_0..7.webp) : d'un seul tenant
+    // (6856x2400 ≈ 66 Mo décodée) le WebView Android la décodait à mi-résolution
+    // → floue. Chaque bande (~8 Mo) est affichée à pleine résolution.
+    fresque: { w: 6856, h: 2400, parts: 8, src: i => `assets/maison/fresque_${i}.webp` }
   };
 
   // Icônes dessinées (trait doré, currentColor) — cohérentes avec le décor
@@ -327,11 +330,15 @@ window.SFMaison = (function () {
     document.body.appendChild(root);
     document.body.classList.add('maison-on');
 
-    fresqueImg = new Image();
-    fresqueImg.alt = ''; fresqueImg.decoding = 'async'; fresqueImg.draggable = false;
-    fresqueImg.addEventListener('load', layout);
-    fresqueImg.src = ART.fresque;
-    root.querySelector('.m-fresque').appendChild(fresqueImg);
+    fresqueEl = document.createElement('div');
+    fresqueEl.className = 'm-fresque-band';
+    for (let i = 0; i < ART.fresque.parts; i++) {
+      const im = new Image();
+      im.alt = ''; im.decoding = 'async'; im.draggable = false;
+      im.src = ART.fresque.src(i);
+      fresqueEl.appendChild(im);
+    }
+    root.querySelector('.m-fresque').appendChild(fresqueEl);
 
     const portrait = root.querySelector('.m-portrait');
     const p = new Image();
@@ -381,28 +388,31 @@ window.SFMaison = (function () {
   // compositeur, au même rythme que le doigt. Sinon (ou écran plus large qu'une
   // zone, où il faut borner), repli en JS synchronisé sur requestAnimationFrame.
   const SCROLL_TL = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: --a') && CSS.supports('timeline-scope: --a'));
-  let fresqueImg, track, zw = 0, fw = 0, userScrolled = false, jsFresque = !SCROLL_TL, rafPending = false;
+  let fresqueEl, track, zw = 0, fw = 0, userScrolled = false, jsFresque = !SCROLL_TL, rafPending = false;
   function layout() {
-    if (!fresqueImg || !fresqueImg.naturalWidth) return;
+    if (!fresqueEl) return;
     const h = root.clientHeight, vw = track.clientWidth || root.clientWidth;
-    fw = h * fresqueImg.naturalWidth / fresqueImg.naturalHeight;
+    fw = h * ART.fresque.w / ART.fresque.h;
     zw = fw / ROOM_ORDER.length;
-    fresqueImg.style.width = fw + 'px';
-    fresqueImg.style.height = h + 'px';
+    fresqueEl.style.width = fw + 'px';
+    fresqueEl.style.height = h + 'px';
+    // Bandes posées bout à bout, 1 px de recouvrement pour ne jamais voir de joint
+    const bw = fw / ART.fresque.parts;
+    [...fresqueEl.children].forEach((im, i) => { im.style.left = (i * bw) + 'px'; im.style.width = (bw + 1) + 'px'; });
     // Début et fin du trajet : centre de la 1re zone → centre de la dernière
     const n = ROOM_ORDER.length;
     root.style.setProperty('--m-f0', (-(0.5 * zw - vw / 2)) + 'px');
     root.style.setProperty('--m-f1', (-((n - 0.5) * zw - vw / 2)) + 'px');
     jsFresque = !SCROLL_TL || zw < vw || animOff();    // animations coupées : la fresque doit quand même suivre
     root.classList.toggle('m-tl', !jsFresque);
-    if (jsFresque) paintFresque(); else fresqueImg.style.transform = '';
+    if (jsFresque) paintFresque(); else fresqueEl.style.transform = '';
   }
   function paintFresque() {
     rafPending = false;
     if (!zw) return;
     const vw = track.clientWidth || 1, sp = track.scrollLeft / vw;
     const off = Math.max(0, Math.min(fw - vw, (sp + 0.5) * zw - vw / 2));
-    fresqueImg.style.transform = `translate3d(${-off}px,0,0)`;
+    fresqueEl.style.transform = `translate3d(${-off}px,0,0)`;
   }
   // Pendant le glissement : seulement l'onglet allumé (léger). Le reste
   // (liste rafraîchie, Archiviste, vibration) attend que la page soit posée.

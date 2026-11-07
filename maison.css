@@ -26,10 +26,11 @@ body.maison-on .version { z-index: 60; opacity: .35; }
 
 /* ── Fresque (couche fixe, déplacée en JS) ─────────────────── */
 .m-fresque { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.m-fresque > img {
-  position: absolute; left: 0; top: 0; max-width: none; height: 100%;
+.m-fresque-band {
+  position: absolute; left: 0; top: 0; height: 100%;
   will-change: transform; pointer-events: none;
 }
+.m-fresque-band > img { position: absolute; top: 0; height: 100%; max-width: none; pointer-events: none; }
 
 /* ── Pages qui défilent (une par pièce, calées par scroll-snap) ── */
 .m-track {
@@ -227,7 +228,7 @@ body.no-anim #maison *, body.no-anim #maison *::before { animation: none !import
   .m-track { scroll-timeline: --m-track x; }
 
   /* Fresque : du centre de la 1re zone au centre de la dernière */
-  #maison.m-tl .m-fresque > img {
+  #maison.m-tl .m-fresque-band {
     animation: m-fresque linear both; animation-timeline: --m-track;
   }
   @keyframes m-fresque {
