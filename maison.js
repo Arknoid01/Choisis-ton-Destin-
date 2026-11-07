@@ -81,6 +81,7 @@ window.SFMaison = (function () {
         packLames: ['Les Cinq Lames', 'Fantasy · alliances et trahisons'],
         packCosmos: ['Cosmos', 'Science-fiction · au-delà des étoiles'],
         packAbysses: ['Les Profondeurs', 'Mystère · sous la surface'],
+        more: ['Tout voir', '+{n} autres'],
         options: ['Paramètres', 'Langue, vitesse du texte, mode enfant'],
         code: ['Code créateur', 'Débloquer un contenu'],
         ai: ['Créer avec l\'IA', 'Imagine ta propre histoire'],
@@ -91,7 +92,7 @@ window.SFMaison = (function () {
         multiplayer: ['Multijoueur', 'Une histoire à plusieurs, en wifi local'],
         contact: ['Nous écrire', 'Une idée, un souci ? Écris-nous']
       },
-      tagBeta: 'BÊTA', tagNew: 'OFFERT'
+      tagBeta: 'BÊTA', tagNew: 'OFFERT', tagNewPack: 'NOUVEAU'
     },
     en: {
       tagline: 'The House of Stories',
@@ -139,6 +140,7 @@ window.SFMaison = (function () {
         packLames: ['The Five Blades', 'Fantasy · alliances and betrayals'],
         packCosmos: ['Cosmos', 'Sci-fi · beyond the stars'],
         packAbysses: ['The Depths', 'Mystery · beneath the surface'],
+        more: ['See all', '+{n} more'],
         options: ['Settings', 'Language, text speed, kids mode'],
         code: ['Creator code', 'Unlock content'],
         ai: ['Create with AI', 'Imagine your own story'],
@@ -149,7 +151,7 @@ window.SFMaison = (function () {
         multiplayer: ['Multiplayer', 'One story, several players, local wifi'],
         contact: ['Write to us', 'An idea, a problem? Tell us']
       },
-      tagBeta: 'BETA', tagNew: 'FREE'
+      tagBeta: 'BETA', tagNew: 'FREE', tagNewPack: 'NEW'
     },
     es: {
       tagline: 'La Casa de las Historias',
@@ -197,6 +199,7 @@ window.SFMaison = (function () {
         packLames: ['Las Cinco Espadas', 'Fantasía · alianzas y traiciones'],
         packCosmos: ['Cosmos', 'Ciencia ficción · más allá de las estrellas'],
         packAbysses: ['Las Profundidades', 'Misterio · bajo la superficie'],
+        more: ['Ver todo', '+{n} más'],
         options: ['Ajustes', 'Idioma, velocidad del texto, modo niños'],
         code: ['Código de creador', 'Desbloquear contenido'],
         ai: ['Crear con IA', 'Imagina tu propia historia'],
@@ -207,7 +210,7 @@ window.SFMaison = (function () {
         multiplayer: ['Multijugador', 'Una historia entre varios, wifi local'],
         contact: ['Escríbenos', '¿Una idea, un problema? Cuéntanos']
       },
-      tagBeta: 'BETA', tagNew: 'GRATIS'
+      tagBeta: 'BETA', tagNew: 'GRATIS', tagNewPack: 'NUEVO'
     }
   };
   const LANG_PICK = {
@@ -258,17 +261,72 @@ window.SFMaison = (function () {
   }
   function call(fn) { SFHaptics.tap(); try { fn(); } catch (e) { console.error(e); } }
 
+  // ── Galerie : packs ─────────────────────────────────────────
+  // Liste tirée de SFBilling.PLAY_PRODUCT_PACKS (packs réellement en vente) :
+  // un nouveau DLC apparaît tout seul. Convention : le DERNIER de cette liste
+  // est la nouveauté (pastille « NOUVEAU » tant qu'il n'est pas acheté).
+  // Pour un nouveau pack, ajouter son icône (et ses textes) dans PACK_META ;
+  // sans entrée, il s'affiche quand même avec ✦ et son identifiant.
+  const PACK_META = {
+    cinq_lames: { key: 'packLames', ic: '⚔' },
+    cosmos:     { key: 'packCosmos', ic: '🪐' },
+    abysses:    { key: 'packAbysses', ic: '🌊' },
+    free:       { key: 'packFree', ic: '✦' },
+    kids:       { key: 'packKids', ic: '🧒' }
+  };
+  const GRID_MAX = 6;   // 2 rangées de 3 : au-delà, le décor serait caché
+  function packEntry(id, opts = {}) {
+    const m = PACK_META[id];
+    if (m) return { id, key: m.key, ic: m.ic, opts };
+    const name = id.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
+    return { id, key: 'pack_' + id, ic: '✦', opts: { ...opts, label: [name, ''] } };
+  }
+  function galleryPacks() {
+    const free = [packEntry('free'), packEntry('kids')];
+    if (kids()) return free.reverse();
+    const B = window.SFBilling;
+    const paid = (B?.PLAY_PRODUCT_PACKS || ['cinq_lames', 'cosmos', 'abysses']).slice();
+    const owned = id => { try { return !!B?.isUnlocked(id); } catch (e) { return false; } };
+    const newest = paid[paid.length - 1];
+    const first = [], mine = [], others = [];
+    paid.forEach(id => {
+      if (id === newest && !owned(id)) first.push(packEntry(id, { featured: true, tag: T().tagNewPack }));
+      else if (owned(id)) mine.push(packEntry(id));
+      else others.push(packEntry(id));
+    });
+    let list = first.concat(mine, others);
+    // Trop de packs : gratuits et enfants restent visibles, la dernière tuile = « Tout voir »
+    const room = GRID_MAX - free.length;
+    if (list.length > room) {
+      const hidden = list.length - (room - 1);
+      list = list.slice(0, room - 1).concat(free, [{ id: 'all', key: 'more', ic: '⋯', opts: { vars: { n: hidden }, more: true } }]);
+      return list;
+    }
+    return list.concat(free);
+  }
+  // Pièces autres que la Galerie : au-delà de GRID_MAX tuiles, la dernière
+  // devient « Tout voir » vers la page complète (si la pièce en a une).
+  const ROOM_MORE = { bibliotheque: 'bibliotheque.html' };
+  function capItems(room, out) {
+    if (room === 'hall' || room === 'galerie') return out;
+    const wide = out.filter(it => it.wide), grid = out.filter(it => !it.wide);
+    if (grid.length <= GRID_MAX || !ROOM_MORE[room]) return out;
+    const keep = grid.slice(0, GRID_MAX - 1), hidden = grid.length - keep.length;
+    keep.push({ key: 'more', ic: '⋯', action: () => goPage(ROOM_MORE[room]), vars: { n: hidden }, more: true });
+    return wide.concat(keep);
+  }
+
   function roomItems(room) {
     const it = T().items, out = [];
     const add = (key, ic, action, opts = {}) => out.push({ key, ic, action, ...opts });
     if (room === 'hall') {
       const bm = lastBookmark();
-      if (bm) add('resume', '▶', () => goPage('game.html?story=' + encodeURIComponent(bm.storyFile)), { vars: { story: bm.storyName || '…' }, featured: true });
-      if (!bm && window.SFShared?.shouldShowStarterHint?.()) add('starter', '✦', () => goPage(starterUrl()), { vars: { story: starterTitle() }, tag: T().tagNew, featured: true });
+      if (bm) add('resume', '▶', () => goPage('game.html?story=' + encodeURIComponent(bm.storyFile)), { vars: { story: bm.storyName || '…' }, featured: true, wide: true });
+      if (!bm && window.SFShared?.shouldShowStarterHint?.()) add('starter', '✦', () => goPage(starterUrl()), { vars: { story: starterTitle() }, tag: T().tagNew, featured: true, wide: true });
       add('library', '📚', () => goPage('stories.html'), { featured: !bm && !window.SFShared?.shouldShowStarterHint?.() });
     } else if (room === 'bibliotheque') {
       const bm = lastBookmark();
-      if (bm) add('resume', '▶', () => goPage('game.html?story=' + encodeURIComponent(bm.storyFile)), { vars: { story: bm.storyName || '…' }, featured: true });
+      if (bm) add('resume', '▶', () => goPage('game.html?story=' + encodeURIComponent(bm.storyFile)), { vars: { story: bm.storyName || '…' }, featured: true, wide: true });
       const c = window.SFLibrary ? SFLibrary.counts() : { reading: 0, finished: 0, aside: 0, endings: 0 };
       add('reading', '📖', () => goPage('bibliotheque.html#reading'), { tag: c.reading ? String(c.reading) : '' });
       add('finished', '✓', () => goPage('bibliotheque.html#finished'), { tag: c.finished ? String(c.finished) : '' });
@@ -277,10 +335,7 @@ window.SFMaison = (function () {
       add('series', '❖', () => goPage('bibliotheque.html#series'));
       add('library', '📚', () => goPage('stories.html'));
     } else if (room === 'galerie') {
-      const packs = kids()
-        ? [['packKids', '🧒', 'kids'], ['packFree', '✦', 'free']]
-        : [['packLames', '⚔', 'cinq_lames', true], ['packCosmos', '🪐', 'cosmos'], ['packAbysses', '🌊', 'abysses'], ['packFree', '✦', 'free'], ['packKids', '🧒', 'kids']];
-      packs.forEach(([k, ic, id, feat]) => add(k, ic, () => goPage('stories.html#pack-' + id), { featured: !!feat }));
+      galleryPacks().forEach(p => add(p.key, p.ic, () => goPage(p.id === 'all' ? 'stories.html' : 'stories.html#pack-' + p.id), p.opts));
     } else if (room === 'bureau') {
       add('progress', '🏆', () => goPage('progress.html'));
       add('options', '⚙', () => call(() => openOptions()));
@@ -294,7 +349,7 @@ window.SFMaison = (function () {
       add('multiplayer', '👥', () => call(() => openMultiplayerBetaPopup()), { tag: T().tagBeta });
       add('contact', '✉', () => call(() => contactUs()));
     }
-    return out;
+    return capItems(room, out);
   }
 
   // ── Construction ───────────────────────────────────────────
@@ -485,9 +540,10 @@ window.SFMaison = (function () {
     box.dataset.sig = sig;
     box.innerHTML = '';
     items.forEach((it, i) => {
-      const [title, sub] = t.items[it.key];
+      const [title, sub] = it.label || t.items[it.key] || [it.key, ''];
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'm-item' + (it.featured ? ' featured' : '');
+      b.type = 'button'; b.className = 'm-item' + (it.featured ? ' featured' : '') + (it.wide ? ' wide' : '') + (it.more ? ' more' : '');
+      if (sub) b.title = fill(sub, it.vars);
       b.style.setProperty('--i', i);
       b.innerHTML = `<span class="ic">${it.ic}</span><span><b>${esc(fill(title, it.vars))}</b><small>${esc(fill(sub, it.vars))}</small></span>${it.tag ? `<span class="tag">${esc(it.tag)}</span>` : ''}`;
       b.addEventListener('click', it.action);

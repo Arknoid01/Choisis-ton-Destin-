@@ -138,6 +138,33 @@ body.maison-on .version { z-index: 60; opacity: .35; }
   padding: 3px 7px; border-radius: 20px; border: 1px solid rgba(216,184,120,.5); color: var(--m-gold);
 }
 
+/* Pièces (hors Hall) : grille compacte de 3 colonnes (icône + titre, sans
+   sous-titre) pour laisser voir le bas du décor (bureau, cheminée…).
+   Dernière rangée centrée ; « Reprendre » garde une ligne pleine largeur. */
+.m-view:not(.is-hall) .m-items {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  overflow: visible; max-height: none;
+}
+.m-view:not(.is-hall) .m-item {
+  width: calc((100% - 16px) / 3); min-height: 84px; position: relative;
+  flex-direction: column; justify-content: center; gap: 6px;
+  padding: 10px 6px 9px; text-align: center; font-size: 14px; line-height: 1.15;
+  background: linear-gradient(180deg, rgba(22,16,10,.86), rgba(14,10,7,.9));
+}
+.m-view:not(.is-hall) .m-item small { display: none; }
+.m-view:not(.is-hall) .m-item .tag {
+  position: absolute; top: 5px; right: 5px; margin: 0;
+  padding: 1px 6px; font-size: 9px; background: rgba(14,10,7,.9);
+}
+.m-view:not(.is-hall) .m-item.wide {
+  width: 100%; min-height: 0; flex-direction: row; justify-content: flex-start;
+  gap: 12px; padding: 10px 14px; text-align: left; font-size: 16px;
+}
+.m-view:not(.is-hall) .m-item.wide small { display: block; }
+/* « Tout voir » : le compte (+3 autres) reste affiché sous le titre */
+.m-view:not(.is-hall) .m-item.more { border-style: dashed; }
+.m-view:not(.is-hall) .m-item.more small { display: block; font-size: 11px; margin: 0; }
+
 /* ── L'Archiviste ───────────────────────────────────────────── */
 .m-narrator {
   position: absolute; z-index: 5; left: 10px; right: 10px;
