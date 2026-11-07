@@ -166,7 +166,7 @@ def cmd_affine(strip_path, out, height=2400, tile=1024, ov=160, denoise=.38):
     res.save(out); print('fini', res.size)
 
 
-a = sys.argv[1:]
+a = sys.argv[1:] if __name__ == '__main__' else ['']
 if a[0] == 'zones': cmd_zones(a[1], a[2], [int(x) for x in a[3:]] or [501, 502])
 elif a[0] == 'montage': cmd_montage(a[1], a[2], [int(x) for x in a[3:]])
 elif a[0] == 'hires': cmd_hires(a[1], a[2])

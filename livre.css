@@ -216,3 +216,56 @@ body.portal-arrive #content > * { animation: portal-land 1.1s cubic-bezier(.2,.7
 }
 @keyframes bk-shade { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
 #content.bk-blank .bk-page > * { visibility: hidden; }
+
+/* ══════════════════════════════════════════════════════════════
+   MODE PAPIER (essai 2026-11-07) — menu de lecture → « Papier »
+   body.bk-paper.pp-page  : la page de parchemin remplit l'écran
+   body.bk-paper.pp-table : feuille posée sur une table en bois (bois visible autour)
+   Encre sombre sur papier ; les couleurs du thème de l'histoire sont remplacées.
+   ══════════════════════════════════════════════════════════════ */
+body.bk-paper {
+  --text: #2a1c0f; --text2: #5b4630; --text3: #8a7358;
+  --accent: #7d2a16; --accent2: #6e4a12;
+  --bg3: transparent; --border: rgba(90,60,30,.35);
+}
+body.bk-paper #scroll-area {
+  background: #2a1c10 var(--pp-bg, none) center / cover no-repeat;
+}
+body.bk-paper.pp-page #scroll-area { --pp-bg: url("assets/livre/page.webp"); }
+body.bk-paper.pp-table #scroll-area { --pp-bg: url("assets/livre/table.webp"); }
+/* Sur la table : la feuille est une carte de papier au milieu, le bois déborde autour */
+body.bk-paper.pp-table #content {
+  margin: 18px auto 40px; width: calc(100% - 28px);
+  background: #efe3c6 url("assets/livre/page.webp") center / cover;
+  border-radius: 3px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.4), inset 0 0 60px rgba(120,80,30,.25);
+  padding-bottom: 60px;
+}
+body.bk-paper .scene-text { font-weight: 500; color: var(--text); font-size: 18px; }
+body.bk-paper .scene-text em { color: var(--accent); font-style: italic; font-weight: 600; }
+body.bk-paper .scene-text strong { color: var(--accent2); }
+body.bk-paper .scene-text::first-letter {
+  float: left; font-family: 'Cinzel', serif; font-size: 3.1em; line-height: .9;
+  padding: 4px 8px 0 0; color: var(--accent);
+}
+body.bk-paper .narrator-text { background: rgba(120,80,30,.08); border-left-color: var(--accent); }
+body.bk-paper .location-pill { background: transparent; border-color: var(--border); color: var(--text2); }
+/* Choix : des lignes écrites à la plume plutôt que des boutons */
+body.bk-paper .choice-btn {
+  background: transparent; border: 0; border-bottom: 1px dashed rgba(90,60,30,.45); border-radius: 0;
+  padding: 12px 6px 12px 30px; font-size: 17.5px; font-style: italic; font-weight: 500; color: var(--text);
+  box-shadow: none;
+}
+body.bk-paper .choice-btn::before {
+  content: '❧'; width: auto; background: none; box-shadow: none; transform: none;
+  top: 50%; bottom: auto; left: 4px; margin-top: -.6em; line-height: 1.2; color: var(--accent); font-style: normal;
+}
+body.bk-paper .choice-btn:hover, body.bk-paper .choice-btn:active {
+  background: rgba(120,80,30,.1); color: var(--accent); transform: none; border-color: var(--accent);
+}
+body.bk-paper #content img { filter: sepia(.25) contrast(.95); border-radius: 2px; box-shadow: 0 4px 14px rgba(60,35,10,.35); }
+body.bk-paper .stat-notif:not(.stat-toast) { background: rgba(120,80,30,.08); }
+/* En paysage (double page), le livre a déjà son propre papier : le mode ne touche qu'au fond */
+@media (orientation: landscape) and (min-aspect-ratio: 5/4) and (min-width: 560px) {
+  body.bk-paper.pp-table #content { background: none; box-shadow: none; width: auto; }
+}

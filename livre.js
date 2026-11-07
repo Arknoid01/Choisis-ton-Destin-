@@ -16,6 +16,43 @@ window.SFLivre = (function () {
     try { return JSON.parse(localStorage.getItem('sf_options') || '{}').anim === false; } catch (e) { return false; }
   }
   function active() { return MQ.matches; }
+
+  // ── Mode papier (essai) : off → page → table, clé sf_papier ──
+  const PAPER = ['off', 'page', 'table'];
+  const PAPER_TXT = {
+    fr: { t: 'Papier', off: 'Désactivé', page: 'Page de parchemin', table: 'Feuille sur la table' },
+    en: { t: 'Paper', off: 'Off', page: 'Parchment page', table: 'Sheet on the table' },
+    es: { t: 'Papel', off: 'Desactivado', page: 'Página de pergamino', table: 'Hoja sobre la mesa' }
+  };
+  function paperMode() { const m = localStorage.getItem('sf_papier'); return PAPER.includes(m) ? m : 'off'; }
+  function applyPaper() {
+    const m = paperMode(), b = document.body;
+    if (!b) return;
+    b.classList.toggle('bk-paper', m !== 'off');
+    b.classList.toggle('pp-page', m === 'page');
+    b.classList.toggle('pp-table', m === 'table');
+    const btn = document.getElementById('drawer-paper');
+    if (btn) {
+      const t = PAPER_TXT[lang()] || PAPER_TXT.fr;
+      btn.querySelector('strong').textContent = t.t;
+      btn.querySelector('.desc').textContent = t[m];
+    }
+  }
+  function addPaperButton() {
+    const after = document.querySelector('#menu-drawer [onclick="toggleBookmarkList()"]');
+    if (!after || document.getElementById('drawer-paper')) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'drawer-item'; b.id = 'drawer-paper';
+    b.innerHTML = '<span class="drawer-icon-wrap">📄</span><span class="drawer-item-text"><strong></strong><span class="desc"></span></span>';
+    b.addEventListener('click', () => {
+      const m = PAPER[(PAPER.indexOf(paperMode()) + 1) % PAPER.length];
+      localStorage.setItem('sf_papier', m);
+      applyPaper();
+    });
+    after.after(b);
+    applyPaper();
+  }
+  document.addEventListener('DOMContentLoaded', () => { addPaperButton(); applyPaper(); });
   function scroller() {
     if (active()) return document.querySelector('#content .bk-left') || document.getElementById('scroll-area');
     return document.getElementById('scroll-area');
