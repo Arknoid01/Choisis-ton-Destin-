@@ -310,3 +310,30 @@ body.no-anim #maison *, body.no-anim #maison *::before { animation: none !import
 body.no-anim .m-nav-ind { display: none !important; }
 body.no-anim #maison .m-item, body.no-anim #maison .m-plaque, body.no-anim #maison .m-brand, body.no-anim #maison .m-room-sub { opacity: 1; transform: none; }
 body.no-anim #maison .m-pass { opacity: 0; }
+
+/* ── Tuiles : chaque destination a son aura (pierre de couleur), 2026-11-08 ──
+   --aura est posé par maison.js. Lueur colorée derrière le picto, filet teinté,
+   pour que les tuiles se détachent de la fresque à l'encre. */
+.m-item {
+  --aura: #d8b878;
+  border-color: color-mix(in srgb, var(--aura) 55%, rgba(216,184,120,.4));
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--aura) 30%, transparent), transparent 62%),
+    linear-gradient(180deg, rgba(26,19,12,.94), rgba(12,9,6,.95));
+  box-shadow: 0 8px 22px rgba(0,0,0,.55), 0 0 16px color-mix(in srgb, var(--aura) 16%, transparent),
+              inset 0 0 0 1px rgba(0,0,0,.5), inset 0 1px 0 color-mix(in srgb, var(--aura) 35%, transparent);
+}
+.m-view:not(.is-hall) .m-item {
+  background:
+    radial-gradient(110% 80% at 50% 0%, color-mix(in srgb, var(--aura) 34%, transparent), transparent 66%),
+    linear-gradient(180deg, rgba(26,19,12,.94), rgba(12,9,6,.95));
+}
+.m-item .ic {
+  border-color: color-mix(in srgb, var(--aura) 75%, #fff 10%) !important;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--aura) 45%, #1a120a), #120c07 78%);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--aura) 45%, transparent), inset 0 0 6px rgba(0,0,0,.6);
+}
+.m-item:hover, .m-item:focus-visible, .m-item:active {
+  border-color: var(--aura);
+  box-shadow: 0 8px 22px rgba(0,0,0,.55), 0 0 26px color-mix(in srgb, var(--aura) 38%, transparent);
+}

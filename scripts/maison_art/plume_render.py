@@ -61,6 +61,8 @@ sc.render.film_transparent = True
 sc.render.resolution_x = sc.render.resolution_y = SIZE
 sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'
 sc.view_settings.view_transform = 'Standard'
+import os
+sc.view_settings.exposure = float(os.environ.get('EXPO', '0'))   # plume claire : -0.7 pour garder le détail des barbes
 sc.render.filepath = OUT
 bpy.ops.render.render(write_still=True)
 fx = .5 + (nibP.x - cx) / span; fy = .5 - (nibP.y - cy) / span

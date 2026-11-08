@@ -135,17 +135,31 @@ window.SFLivre = (function () {
         const a = -Math.PI / 2 + k * 3 * 2 * Math.PI / star;      // relie un point sur trois → étoile
         pts.push((100 + rIn * .92 * Math.cos(a)).toFixed(1) + ',' + (100 + rIn * .92 * Math.sin(a)).toFixed(1));
       }
-      st = `<polygon points="${pts.join(' ')}" fill="none" stroke-width=".7"/>`;
+      st = `<polygon points="${pts.join(' ')}" fill="none" stroke-width=".7" pathLength="1"/>`;
     }
     return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="${id}" d="${circ(r)}"/></defs>` +
-      `<g fill="none" stroke-width=".9"><circle cx="100" cy="100" r="${rOut}"/><circle cx="100" cy="100" r="${rIn}"/></g>${st}` +
-      `<text font-size="${size}" letter-spacing="2.2"><textPath href="#${id}" textLength="${(2 * Math.PI * r - 4).toFixed(0)}">${runes.repeat(2)}</textPath></text></svg>`;
+      `<g fill="none" stroke-width=".9"><circle cx="100" cy="100" r="${rOut}" pathLength="1"/><circle cx="100" cy="100" r="${rIn}" pathLength="1"/></g>${st}` +
+      `<text font-size="${size}" letter-spacing="2.2"><textPath href="#${id}" textLength="${(2 * Math.PI * r - 4).toFixed(0)}">` +
+      [...runes.repeat(2)].map((c, k) => `<tspan style="--k:${k}">${c}</tspan>`).join('') + `</textPath></text></svg>`;
   }
 
   // ── Portail d'entrée ────────────────────────────────────────
   function portal(onOpen) {
     const el = document.getElementById('loading');
     if (!el || animOff()) { onOpen && onOpen(); return false; }
+    buildRing(el);
+    el.classList.add('portal');
+    if (window.SFHaptics) SFHaptics.portal();
+    // La scène se prépare derrière le portail, puis on « atterrit » dedans
+    setTimeout(() => {
+      document.body.classList.add('portal-arrive');
+      onOpen && onOpen();
+    }, 1560);
+    setTimeout(() => { el.style.display = 'none'; el.classList.remove('rite', 'portal'); }, 1950);
+    setTimeout(() => document.body.classList.remove('portal-arrive'), 2800);
+    return true;
+  }
+  function buildRing(el) {
     if (!el.querySelector('.portal-ring')) {
       const ring = document.createElement('div');
       ring.className = 'portal-ring';
@@ -155,16 +169,17 @@ window.SFLivre = (function () {
       flash.className = 'portal-flash';
       el.append(ring, flash);
     }
-    el.classList.add('portal');
-    if (window.SFHaptics) SFHaptics.portal();
-    // La scène se prépare derrière le portail, puis on « atterrit » dedans
-    setTimeout(() => {
-      document.body.classList.add('portal-arrive');
-      onOpen && onOpen();
-    }, 1560);
-    setTimeout(() => { el.style.display = 'none'; }, 1950);
-    setTimeout(() => document.body.classList.remove('portal-arrive'), 2800);
-    return true;
+  }
+  // ── Rituel d'ouverture (2026-11-08) : avant le portail, le cercle se trace à l'encre d'or,
+  // les runes s'allument une à une et le titre de l'histoire s'écrit en son centre.
+  // Renvoie la durée à attendre avant d'ouvrir le portail (rien si animations coupées).
+  function rite() {
+    const el = document.getElementById('loading');
+    if (!el || animOff()) return 0;
+    buildRing(el);
+    el.classList.remove('rite', 'portal', 'fade'); void el.offsetWidth;
+    el.classList.add('rite');
+    return 2900;
   }
 
   // ── Mode papier : la feuille se déroule à chaque scène (2026-11-08) ──
@@ -185,7 +200,7 @@ window.SFLivre = (function () {
   }
 
   // ── La plume qui écrit le récit (mode papier) ──
-  // Plume 3D (Meshy → plume_render.py), pointe du bec à 14 % / 96,5 % de l'image (assets/livre/plume.webp)
+  // Plume 3D (Meshy → plume_render.py), plume d'écriture plume4 : bec à 8,7 % / 94 % de l'image (assets/livre/plume.webp)
   let quillEl = null, quillHide = null, quillN = 0, lastX = 0, lastY = 0;
   function quill(cursor) {
     if (!cursor || !paperOn()) return;
@@ -237,5 +252,5 @@ window.SFLivre = (function () {
     if (s) s.scrollTop = 0;
   });
 
-  return { active, scroller, askLabel, setFolio, transition, portal, unroll, quill, quillEnd };
+  return { active, scroller, askLabel, setFolio, transition, portal, rite, unroll, quill, quillEnd };
 })();

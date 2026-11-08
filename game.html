@@ -1281,7 +1281,8 @@ async function loadStory() {
   if (introStudio)  introStudio.textContent = {fr:'Une production Philia Interactive',en:'A Philia Interactive Production',es:'Una producción Philia Interactive'}[lang]||'Une production Philia Interactive';
   if (introBrand) introBrand.textContent = 'Philia Interactive';
 
-  // Attendre 4.5s pour laisser l'animation se jouer, puis fondu
+  // Rituel d'ouverture (cercle de runes + titre) si dispo, sinon l'intro studio de 4,5 s
+  const riteWait = window.SFLivre?.rite?.() || 4500;
   setTimeout(() => {
     const portalDelay = hideLoading() ? 1500 : 0;
     setTimeout(() => {
@@ -1301,7 +1302,7 @@ async function loadStory() {
       trackStats("story_start"); goToScene(startScene.id);
     }
     }, portalDelay);
-  }, 4500);
+  }, riteWait);
 }
 
 function showResumePrompt(savedData, startSceneId) {
@@ -3193,13 +3194,14 @@ function restartGame() {
       el.offsetHeight;
       el.style.animation = '';
     });
+    const riteWait = window.SFLivre?.rite?.() || 4500;
     setTimeout(() => {
       const delay = hideLoading() ? 1500 : 0;
       setTimeout(() => {
         const startScene = Object.values(story.scenes).find(s => s.isStart);
         if (startScene) { trackStats('story_start'); goToScene(startScene.id); }
       }, delay);
-    }, 4500);
+    }, riteWait);
   } else {
     const startScene = Object.values(story.scenes).find(s => s.isStart);
     if (startScene) goToScene(startScene.id);

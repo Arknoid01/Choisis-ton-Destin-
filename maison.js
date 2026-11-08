@@ -77,7 +77,7 @@ window.SFMaison = (function () {
         progress: ['Succès et statistiques', 'Badges, temps de lecture, records'],
         starter: ['Première histoire', '{story} · ~15 min, offerte'],
         packFree: ['Histoires gratuites', 'Pour commencer le voyage'],
-        packKids: ['Fableris Enfants', 'De grandes aventures pour les petits'],
+        packKids: ['Fableris Kids', 'De grandes aventures pour les petits'],
         packLames: ['Les Cinq Lames', 'Fantasy · alliances et trahisons'],
         packCosmos: ['Cosmos', 'Science-fiction · au-delà des étoiles'],
         packAbysses: ['Les Profondeurs', 'Mystère · sous la surface'],
@@ -195,7 +195,7 @@ window.SFMaison = (function () {
         progress: ['Logros y estadísticas', 'Insignias, tiempo de lectura, récords'],
         starter: ['Primera historia', '{story} · ~15 min, gratis'],
         packFree: ['Historias gratuitas', 'Para empezar el viaje'],
-        packKids: ['Fableris Niños', 'Grandes aventuras para los pequeños'],
+        packKids: ['Fableris Kids', 'Grandes aventuras para los pequeños'],
         packLames: ['Las Cinco Espadas', 'Fantasía · alianzas y traiciones'],
         packCosmos: ['Cosmos', 'Ciencia ficción · más allá de las estrellas'],
         packAbysses: ['Las Profundidades', 'Misterio · bajo la superficie'],
@@ -531,6 +531,24 @@ window.SFMaison = (function () {
     updateNav();
   }
 
+  // Aura de chaque tuile : une pierre de couleur par destination (même clé → même couleur),
+  // pour que les tuiles se détachent du décor sombre et se reconnaissent d'un coup d'œil.
+  const AURAS = ['#5b8be0', '#4fb486', '#a273e0', '#d4584f', '#e0a840', '#3fb6b6', '#d0709f'];
+  const AURA_FIXE = {
+    // or : ce qui est offert / la reprise ; vert : les petits ; couleurs de leurs univers pour les packs
+    starter: '#e0a840', resume: '#e0a840', packFree: '#e0a840', packKids: '#4fb486',
+    packLames: '#d4584f', packCosmos: '#a273e0', packAbysses: '#5b8be0',
+    library: '#c9925a', series: '#5b8be0', progress: '#e0a840', more: '#9a8a70',
+    options: '#9a8a70', code: '#3fb6b6', ai: '#a273e0', submit: '#4fb486', replay: '#d0709f',
+    news: '#5b8be0', community: '#d0709f', multiplayer: '#3fb6b6', contact: '#c9925a'
+  };
+  function aura(key) {
+    key = String(key || '');
+    if (AURA_FIXE[key]) return AURA_FIXE[key];
+    let h = 0; for (const c of key) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    return AURAS[h % AURAS.length];
+  }
+
   function renderItems(room, onlyIfChanged) {
     const box = root.querySelector(`.m-view[data-room="${room}"] .m-items`);
     const t = T();
@@ -545,6 +563,7 @@ window.SFMaison = (function () {
       b.type = 'button'; b.className = 'm-item' + (it.featured ? ' featured' : '') + (it.wide ? ' wide' : '') + (it.more ? ' more' : '');
       if (sub) b.title = fill(sub, it.vars);
       b.style.setProperty('--i', i);
+      b.style.setProperty('--aura', aura(it.key));
       b.innerHTML = `<span class="ic">${it.ic}</span><span><b>${esc(fill(title, it.vars))}</b><small>${esc(fill(sub, it.vars))}</small></span>${it.tag ? `<span class="tag">${esc(it.tag)}</span>` : ''}`;
       b.addEventListener('click', it.action);
       box.appendChild(b);
