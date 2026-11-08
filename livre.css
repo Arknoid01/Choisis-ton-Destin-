@@ -370,7 +370,13 @@ body.bk-paper .end-stat-label { color: var(--text2); }
    Fond grimoire, le cercle se trace à l'encre d'or, les runes s'allument une à une,
    le titre s'écrit au centre ; la mention du studio reste discrète en bas.
    Puis .portal prend le relais en partant du cercle déjà ouvert. */
-#loading.rite { background: #0d0906 url("assets/ui/grimoire_fond.webp") center / cover; }
+/* Fond grimoire sur son propre calque (::after) : mesuré au gfxinfo (2026-11-08), le fond peint sur #loading
+   + le fondu de tout #loading pendant le zoom = ~50 % d'images saccadées ; calques séparés qui s'effacent seuls = ~6 %. */
+#loading.rite { background: #0d0906; }
+#loading.rite::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; will-change: transform;
+  background: #0d0906 url("assets/ui/grimoire_fond.webp") center / cover;
+}
 #loading.rite::before {      /* vignette + lueur de bougie au centre */
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(circle at 50% 50%, rgba(240,190,100,.14), transparent 45%),
@@ -410,15 +416,20 @@ body.bk-paper .end-stat-label { color: var(--text2); }
 @keyframes rite-halo { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
 @keyframes rite-ink { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 /* Le portail part du cercle déjà tracé (pas de « pop » depuis un point) ; le titre est aspiré */
+#loading.rite.portal { animation: none; background: transparent; }   /* le fond (::after) s'efface seul */
+#loading.rite.portal::before, #loading.rite.portal::after { animation: portal-bg 1.9s linear forwards; }
+#loading.rite::before { will-change: transform; }
+#loading.rite.portal .portal-ring .rn { will-change: auto; }
 #loading.rite.portal .portal-ring { animation-name: portal-open-rite; }
 #loading.rite.portal .portal-ring circle, #loading.rite.portal .portal-ring polygon { stroke-dashoffset: 0; }
 #loading.rite.portal .portal-ring .rn { opacity: 1; animation: none; }
 #loading.rite.portal .portal-ring b { opacity: 1; }
 #loading.rite.portal .intro-title { clip-path: none; filter: none; animation: portal-suck 1s cubic-bezier(.6,0,.4,1) forwards; }
 @keyframes portal-open-rite {
-  0%   { transform: scale(1); }
+  0%   { transform: scale(1); opacity: 1; }
   40%  { transform: scale(1.12); }
-  100% { transform: scale(7); }
+  84%  { opacity: 1; }
+  100% { transform: scale(7); opacity: 0; }
 }
 
 /* Fluidité (2026-11-08) : pendant le tracé, le dessin du cercle change à chaque image ;
