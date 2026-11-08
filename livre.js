@@ -124,6 +124,24 @@ window.SFLivre = (function () {
     if (active()) turnPage(cb); else inkFade(cb);
   }
 
+  // ── Portail d'entrée : cercle de runes (2026-11-08, direction mystique) ──
+  // Un anneau = deux cercles fins + une couronne de runes sur un chemin circulaire (+ étoile à n branches au centre)
+  function runeRing(id, r, runes, size, rOut, rIn, star) {
+    const circ = (rr) => `M100,${100 - rr} a${rr},${rr} 0 1,1 0,${2 * rr} a${rr},${rr} 0 1,1 0,${-2 * rr}`;
+    let st = '';
+    if (star) {
+      const pts = [];
+      for (let k = 0; k < star; k++) {
+        const a = -Math.PI / 2 + k * 3 * 2 * Math.PI / star;      // relie un point sur trois → étoile
+        pts.push((100 + rIn * .92 * Math.cos(a)).toFixed(1) + ',' + (100 + rIn * .92 * Math.sin(a)).toFixed(1));
+      }
+      st = `<polygon points="${pts.join(' ')}" fill="none" stroke-width=".7"/>`;
+    }
+    return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="${id}" d="${circ(r)}"/></defs>` +
+      `<g fill="none" stroke-width=".9"><circle cx="100" cy="100" r="${rOut}"/><circle cx="100" cy="100" r="${rIn}"/></g>${st}` +
+      `<text font-size="${size}" letter-spacing="2.2"><textPath href="#${id}" textLength="${(2 * Math.PI * r - 4).toFixed(0)}">${runes.repeat(2)}</textPath></text></svg>`;
+  }
+
   // ── Portail d'entrée ────────────────────────────────────────
   function portal(onOpen) {
     const el = document.getElementById('loading');
@@ -131,7 +149,8 @@ window.SFLivre = (function () {
     if (!el.querySelector('.portal-ring')) {
       const ring = document.createElement('div');
       ring.className = 'portal-ring';
-      ring.innerHTML = '<i></i><i></i><b></b>';
+      ring.innerHTML = '<i>' + runeRing('po', 89, 'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ', 9.5, 96, 82, 0) + '</i>' +
+                       '<i>' + runeRing('pi', 87, 'ᛟᛞᛜᛚᛗᛖᛒᛏᛊᛉᛈᛇᛃᛁᚾᚺ', 11, 97, 77, 7) + '</i><b></b>';
       const flash = document.createElement('div');
       flash.className = 'portal-flash';
       el.append(ring, flash);
