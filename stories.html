@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="sf-theme.css">
 <script src="capacitor.js"></script>
 <link rel="stylesheet" href="sf-fonts.css">
+<link rel="stylesheet" href="sf-grimoire.css">
 <style>
 *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
 html,body { height:100%; background:#0d0d0f; color:#e8e0d0; font-family:'Cormorant Garamond',serif; overflow-x:hidden; }
@@ -591,10 +592,10 @@ html,body { height:100%; background:#0d0d0f; color:#e8e0d0; font-family:'Cormora
 <!-- SCROLL AREA -->
 <div id="scroll">
   <div style="max-width:520px;margin:0 auto;padding:20px 16px 0">
-    <div class="view-toggle" onclick="toggleLibraryView()" id="view-toggle-btn">📚 Passer en vue liste</div>
+    <div class="view-toggle" onclick="toggleLibraryView()" id="view-toggle-btn">Passer en vue liste</div>
     <div class="onboard-tip" id="onboard-tip" style="display:none">
       <span class="onboard-tip-close" onclick="dismissOnboardTip()">✕</span>
-      <div class="onboard-tip-text" id="onboard-tip-text">👆 Ce bouton bascule entre la vue étagère et la vue liste classique — choisis celle que tu préfères !</div>
+      <div class="onboard-tip-text" id="onboard-tip-text">Ce bouton bascule entre la vue étagère et la vue liste classique — choisis celle que tu préfères !</div>
       <div class="onboard-tip-row">
         <input type="checkbox" id="tip-hide-checkbox">
         <label for="tip-hide-checkbox" id="onboard-tip-checklabel">Ne plus afficher ce message</label>
@@ -963,8 +964,8 @@ function updateViewToggleLabel() {
   const btn = document.getElementById('view-toggle-btn');
   if (!btn) return;
   const labels = {
-    shelf: { fr:'📚 Passer en vue liste', en:'📚 Switch to list view', es:'📚 Cambiar a vista de lista' },
-    list:  { fr:'🗄️ Passer en vue rayons', en:'🗄️ Switch to shelf view', es:'🗄️ Cambiar a vista de estantería' }
+    shelf: { fr:'Passer en vue liste', en:'Switch to list view', es:'Cambiar a vista de lista' },
+    list:  { fr:'Passer en vue rayons', en:'Switch to shelf view', es:'Cambiar a vista de estantería' }
   };
   const mode = getLibraryViewMode();
   btn.textContent = (labels[mode] && labels[mode][currentLang]) || labels[mode].fr;
@@ -1229,9 +1230,9 @@ function initOnboardTip() {
   if (!tip) return;
   if (getOnboardTipDismissed()) { tip.style.display = 'none'; return; }
   try { if (sessionStorage.getItem('sf_library_tip_hidden') === '1') { tip.style.display = 'none'; return; } } catch (e) {}
-  const txt = { fr:'👆 Ce bouton bascule entre la vue étagère et la vue liste classique — choisis celle que tu préfères !',
-                en:'👆 This button switches between the shelf view and the classic list view — pick whichever you prefer!',
-                es:'👆 Este botón alterna entre la vista de estantería y la vista de lista clásica — ¡elige la que prefieras!' };
+  const txt = { fr:'Ce bouton bascule entre la vue étagère et la vue liste classique — choisis celle que tu préfères !',
+                en:'This button switches between the shelf view and the classic list view — pick whichever you prefer!',
+                es:'Este botón alterna entre la vista de estantería y la vista de lista clásica — ¡elige la que prefieras!' };
   const lbl = { fr:'Ne plus afficher ce message', en:"Don't show this again", es:'No volver a mostrar' };
   const t = document.getElementById('onboard-tip-text');
   const l = document.getElementById('onboard-tip-checklabel');

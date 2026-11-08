@@ -1,0 +1,139 @@
+/* ══════════════════════════════════════════════════════════════
+   THÈME GRIMOIRE (2026-11-08) — direction « mystique / magique » de Fableris
+   Pages de contenu : catalogue, actualités, progression, guide, multijoueur.
+   Encre et lavis, cuir sombre, filets dorés, pictos monochromes « gravés ».
+   Les sélecteurs sont préfixés par :root body pour passer devant le <style> de chaque page.
+   ══════════════════════════════════════════════════════════════ */
+html:root {
+  --gold:   #d4b06a;
+  --gold2:  #f0dca6;
+  --gold3:  #8e6b2e;
+  --cream:  #efe4cc;
+  --dim:    #b09c7a;
+  --dimmer: #7a6a50;
+  --bg:     #120d09;
+  --bg2:    #1b140d;
+  --bg3:    #241a11;
+  --border: rgba(212,176,106,.26);
+  --g-card: linear-gradient(180deg, rgba(46,34,22,.78), rgba(26,19,12,.88));
+  --g-line: rgba(212,176,106,.28);
+  --g-line2: rgba(212,176,106,.12);
+  --g-glow: rgba(240,200,120,.16);
+}
+
+/* ── Fond : lavis d'encre sur cuir ── */
+:root body { background: #120d09 url("assets/ui/grimoire_fond.webp") center top / cover fixed; }
+:root body .bg-gradient {
+  background:
+    radial-gradient(ellipse 70% 35% at 50% 0%, rgba(240,200,120,.10), transparent 70%),
+    url("assets/ui/grimoire_fond.webp") center top / cover;
+}
+
+/* ── Barre du haut : cuir sombre et filet d'or ── */
+:root body #topbar {
+  background: linear-gradient(180deg, rgba(20,14,9,.96), rgba(20,14,9,.86));
+  border-bottom: 1px solid var(--g-line);
+  box-shadow: 0 1px 0 rgba(0,0,0,.6), 0 8px 24px rgba(0,0,0,.35);
+}
+:root body .topbar-title, :root body #topbar h1, :root body .mp-title {
+  font-family: 'Cinzel', serif; letter-spacing: .12em; color: var(--gold2);
+  text-shadow: 0 0 12px var(--g-glow);
+}
+
+/* ── Cartes : parchemin sombre, double filet doré ── */
+:root body :is(.story-card, .community-spot-card, .pack-header, .news-card, .stat-card,
+  .story-progress-card, .badge-card, #activity-chart, .step-card, .ai-tool, .btn-card, .page-card,
+  .cta-section, .prompt-box, .mp-story-list, .mp-player, #mp-help-box, .info-card, .book-popover) {
+  background: var(--g-card);
+  border: 1px solid var(--g-line);
+  border-radius: 6px;
+  outline: 1px solid var(--g-line2); outline-offset: -5px;
+  box-shadow: 0 10px 26px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,230,170,.05);
+}
+:root body :is(.story-card, .news-card, .btn-card, .page-card, .ai-tool, .story-progress-card):active {
+  border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold3), 0 0 22px var(--g-glow);
+}
+
+/* ── Titres : capitales gravées ── */
+:root body :is(.section-title, .pack-title, .news-title, .story-title, .page-card-title, .btn-card-name,
+  .ai-tool-name, .stat-value, .profile-name, h2, h3) {
+  font-family: 'Cinzel', serif; color: var(--gold2); letter-spacing: .04em;
+}
+:root body .section-title { font-size: 11px; letter-spacing: .28em; color: var(--gold); }
+:root body .section-title::after { background: linear-gradient(90deg, var(--g-line), transparent) !important; }
+:root body :is(.news-text, .story-desc, .step-body, .btn-card-desc, .page-card-desc, .ai-tool-desc, .stat-label, p) {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* ── Pictos : médaillons dorés, émojis passés à l'encre dorée ── */
+:root body :is(.story-icon, .news-icon, .mp-story-icon, .btn-card-icon, .page-icon, .ai-tool-icon,
+  .mp-help-step-icon, .badge-icon, .profile-avatar) {
+  background: radial-gradient(circle at 50% 40%, rgba(70,50,28,.9), rgba(24,17,10,.95)) !important;
+  border: 1px solid var(--g-line) !important;
+  box-shadow: inset 0 0 0 3px rgba(18,13,9,.9), inset 0 0 0 4px var(--g-line2), 0 0 14px rgba(0,0,0,.4);
+  filter: grayscale(1) sepia(1) saturate(1.6) hue-rotate(-8deg) brightness(1.08) contrast(1.05)
+          drop-shadow(0 0 4px rgba(240,200,120,.35));
+}
+:root body .page-icon { border-radius: 50%; width: 72px; height: 72px; display: inline-flex;
+  align-items: center; justify-content: center; }
+
+/* ── Boutons : feuille d'or (principal), filet (secondaire) ── */
+:root body :is(.mp-btn.primary, .btn-primary, button.primary, .cta-btn, .primary-btn) {
+  background: linear-gradient(180deg, #f0d68e, #c99a48 55%, #9c7230);
+  color: #24170a; border: 1px solid #7a5420; border-radius: 4px;
+  font-family: 'Cinzel', serif; letter-spacing: .1em; font-weight: 700;
+  box-shadow: 0 0 18px rgba(240,200,120,.25), inset 0 1px 0 rgba(255,255,255,.4);
+}
+:root body :is(.mp-btn:not(.primary), .news-tab, .view-toggle, .back-btn, .tab) {
+  background: rgba(20,14,9,.6); border: 1px solid var(--g-line); color: var(--gold2);
+  font-family: 'Cinzel', serif; letter-spacing: .08em;
+}
+:root body :is(.news-tab.active, .tab.on, .tab.active) {
+  background: linear-gradient(180deg, rgba(212,176,106,.22), rgba(212,176,106,.08));
+  border-color: var(--gold); color: #fff3d6;
+}
+:root body :is(.story-tag, .badge, .pack-price, .shelf-block-price) {
+  background: transparent; border: 1px solid var(--g-line); color: var(--gold);
+  font-family: 'Cinzel', serif; letter-spacing: .1em;
+}
+
+/* ── Champs de saisie ── */
+:root body :is(input[type="text"], input[type="search"], .mp-input, textarea, select) {
+  background: rgba(12,9,6,.7); border: 1px solid var(--g-line); color: var(--cream);
+  font-family: 'Cormorant Garamond', serif;
+}
+:root body :is(input, textarea):focus { border-color: var(--gold); box-shadow: 0 0 0 2px var(--g-glow); outline: none; }
+
+/* ── Barres de progression : fil d'or ── */
+:root body :is(.progress-bar-wrap) { background: rgba(0,0,0,.45); border: 1px solid var(--g-line2); }
+:root body :is(.progress-bar-fill, .progress-fill) { background: linear-gradient(90deg, #8e6b2e, #f0d68e); box-shadow: 0 0 8px var(--g-glow); }
+
+/* ── Code (guide IA) : reste lisible, encadré à l'ancienne ── */
+:root body .json-box { background: rgba(8,6,4,.85); border: 1px solid var(--g-line); }
+
+/* ── Émojis isolés (sans médaillon) : encre dorée ── */
+:root body :is(.community-spot-icon, .mp-icon, .ep-icon, .hero-icon, .book-icon, .kids-banner-icon, .starter-icon, .shelf-block-icon,
+  .pack-icon, .sf-onb-icon, .empty-icon) {
+  filter: grayscale(1) sepia(1) saturate(1.6) hue-rotate(-8deg) brightness(1.08) contrast(1.05)
+          drop-shadow(0 0 6px rgba(240,200,120,.35));
+}
+
+/* ── Bloc « Créations communauté » du catalogue : de violet à or ── */
+:root body .community-spotlight {
+  background: var(--g-card); border: 1px solid var(--g-line); border-radius: 6px;
+  outline: 1px solid var(--g-line2); outline-offset: -5px;
+}
+:root body .community-spotlight-label { color: var(--gold); letter-spacing: .24em; }
+:root body .community-spotlight-title { font-family: 'Cinzel', serif; color: var(--gold2); }
+:root body .community-spot-author { color: var(--dim); }
+:root body .community-spot-card { background: rgba(14,10,7,.55); outline: none; box-shadow: none; }
+:root body .community-spot-card:hover { border-color: var(--gold); background: rgba(212,176,106,.06); }
+:root body .community-spotlight-btn {
+  background: rgba(212,176,106,.1); border: 1px solid var(--g-line); color: var(--gold2);
+  font-family: 'Cinzel', serif; letter-spacing: .08em;
+}
+:root body .starter-banner {
+  background: var(--g-card); border: 1px solid var(--g-line); border-radius: 6px;
+  outline: 1px solid var(--g-line2); outline-offset: -5px; box-shadow: 0 10px 26px rgba(0,0,0,.42);
+}
+:root body .starter-title { font-family: 'Cinzel', serif; color: var(--gold2); }
