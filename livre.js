@@ -163,9 +163,10 @@ window.SFLivre = (function () {
     // La scène se prépare derrière le portail, puis on « atterrit » dedans
     setTimeout(() => {
       document.body.classList.add('portal-arrive');
+      el.classList.add('portal-end');
       onOpen && onOpen();
     }, 1560);
-    setTimeout(() => { el.style.display = 'none'; el.classList.remove('rite', 'portal'); }, 1950);
+    setTimeout(() => { el.style.display = 'none'; el.classList.remove('rite', 'portal', 'portal-end'); }, 1950);
     setTimeout(() => document.body.classList.remove('portal-arrive'), 2800);
     return true;
   }

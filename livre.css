@@ -416,7 +416,10 @@ body.bk-paper .end-stat-label { color: var(--text2); }
 @keyframes rite-halo { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
 @keyframes rite-ink { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 /* Le portail part du cercle déjà tracé (pas de « pop » depuis un point) ; le titre est aspiré */
-#loading.rite.portal { animation: none; background: transparent; }   /* le fond (::after) s'efface seul */
+#loading.rite.portal { animation: none; }
+/* Fond opaque pendant le zoom (transparent = toute la page du dessous recomposée à chaque image, ~47 % de saccades) ;
+   il ne devient transparent qu'au pic du flash, pour laisser apparaître l'histoire. */
+#loading.rite.portal.portal-end { background: transparent; }
 #loading.rite.portal::before, #loading.rite.portal::after { animation: portal-bg 1.9s linear forwards; }
 #loading.rite::before { will-change: transform; }
 #loading.rite.portal .portal-ring .rn { will-change: auto; }
