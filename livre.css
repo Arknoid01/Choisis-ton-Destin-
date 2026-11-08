@@ -40,8 +40,8 @@
 .portal-ring i { position: absolute; inset: 0; }
 .portal-ring i:nth-child(2) { inset: 14%; }
 .portal-ring i > svg { position: absolute; inset: 0; }
-/* La lueur dorée : un seul filtre par anneau (sur le calque <i>), pas un par SVG */
-.portal-ring i { filter: drop-shadow(0 0 3px rgba(255,220,140,.9)) drop-shadow(0 0 12px rgba(240,190,90,.45)); }
+/* Pas de drop-shadow sur les anneaux : mesuré sur téléphone (2026-11-08), le filtre recalculé
+   pendant le zoom ×7 faisait tomber le portail de 120 à ~40 images/s. La lueur vient du halo ::before. */
 .portal-ring svg {
   width: 100%; height: 100%; display: block; overflow: visible;
   stroke: #f0d68e; fill: #f6e2a4;
@@ -49,8 +49,7 @@
 .portal-ring text { stroke: none; font-family: 'Noto Sans Runic', 'Segoe UI Historic', serif; }
 .portal-ring b {
   position: absolute; inset: 34%; border-radius: 50%;
-  background: radial-gradient(circle, #fffaf0 0, #f6dc96 22%, rgba(214,170,90,.45) 48%, transparent 70%);
-  box-shadow: 0 0 60px 12px rgba(240,200,120,.35);
+  background: radial-gradient(circle, #fffaf0 0, #f6dc96 18%, rgba(214,170,90,.45) 40%, rgba(240,200,120,.16) 60%, transparent 76%);
 }
 .portal-flash { position: absolute; inset: 0; background: #fffaf0; opacity: 0; pointer-events: none; }
 #loading.portal .portal-ring { animation: portal-open 1.9s cubic-bezier(.55,0,.35,1) forwards; }
@@ -426,7 +425,6 @@ body.bk-paper .end-stat-label { color: var(--text2); }
    les drop-shadow du SVG obligeaient à recalculer deux flous plein cercle par image sur téléphone.
    On les coupe pendant le rituel (le halo ::before, lui, ne bouge qu'en transform/opacity),
    on les rend au portail, quand le dessin est figé et que seul le calque grandit. */
-#loading.rite:not(.portal) .portal-ring i { filter: none; }
 #loading.rite:not(.portal) .portal-ring svg { stroke: #f6dfa0; }
 #loading.rite .portal-ring i, #loading.rite .portal-ring::before, #loading .portal-ring { will-change: transform; }
 #loading.rite .intro-title { text-shadow: 0 0 14px rgba(255,210,130,.45); }
