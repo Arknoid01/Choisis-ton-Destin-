@@ -186,7 +186,7 @@ window.SFLivre = (function () {
 
   // ── La plume qui écrit le récit (mode papier) ──
   // Plume 3D (Meshy → plume_render.py), pointe du bec à 14 % / 96,5 % de l'image (assets/livre/plume.webp)
-  let quillEl = null, quillHide = null, quillN = 0, lastX = 0;
+  let quillEl = null, quillHide = null, quillN = 0, lastX = 0, lastY = 0;
   function quill(cursor) {
     if (!cursor || !paperOn()) return;
     if (!quillEl) {
@@ -196,10 +196,24 @@ window.SFLivre = (function () {
       document.body.appendChild(quillEl);
     }
     clearTimeout(quillHide);
-    const r = cursor.getBoundingClientRect();
-    const x = r.left + 1, y = r.bottom - 2;
-    quillEl.style.transitionDuration = x < lastX - 40 ? '.22s' : '.07s';   // retour à la ligne : la plume glisse
-    lastX = x;
+    let r = cursor.getBoundingClientRect(), x = r.left + 1, y = r.bottom - 2, hold = 0;
+    // Lettrine : la première lettre est flottante et haute de 3 lignes — la plume la trace
+    // (pointe au pied de la grande lettre) et s'y attarde avant de passer à la suite.
+    const box = cursor.closest('.scene-text');
+    if (box && box.textContent.length === 1) {
+      const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      const tn = w.nextNode();
+      if (tn) {
+        const rg = document.createRange(); rg.setStart(tn, 0); rg.setEnd(tn, 1);
+        const lr = rg.getBoundingClientRect();
+        if (lr.height > r.height * 1.6) { x = lr.left + lr.width * .62; y = lr.bottom - lr.height * .16; hold = 420; }
+      }
+    }
+    // Saut de ligne ou de paragraphe : glissement plus lent, sinon la plume suit la lettre
+    const jump = x < lastX - 40 || Math.abs(y - lastY) > 4;
+    quillEl.style.transitionDuration = hold ? '.28s' : jump ? '.2s' : '.07s';
+    const para = Math.abs(y - lastY) > r.height * 2.1;   // nouveau paragraphe (ligne + espace)
+    lastX = x; lastY = y;
     quillEl.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     quillEl.classList.add('on');
     if (++quillN % 4 === 0) {          // poussière d'or sous la pointe
@@ -209,6 +223,7 @@ window.SFLivre = (function () {
       document.body.appendChild(g);
       g.addEventListener('animationend', () => g.remove(), { once: true });
     }
+    return hold || (para ? 220 : 0);       // pause demandée au typewriter : le temps que la plume arrive
   }
   function quillEnd() {
     if (!quillEl) return;

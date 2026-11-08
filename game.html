@@ -2109,7 +2109,13 @@ function typewrite(html, container, onDone, narratorMode = false) {
         displayed += html[i++];
       }
       container.innerHTML = displayed + '<span class="cursor"></span>';
-      typewriterTimeout = setTimeout(tick, 0);
+      // Saut de paragraphe : la plume part à la ligne suivante AVANT la première lettre
+      let wait = 0;
+      if (/para-gap|<br|<p[ >]/.test(displayed.slice(displayed.lastIndexOf('<')))) {
+        const c = container.querySelector('.cursor');
+        if (c) wait = window.SFLivre?.quill?.(c) || 0;
+      }
+      typewriterTimeout = setTimeout(tick, wait);
       return;
     }
 
@@ -2138,7 +2144,7 @@ function typewrite(html, container, onDone, narratorMode = false) {
       const overflow = cursor.getBoundingClientRect().bottom - (scrollArea.getBoundingClientRect().bottom - margin);
       if (overflow > 0) scrollArea.scrollTo({ top: scrollArea.scrollTop + overflow, behavior: 'instant' });
     }
-    if (cursor) window.SFLivre?.quill?.(cursor);
+    const quillWait = cursor ? (window.SFLivre?.quill?.(cursor) || 0) : 0;
 
     // Pause plus longue sur ponctuation
     const ch = displayed[displayed.length - 1];
@@ -2146,6 +2152,7 @@ function typewrite(html, container, onDone, narratorMode = false) {
     if (['.', '!', '?'].includes(ch)) delay = speed * 8;
     else if ([',', ';', ':'].includes(ch)) delay = speed * 3;
     else if (ch === '\n') delay = speed * 4;
+    delay = Math.max(delay, quillWait);
 
     typewriterTimeout = setTimeout(tick, delay);
   }
