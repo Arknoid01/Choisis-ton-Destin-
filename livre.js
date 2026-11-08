@@ -200,7 +200,7 @@ window.SFLivre = (function () {
   }
 
   // ── La plume qui écrit le récit (mode papier) ──
-  // Plume 3D (Meshy → plume_render.py), plume d'écriture plume4 : bec à 8,7 % / 94 % de l'image (assets/livre/plume.webp)
+  // Plume 3D (Meshy → plume_render.py), plume d'écriture plume5 (lisse, longue) : bec à 9,2 % / 98,5 % de l'image (assets/livre/plume.webp)
   let quillEl = null, quillHide = null, quillN = 0, lastX = 0, lastY = 0;
   function quill(cursor) {
     if (!cursor || !paperOn()) return;

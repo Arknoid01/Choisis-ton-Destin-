@@ -563,7 +563,7 @@ window.SFMaison = (function () {
       b.type = 'button'; b.className = 'm-item' + (it.featured ? ' featured' : '') + (it.wide ? ' wide' : '') + (it.more ? ' more' : '');
       if (sub) b.title = fill(sub, it.vars);
       b.style.setProperty('--i', i);
-      b.style.setProperty('--aura', aura(it.key));
+      if (room === 'hall') b.style.setProperty('--aura', aura(it.key));   // couleurs : Hall seulement, ailleurs or uni
       b.innerHTML = `<span class="ic">${it.ic}</span><span><b>${esc(fill(title, it.vars))}</b><small>${esc(fill(sub, it.vars))}</small></span>${it.tag ? `<span class="tag">${esc(it.tag)}</span>` : ''}`;
       b.addEventListener('click', it.action);
       box.appendChild(b);

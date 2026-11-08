@@ -69,10 +69,10 @@
 @keyframes portal-core { 0%, 55% { transform: scale(.8); } 70% { transform: scale(1.4); } 100% { transform: scale(3); } }
 @keyframes portal-flash { 0%, 72% { opacity: 0; } 84% { opacity: .85; } 100% { opacity: 0; } }
 .portal-flash { background: radial-gradient(circle, #fffaf0, #f3dfae 60%, #d9bd84); }
-@keyframes portal-suck { to { opacity: 0; transform: scale(.15) rotate(-35deg); filter: blur(4px); } }
+@keyframes portal-suck { to { opacity: 0; transform: scale(.15) rotate(-35deg); } }
 @keyframes portal-bg { 0%, 82% { opacity: 1; } 100% { opacity: 0; } }
 body.portal-arrive #content > * { animation: portal-land 1.1s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes portal-land { from { opacity: 0; transform: scale(1.12); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes portal-land { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }
 
 /* ══════════════════════════════════════════════════════════════
    PAYSAGE : le livre
@@ -262,8 +262,8 @@ body.bk-paper .scene-text .cursor, body.bk-paper .narrator-text .cursor { opacit
 .pp-quill.on { opacity: 1; }
 /* 76 px ; la pointe du bec est à 14 % / 96,5 % de l'image → on la pose sur la dernière lettre */
 .pp-quill-in {
-  position: absolute; width: 84px; height: 84px; left: calc(-84px * .087); top: calc(-84px * .94);
-  background: url("assets/livre/plume.webp") center / contain no-repeat; transform-origin: 8.7% 94%;
+  position: absolute; width: 96px; height: 96px; left: calc(-96px * .092); top: calc(-96px * .985);
+  background: url("assets/livre/plume.webp") center / contain no-repeat; transform-origin: 9.2% 98.5%;
   filter: drop-shadow(0 0 1px rgba(90,60,25,.55)) drop-shadow(0 0 5px rgba(232,200,119,.4)) drop-shadow(3px 6px 4px rgba(40,20,0,.38));
   animation: pp-write .22s ease-in-out infinite alternate;
 }
@@ -394,7 +394,7 @@ body.bk-paper .end-stat-label { color: var(--text2); }
   text-align: center; color: #f3dca0; -webkit-text-fill-color: currentColor;
   background: radial-gradient(ellipse closest-side, rgba(14,9,6,.88) 55%, transparent);   /* le titre se lit par-dessus l'étoile */
   text-shadow: 0 0 10px rgba(255,210,130,.55), 0 0 28px rgba(240,180,80,.3);
-  opacity: 1; clip-path: inset(0 100% 0 0); filter: blur(1.5px);
+  opacity: 1; clip-path: inset(0 100% 0 0); will-change: clip-path;
   animation: rite-ink 1.5s 1s cubic-bezier(.4,0,.3,1) both;
 }
 #loading.rite .intro-studio {
@@ -407,7 +407,7 @@ body.bk-paper .end-stat-label { color: var(--text2); }
 @keyframes rite-turn { from { transform: rotate(-20deg); } to { transform: rotate(0); } }
 @keyframes rite-turn-rev { from { transform: rotate(25deg); } to { transform: rotate(0); } }
 @keyframes rite-halo { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
-@keyframes rite-ink { from { opacity: 1; clip-path: inset(0 100% 0 0); filter: blur(1.5px); } 60% { opacity: 1; filter: blur(.6px); } to { opacity: 1; clip-path: inset(0 0 0 0); filter: none; } }
+@keyframes rite-ink { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 /* Le portail part du cercle déjà tracé (pas de « pop » depuis un point) ; le titre est aspiré */
 #loading.rite.portal .portal-ring { animation-name: portal-open-rite; }
 #loading.rite.portal .portal-ring circle, #loading.rite.portal .portal-ring polygon { stroke-dashoffset: 0; }
@@ -419,3 +419,12 @@ body.bk-paper .end-stat-label { color: var(--text2); }
   40%  { transform: scale(1.12); }
   100% { transform: scale(7); }
 }
+
+/* Fluidité (2026-11-08) : pendant le tracé, le dessin du cercle change à chaque image ;
+   les drop-shadow du SVG obligeaient à recalculer deux flous plein cercle par image sur téléphone.
+   On les coupe pendant le rituel (le halo ::before, lui, ne bouge qu'en transform/opacity),
+   on les rend au portail, quand le dessin est figé et que seul le calque grandit. */
+#loading.rite:not(.portal) .portal-ring svg { filter: none; stroke: #f6dfa0; }
+#loading.rite .portal-ring i, #loading.rite .portal-ring::before, #loading .portal-ring { will-change: transform; }
+#loading.rite .intro-title { text-shadow: 0 0 14px rgba(255,210,130,.45); }
+#loading.portal .intro-title, #loading.portal .portal-flash { will-change: transform, opacity; }
