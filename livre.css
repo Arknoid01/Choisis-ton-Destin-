@@ -470,3 +470,21 @@ body.bk-paper .end-stat-label { color: var(--text2); }
   0%, 100% { box-shadow: inset 0 0 0 3px #1c130b, inset 0 0 0 4px rgba(212,176,106,.45), 0 3px 10px rgba(0,0,0,.45), 0 0 10px rgba(240,200,120,.18); }
   50%      { box-shadow: inset 0 0 0 3px #1c130b, inset 0 0 0 4px rgba(212,176,106,.6),  0 3px 10px rgba(0,0,0,.45), 0 0 20px rgba(240,200,120,.45); }
 }
+
+/* ── Bouton « Partager cette fin » (2026-11-08) : l'or pâle sur fond transparent disparaissait sur la feuille.
+   Plaque de cuir à filet d'or, lisible sur le papier comme sur fond sombre. */
+:root body .end-share-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin: 18px auto 0; padding: 11px 22px; border-radius: 999px;
+  background: linear-gradient(180deg, #3e2c1a, #1c130b);
+  border: 1px solid #c9a35c; color: #f0d68e;
+  box-shadow: inset 0 0 0 3px #1c130b, inset 0 0 0 4px rgba(212,176,106,.4), 0 4px 12px rgba(40,20,0,.35);
+  font-family: 'Cinzel', serif; font-size: 12.5px; font-weight: 600; letter-spacing: .12em;
+  text-shadow: 0 0 6px rgba(255,215,140,.35);
+}
+:root body .end-share-btn:hover, :root body .end-share-btn:active {
+  background: linear-gradient(180deg, #4c3720, #24180d); color: #fff1c8;
+  box-shadow: inset 0 0 0 3px #1c130b, inset 0 0 0 4px rgba(212,176,106,.6), 0 4px 14px rgba(40,20,0,.4), 0 0 16px rgba(240,200,120,.3);
+}
+/* Bouton principal de fin sur la feuille : texte crème plutôt que l'encre sombre sur le rouge */
+body.bk-paper .end-btn.primary { color: #fbeed6; text-shadow: 0 1px 0 rgba(0,0,0,.25); }
