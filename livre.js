@@ -148,11 +148,60 @@ window.SFLivre = (function () {
     return true;
   }
 
+  // ── Mode papier : la feuille se déroule à chaque scène (2026-11-08) ──
+  function paperOn() { return document.body.classList.contains('bk-paper') && !active() && !animOff(); }
+  function unroll() {
+    const content = document.getElementById('content');
+    const area = document.getElementById('scroll-area');
+    if (!content || !area || !paperOn()) return;
+    content.classList.remove('pp-unroll'); void content.offsetWidth; content.classList.add('pp-unroll');
+    area.querySelector('.pp-roll')?.remove();
+    const roll = document.createElement('div');
+    roll.className = 'pp-roll';
+    Object.assign(roll.style, { left: (content.offsetLeft - 6) + 'px', width: (content.offsetWidth + 12) + 'px',
+      top: content.offsetTop + 'px', '--pp-travel': content.offsetHeight + 'px' });
+    area.appendChild(roll);
+    roll.addEventListener('animationend', () => roll.remove(), { once: true });
+    setTimeout(() => content.classList.remove('pp-unroll'), 900);
+  }
+
+  // ── La plume qui écrit le récit (mode papier) ──
+  // Plume 3D (Meshy → plume_render.py), pointe du bec à 14 % / 96,5 % de l'image (assets/livre/plume.webp)
+  let quillEl = null, quillHide = null, quillN = 0, lastX = 0;
+  function quill(cursor) {
+    if (!cursor || !paperOn()) return;
+    if (!quillEl) {
+      quillEl = document.createElement('div');
+      quillEl.className = 'pp-quill';
+      quillEl.innerHTML = '<div class="pp-quill-in"></div>';
+      document.body.appendChild(quillEl);
+    }
+    clearTimeout(quillHide);
+    const r = cursor.getBoundingClientRect();
+    const x = r.left + 1, y = r.bottom - 2;
+    quillEl.style.transitionDuration = x < lastX - 40 ? '.22s' : '.07s';   // retour à la ligne : la plume glisse
+    lastX = x;
+    quillEl.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    quillEl.classList.add('on');
+    if (++quillN % 4 === 0) {          // poussière d'or sous la pointe
+      const g = document.createElement('i');
+      g.className = 'pp-glint';
+      g.style.left = (x + Math.random() * 6 - 3) + 'px'; g.style.top = (y - Math.random() * 6) + 'px';
+      document.body.appendChild(g);
+      g.addEventListener('animationend', () => g.remove(), { once: true });
+    }
+  }
+  function quillEnd() {
+    if (!quillEl) return;
+    clearTimeout(quillHide);
+    quillHide = setTimeout(() => quillEl && quillEl.classList.remove('on'), 120);
+  }
+
   // Changement d'orientation : on remet le texte en haut de la bonne zone
   MQ.addEventListener?.('change', () => {
     const s = scroller();
     if (s) s.scrollTop = 0;
   });
 
-  return { active, scroller, askLabel, setFolio, transition, portal };
+  return { active, scroller, askLabel, setFolio, transition, portal, unroll, quill, quillEnd };
 })();

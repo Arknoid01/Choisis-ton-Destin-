@@ -1672,7 +1672,7 @@ function renderScene(scene) {
       <div id="choices-area" class="hidden">${choicesHTML}</div>
      </div></div>
     </div>`;
-  if (window.SFLivre) SFLivre.setFolio(history.length);
+  if (window.SFLivre) { SFLivre.setFolio(history.length); SFLivre.unroll?.(); }
 
   const showChoices = () => {
     const ca = document.getElementById('choices-area');
@@ -2077,6 +2077,7 @@ function typewrite(html, container, onDone, narratorMode = false) {
   const skipHandler = () => {
     skipped = true;
     container.innerHTML = html;
+    window.SFLivre?.quillEnd?.();
     if (onDone) onDone();
     document.getElementById('scroll-area')?.removeEventListener('click', skipHandler);
   };
@@ -2092,6 +2093,7 @@ function typewrite(html, container, onDone, narratorMode = false) {
     if (i >= html.length) {
       // Fin — retirer le curseur
       container.innerHTML = html;
+      window.SFLivre?.quillEnd?.();
       document.getElementById('scroll-area')?.removeEventListener('click', skipHandler);
       if (onDone) onDone();
       return;
@@ -2136,6 +2138,7 @@ function typewrite(html, container, onDone, narratorMode = false) {
       const overflow = cursor.getBoundingClientRect().bottom - (scrollArea.getBoundingClientRect().bottom - margin);
       if (overflow > 0) scrollArea.scrollTo({ top: scrollArea.scrollTop + overflow, behavior: 'instant' });
     }
+    if (cursor) window.SFLivre?.quill?.(cursor);
 
     // Pause plus longue sur ponctuation
     const ch = displayed[displayed.length - 1];

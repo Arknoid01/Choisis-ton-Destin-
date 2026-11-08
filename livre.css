@@ -239,6 +239,47 @@ body.bk-paper.pp-table #content {
   box-shadow: 0 18px 40px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.4), inset 0 0 60px rgba(120,80,30,.25);
   padding-bottom: 60px;
 }
+/* Feuille de taille fixe (elle ne grandit plus au fil du texte) qui se déroule à chaque scène */
+body.bk-paper.pp-table #content { min-height: calc(100% - 58px); box-sizing: border-box; }
+#content.pp-unroll { animation: pp-unroll .7s cubic-bezier(.3,.7,.3,1) both; }
+@keyframes pp-unroll { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.pp-roll {
+  position: absolute; height: 24px; margin-top: -12px; z-index: 3; pointer-events: none; border-radius: 12px;
+  background: linear-gradient(to bottom, #7a5a32, #d9c49a 30%, #f4e8cc 48%, #c9ae7c 70%, #6e4e28);
+  box-shadow: 0 6px 12px rgba(0,0,0,.45);
+  animation: pp-roll .7s cubic-bezier(.3,.7,.3,1) both;
+}
+@keyframes pp-roll {
+  from { transform: translateY(0); opacity: 1; }
+  85%  { opacity: 1; }
+  to   { transform: translateY(var(--pp-travel)); opacity: 0; }
+}
+/* La plume : remplace le curseur clignotant, suit la dernière lettre écrite */
+body.bk-paper .scene-text .cursor, body.bk-paper .narrator-text .cursor { opacity: 0; animation: none; }
+.pp-quill {
+  position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 60; pointer-events: none;
+  transition: transform .07s linear, opacity .35s ease; opacity: 0;
+}
+.pp-quill.on { opacity: 1; }
+/* 76 px ; la pointe du bec est à 14 % / 96,5 % de l'image → on la pose sur la dernière lettre */
+.pp-quill-in {
+  position: absolute; width: 76px; height: 76px; left: calc(-76px * .14); top: calc(-76px * .965);
+  background: url("assets/livre/plume.webp") center / contain no-repeat; transform-origin: 14% 96.5%;
+  filter: drop-shadow(0 0 5px rgba(232,200,119,.45)) drop-shadow(3px 6px 4px rgba(40,20,0,.35));
+  animation: pp-write .22s ease-in-out infinite alternate;
+}
+.pp-quill:not(.on) .pp-quill-in { animation: none; transform: translate(6px,-14px) rotate(8deg); transition: transform .35s ease; }
+@keyframes pp-write {
+  from { transform: rotate(-3deg) translate(0, 0); }
+  to   { transform: rotate(3deg) translate(1px, -2px); }
+}
+.pp-glint {
+  position: fixed; width: 4px; height: 4px; margin: -2px; border-radius: 50%; z-index: 59; pointer-events: none;
+  background: #ffe7a0; box-shadow: 0 0 6px 2px rgba(255,210,110,.8);
+  animation: pp-glint .8s ease-out forwards;
+}
+@keyframes pp-glint { to { transform: translate(-6px, -18px) scale(.2); opacity: 0; } }
+
 body.bk-paper .scene-text { font-weight: 500; color: var(--text); font-size: 18px; }
 body.bk-paper .scene-text em { color: var(--accent); font-style: italic; font-weight: 600; }
 body.bk-paper .scene-text strong { color: var(--accent2); }
@@ -265,5 +306,5 @@ body.bk-paper #content img { filter: sepia(.25) contrast(.95); border-radius: 2p
 body.bk-paper .stat-notif:not(.stat-toast) { background: rgba(120,80,30,.08); }
 /* En paysage (double page), le livre a déjà son propre papier : le mode ne touche qu'au fond */
 @media (orientation: landscape) and (min-aspect-ratio: 5/4) and (min-width: 560px) {
-  body.bk-paper.pp-table #content { background: none; box-shadow: none; width: auto; }
+  body.bk-paper.pp-table #content { background: none; box-shadow: none; width: auto; min-height: 0; }
 }

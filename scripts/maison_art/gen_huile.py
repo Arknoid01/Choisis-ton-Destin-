@@ -146,7 +146,7 @@ def cmd_hires(strip_path, out):
     res.save(out); print('fini', res.size)
 
 
-def cmd_affine(strip_path, out, height=2400, tile=1024, ov=160, denoise=.38):
+def cmd_affine(strip_path, out, height=2400, tile=1024, ov=160, denoise=.38, sharpen=True):
     """Netteté : agrandit à la hauteur réelle de l'écran puis repeint par carrés de `tile` px qui se
     chevauchent (le modèle peint alors les détails à cette échelle au lieu d'étirer l'image)."""
     strip = Image.open(strip_path).convert('RGB')
@@ -155,7 +155,7 @@ def cmd_affine(strip_path, out, height=2400, tile=1024, ov=160, denoise=.38):
     res = big.copy()
     # Contours accentués avant la passe : à faible débruitage le modèle recopie le flou qu'on lui donne.
     # (testé 2026-11-06 : .30 = presque rien ; .38 net sans invention ; ≥ .45 ajoute fresques et personnages)
-    big = big.filter(ImageFilter.UnsharpMask(radius=2.5, percent=140, threshold=2))
+    if sharpen: big = big.filter(ImageFilter.UnsharpMask(radius=2.5, percent=140, threshold=2))
     def starts(total):
         n = max(1, -(-(total - ov) // (tile - ov)))
         step = (total - tile) / max(1, n - 1)
@@ -181,8 +181,44 @@ def cmd_affine(strip_path, out, height=2400, tile=1024, ov=160, denoise=.38):
     res.save(out); print('fini', res.size)
 
 
+def upscale_model(img, model):
+    """Agrandit ×4 par un modèle ESRGAN du volume (ComfyUI ImageUpscaleWithModel)."""
+    name = upload(img)
+    wf = {"img": {"class_type": "LoadImage", "inputs": {"image": name}},
+          "m": {"class_type": "UpscaleModelLoader", "inputs": {"model_name": model}},
+          "u": {"class_type": "ImageUpscaleWithModel", "inputs": {"upscale_model": ["m", 0], "image": ["img", 0]}},
+          "s": {"class_type": "SaveImage", "inputs": {"images": ["u", 0], "filename_prefix": "huile/up"}}}
+    return run(wf)
+
+
+def cmd_affine2x(strip_path, out, final_h=2400, denoise=.35):
+    """Netteté ++ (2026-11-08) : repeint à DOUBLE hauteur (4800) puis réduit à 2400 → détail fin réel.
+    Si UPSCALER (modèle ESRGAN du volume) est donné, la bande est d'abord agrandie par lui, par morceaux."""
+    strip = Image.open(strip_path).convert('RGB')
+    up = os.environ.get('UPSCALER')
+    if up:
+        parts, n = [], 6; w = strip.width // n
+        for i in range(n):
+            x0, x1 = max(0, i * w - 32), min(strip.width, (i + 1) * w + 32)
+            t = upscale_model(strip.crop((x0, 0, x1, strip.height)), up)
+            k = t.width / (x1 - x0)
+            parts.append((t, x0, k))
+            print('esrgan', i, flush=True)
+        k = parts[0][2]
+        big = Image.new('RGB', (round(strip.width * k), round(strip.height * k)))
+        for t, x0, _ in parts:
+            l = 0 if x0 == 0 else round(32 * k)
+            big.paste(t.crop((l, 0, t.width, t.height)), (round(x0 * k) + l, 0))
+        tmp = out + '.esrgan.png'; big.save(tmp); strip_path = tmp
+    cmd_affine(strip_path, out + '.4800.png', height=final_h * 2, denoise=denoise, sharpen=not up)
+    big = Image.open(out + '.4800.png')
+    W = int(big.width * final_h / big.height) // 8 * 8
+    big.resize((W, final_h), Image.LANCZOS).save(out); print('réduit', W, final_h)
+
+
 a = sys.argv[1:] if __name__ == '__main__' else ['']
 if a[0] == 'zones': cmd_zones(a[1], a[2], [int(x) for x in a[3:]] or [501, 502])
 elif a[0] == 'montage': cmd_montage(a[1], a[2], [int(x) for x in a[3:]])
 elif a[0] == 'hires': cmd_hires(a[1], a[2])
 elif a[0] == 'affine': cmd_affine(a[1], a[2])
+elif a[0] == 'affine2x': cmd_affine2x(a[1], a[2])
