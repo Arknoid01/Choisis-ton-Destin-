@@ -1,4 +1,4 @@
-# Instructions agents (Fableris / StoryForge)
+# Instructions agents (Fableris)
 
 ## Branches
 

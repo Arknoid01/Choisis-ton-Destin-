@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>StoryForge — Éditeur</title>
+<title>Fableris Creator</title>
 <script src="capacitor.js"></script>
 <link rel="stylesheet" href="sf-fonts.css">
 <style>
@@ -1773,7 +1773,7 @@ const EDITOR_I18N = {
     projectPlaceholder:'Nom du projet', kidsTitle:'Histoire pour enfants', statsBtn:'⚙ Stats', themeBtn:'🎨 Thème', layoutBtn:'⊞ Ordonner', importBtn:'↑ Importer', exportTxtBtn:'✎ Export TXT', exportJsonBtn:'↓ Export JSON', testBtn:'Tester l\'aperçu', sendBtn:'✉ Envoyer en 1 clic', templatesBtn:'📋 Modèles',
     challengeBanner:'Micro-défi : écris 12 scènes et 2 fins — pas une saga !', templateModalTitle:'Choisir un modèle', templateModalSub:'Des bases prêtes à personnaliser. Remplacez les textes, testez, puis envoyez en un clic.',
     templateMysteryTitle:'Mystère court', templateMysteryDesc:'5 scènes, 2 fins — ambiance énigme et choix tendus.',
-    templateKidsTitle:'Histoire enfant', templateKidsDesc:'5 scènes douces, mode enfant activé.',
+    templateKidsTitle:'Histoire enfant', templateKidsDesc:'5 scènes douces, Fableris Kids activé.',
     templateMicroTitle:'Micro-défi express', templateMicroDesc:'Le format du concours : court, jouable, publiable.',
     templateApplied:'Modèle chargé ✓',     sendToastMail:'Ouverture de votre messagerie…', sendToastShare:'Choisis Gmail, WhatsApp, Drive… puis envoie à contact@philia-interactive.com',
     sendModalTitle:'Envoyer votre histoire', sendModalSub:'Remplis ce formulaire — ton histoire sera exportée en JSON, prête à partager.',
@@ -1808,10 +1808,10 @@ const EDITOR_I18N = {
     narratorLabel:'Narrateur',
     sceneImmersion:'Immersion de la scène', arrivalTransition:'Transition d\'arrivée', arrivalSound:'Son d\'arrivée', startScene:'Scène de départ', endScene:'Scène finale', choices:'Choix', addChoice:'+ Ajouter un choix', choice:'Choix', choiceText:'Texte du choix', choiceTextPh:'Ex: Accepter le contrat', choiceVar:'Tu peux écrire <code>{{player}}</code> dans un choix.', leadsTo:'Mène vers', noDestination:'— Aucune destination —', clickEffect:'Effet au clic', clickSound:'Son au clic', statEffects:'Effets sur les stats', effect:'+ Effet', noTitle:'Sans titre', choicesCount:'choix', needOneScene:'Au moins une scène requise', defineStats:'Définis d\'abord des stats', invalidFormat:'Format invalide', addLinkedScene:'Créer une scène liée', addLinkedSceneDesc:'Choisis depuis quelle scène et quelle réponse le joueur arrivera sur la nouvelle tuile.', sourceScene:'Scène source', sourceHint:'La nouvelle scène sera reliée depuis cette scène.', sourceChoice:'Réponse source', createNewChoice:'Créer une nouvelle réponse', newChoiceText:'Texte de la nouvelle réponse', newChoiceTextDefault:'Continuer', newSceneName:'Titre de la nouvelle scène', cancel:'Annuler', createScene:'Créer la scène', sceneCreatedLinked:'Scène créée et reliée ✦', sceneCreated:'Scène créée ✦', deletedScene:'Scène supprimée',
     transitions:{fade:'Fondu doux', glitch:'Glitch numérique', scanline:'Scanlines', flash:'Flash rapide', none:'Aucune'}, clicks:{pulse:'Pulse néon', shake:'Secousse', glitch:'Glitch', flash:'Flash', vibrate:'Vibration mobile', none:'Aucun'}, sounds:{none:'Aucun', click_neon:'Clic néon', glitch:'Glitch court', success:'Succès', error:'Erreur'},
-    healthReady:'✓ Prête', healthWarn:'⚠ {n} avert.', healthError:'✕ {n} erreur(s)', healthOk:'Aucun problème détecté', healthNoStart:'Aucune scène de départ définie', healthMultiStart:'{n} scènes de départ', healthEmptyText:'"{t}" — texte vide', healthNoLink:'"{t}" — choix {i} sans destination', healthDeadLink:'"{t}" — destination supprimée', healthNoChoice:'"{t}" — sans choix, non finale', healthStatsNotArray:'stats doit être un tableau (pas un objet)', healthStatNoId:'Stat #{i} sans id valide', healthStatDuplicate:'Stat en double : "{id}"', healthEffectsNotArray:'"{t}" — choix {i} : effects doit être un tableau', healthEffectNoStat:'"{t}" — choix {i} : effect sans champ stat', healthEffectBadStat:'"{t}" — choix {i} : stat "{s}" inexistante (effect)', healthEffectBadVal:'"{t}" — choix {i} : val non numérique pour "{s}"', healthRequiresBadType:'"{t}" — choix {i} : requires doit être un objet', healthRequiresEmpty:'"{t}" — choix {i} : requires vide', healthRequiresNoStat:'"{t}" — choix {i} : requires.stat manquant ou invalide', healthRequiresBadStat:'"{t}" — choix {i} : requires.stat "{s}" inexistante', healthRequiresBadMin:'"{t}" — choix {i} : requires.min doit être un nombre', healthRequiresBadMax:'"{t}" — choix {i} : requires.max doit être un nombre', healthRequiresBadLegacy:'"{t}" — choix {i} : requires["{s}"] doit être un nombre', healthRequiresBadLegacyStat:'"{t}" — choix {i} : requires["{s}"] référence une stat inexistante', searchNoResult:'Aucun résultat', undone:'↩ Annulé', redone:'↪ Rétabli', nodeColor:'🎨 Couleur du nœud', kidsOn:'🧒 Mode enfant activé', kidsOff:'Mode enfant désactivé', playerOn:'👤 Prénom activé', playerOff:'Prénom désactivé', kidsLabel:'Histoire pour enfants', playerLabel:'Demander le prénom', healthTitle:'Santé de l\'histoire',
+    healthReady:'✓ Prête', healthWarn:'⚠ {n} avert.', healthError:'✕ {n} erreur(s)', healthOk:'Aucun problème détecté', healthNoStart:'Aucune scène de départ définie', healthMultiStart:'{n} scènes de départ', healthEmptyText:'"{t}" — texte vide', healthNoLink:'"{t}" — choix {i} sans destination', healthDeadLink:'"{t}" — destination supprimée', healthNoChoice:'"{t}" — sans choix, non finale', healthStatsNotArray:'stats doit être un tableau (pas un objet)', healthStatNoId:'Stat #{i} sans id valide', healthStatDuplicate:'Stat en double : "{id}"', healthEffectsNotArray:'"{t}" — choix {i} : effects doit être un tableau', healthEffectNoStat:'"{t}" — choix {i} : effect sans champ stat', healthEffectBadStat:'"{t}" — choix {i} : stat "{s}" inexistante (effect)', healthEffectBadVal:'"{t}" — choix {i} : val non numérique pour "{s}"', healthRequiresBadType:'"{t}" — choix {i} : requires doit être un objet', healthRequiresEmpty:'"{t}" — choix {i} : requires vide', healthRequiresNoStat:'"{t}" — choix {i} : requires.stat manquant ou invalide', healthRequiresBadStat:'"{t}" — choix {i} : requires.stat "{s}" inexistante', healthRequiresBadMin:'"{t}" — choix {i} : requires.min doit être un nombre', healthRequiresBadMax:'"{t}" — choix {i} : requires.max doit être un nombre', healthRequiresBadLegacy:'"{t}" — choix {i} : requires["{s}"] doit être un nombre', healthRequiresBadLegacyStat:'"{t}" — choix {i} : requires["{s}"] référence une stat inexistante', searchNoResult:'Aucun résultat', undone:'↩ Annulé', redone:'↪ Rétabli', nodeColor:'🎨 Couleur du nœud', kidsOn:'🧒 Fableris Kids activé', kidsOff:'Fableris Kids désactivé', playerOn:'👤 Prénom activé', playerOff:'Prénom désactivé', kidsLabel:'Histoire pour enfants', playerLabel:'Demander le prénom', healthTitle:'Santé de l\'histoire',
     uiGuideTitle:'Guide de l\'interface', uiGuideDismiss:'Ne plus afficher ce message', uiGuideClose:'J\'ai compris', uiGuideHelpBtn:'Guide de l\'interface',
-    editorSection:'Éditeur StoryForge — Vue d\'ensemble',
-    editorIntro:'StoryForge est l\'éditeur visuel intégré à Fableris. Il permet de créer des histoires complètes sans toucher au JSON. L\'arbre visuel montre toutes tes scènes et leurs connexions en temps réel.',
+    editorSection:'Fableris Creator — Vue d\'ensemble',
+    editorIntro:'Fableris Creator est l\'éditeur visuel intégré à Fableris. Il permet de créer des histoires complètes sans toucher au JSON. L\'arbre visuel montre toutes tes scènes et leurs connexions en temps réel.',
     tuto1Title:'L\'arbre visuel', tuto1Body:'Chaque bulle est une scène. Les flèches montrent les chemins possibles. Les flèches orange pointillées avec 🔒 indiquent des choix conditionnels. La bulle verte est la scène de départ, les bulles rouges sont les fins. Pince pour zoomer, glisse pour naviguer.',
     tuto2Title:'Éditer une scène', tuto2Body:'Tape sur une scène pour l\'éditer. Tu peux modifier le titre, le lieu (affiché en haut de la scène), le narrateur (texte en italique avant le texte principal), le texte principal, la transition visuelle et l\'illustration emoji. Chaque modification est sauvegardée automatiquement.',
     tuto3Title:'Les choix', tuto3Body:'Chaque scène peut avoir plusieurs choix. Un choix a un texte, une destination (vers quelle scène il mène) et des effets sur les stats. Tu peux ajouter une condition 🔒 — le choix n\'apparaîtra que si le joueur a assez de points dans une stat. Le bouton Lier permet de connecter visuellement deux scènes.',
@@ -1826,7 +1826,7 @@ const EDITOR_I18N = {
     btn6Name:'Exporter JSON', btn6Desc:'Sauvegarde ton histoire en fichier JSON. C\'est le format à envoyer à l\'équipe Fableris pour publication.',
     btn7Name:'Export TXT', btn7Desc:'Exporte ton histoire en texte brut lisible — pratique pour relire, partager ou corriger le texte dans un éditeur externe.',
     btn8Name:'Envoyer', btn8Desc:'Envoie directement ton histoire par e-mail à l\'équipe Fableris pour soumission. Le JSON est joint automatiquement.',
-    btn9Name:'Histoire pour enfants', btn9Desc:'Active le mode enfants — l\'histoire apparaîtra dans le Pack Enfants avec une interface adaptée aux plus jeunes.',
+    btn9Name:'Histoire pour enfants', btn9Desc:'Active Fableris Kids — l\'histoire apparaîtra dans le Pack Enfants avec une interface adaptée aux plus jeunes.',
     btn10Name:'Demander le prénom', btn10Desc:'Si activé, le jeu demande son prénom au joueur avant de commencer. Le prénom peut apparaître dans les textes de l\'histoire.',
     healthTip:'<strong>Badge santé ✓</strong> — En haut à droite de l\'éditeur, ce badge indique l\'état de ton histoire. Vert = tout va bien. Jaune = avertissements. Rouge = erreurs bloquantes (scène sans destination, choix cassé, pas de scène de départ). Clique dessus pour voir la liste détaillée.',
     searchTip:'<strong>🔍 Recherche & Navigation</strong> — Le bouton loupe en bas à gauche de l\'arbre permet de chercher une scène par nom. La minimap en bas à droite donne une vue d\'ensemble et permet de naviguer rapidement dans les grandes histoires. Les boutons +/− et ◎ contrôlent le zoom et recentrent la vue.',
@@ -1875,7 +1875,7 @@ const EDITOR_I18N = {
     projectPlaceholder:'Project name', kidsTitle:'Story for children', statsBtn:'⚙ Stats', themeBtn:'🎨 Theme', layoutBtn:'⊞ Arrange', importBtn:'↑ Import', exportTxtBtn:'✎ Export TXT', exportJsonBtn:'↓ Export JSON', testBtn:'Preview test', sendBtn:'✉ Send in 1 tap', templatesBtn:'📋 Templates',
     challengeBanner:'Micro-challenge: write 12 scenes and 2 endings — not a saga!', templateModalTitle:'Choose a template', templateModalSub:'Ready-made bases to customize. Edit the text, test, then send in one tap.',
     templateMysteryTitle:'Short mystery', templateMysteryDesc:'5 scenes, 2 endings — tense mystery mood.',
-    templateKidsTitle:'Kids story', templateKidsDesc:'5 gentle scenes, kids mode enabled.',
+    templateKidsTitle:'Kids story', templateKidsDesc:'5 gentle scenes, Fableris Kids enabled.',
     templateMicroTitle:'Express micro-challenge', templateMicroDesc:'The contest format: short, playable, publishable.',
     templateApplied:'Template loaded ✓',     sendToastMail:'Opening your email app…', sendToastShare:'Pick Gmail, WhatsApp, Drive… then send to contact@philia-interactive.com',
     sendModalTitle:'Send your story', sendModalSub:'Fill in this form — your story will be exported as JSON, ready to share.',
@@ -1910,10 +1910,10 @@ const EDITOR_I18N = {
     narratorLabel:'Narrator',
     sceneImmersion:'Scene immersion', arrivalTransition:'Arrival transition', arrivalSound:'Arrival sound', startScene:'Start scene', endScene:'Final scene', choices:'Choices', addChoice:'+ Add choice', choice:'Choice', choiceText:'Choice text', choiceTextPh:'Ex: Accept the contract', choiceVar:'You can write <code>{{player}}</code> in a choice.', leadsTo:'Leads to', noDestination:'— No destination —', clickEffect:'Click effect', clickSound:'Click sound', statEffects:'Stat effects', effect:'+ Effect', noTitle:'Untitled', choicesCount:'choices', needOneScene:'At least one scene is required', defineStats:'Define stats first', invalidFormat:'Invalid format', addLinkedScene:'Create linked scene', addLinkedSceneDesc:'Choose which scene and which answer will lead the player to the new tile.', sourceScene:'Source scene', sourceHint:'The new scene will be linked from this scene.', sourceChoice:'Source answer', createNewChoice:'Create a new answer', newChoiceText:'New answer text', newChoiceTextDefault:'Continue', newSceneName:'New scene title', cancel:'Cancel', createScene:'Create scene', sceneCreatedLinked:'Scene created and linked ✦', sceneCreated:'Scene created ✦', deletedScene:'Scene deleted',
     transitions:{fade:'Soft fade', glitch:'Digital glitch', scanline:'Scanlines', flash:'Quick flash', none:'None'}, clicks:{pulse:'Neon pulse', shake:'Shake', glitch:'Glitch', flash:'Flash', vibrate:'Mobile vibration', none:'None'}, sounds:{none:'None', click_neon:'Neon click', glitch:'Short glitch', success:'Success', error:'Error'},
-    healthReady:'✓ Ready', healthWarn:'⚠ {n} warn.', healthError:'✕ {n} error(s)', healthOk:'No issues detected', healthNoStart:'No start scene defined', healthMultiStart:'{n} start scenes', healthEmptyText:'"{t}" — empty text', healthNoLink:'"{t}" — choice {i} has no destination', healthDeadLink:'"{t}" — deleted destination', healthNoChoice:'"{t}" — no choices, not marked as end', healthStatsNotArray:'stats must be an array (not an object)', healthStatNoId:'Stat #{i} has no valid id', healthStatDuplicate:'Duplicate stat: "{id}"', healthEffectsNotArray:'"{t}" — choice {i}: effects must be an array', healthEffectNoStat:'"{t}" — choice {i}: effect missing stat field', healthEffectBadStat:'"{t}" — choice {i}: unknown stat "{s}" in effect', healthEffectBadVal:'"{t}" — choice {i}: non-numeric val for "{s}"', healthRequiresBadType:'"{t}" — choice {i}: requires must be an object', healthRequiresEmpty:'"{t}" — choice {i}: empty requires', healthRequiresNoStat:'"{t}" — choice {i}: requires.stat missing or invalid', healthRequiresBadStat:'"{t}" — choice {i}: requires.stat "{s}" does not exist', healthRequiresBadMin:'"{t}" — choice {i}: requires.min must be a number', healthRequiresBadMax:'"{t}" — choice {i}: requires.max must be a number', healthRequiresBadLegacy:'"{t}" — choice {i}: requires["{s}"] must be a number', healthRequiresBadLegacyStat:'"{t}" — choice {i}: requires["{s}"] references unknown stat', searchNoResult:'No results', undone:'↩ Undone', redone:'↪ Redone', nodeColor:'🎨 Node color', kidsOn:'🧒 Kids mode on', kidsOff:'Kids mode off', playerOn:'👤 Name prompt on', playerOff:'Name prompt off', kidsLabel:'Kids story', playerLabel:'Ask for name', healthTitle:'Story health',
+    healthReady:'✓ Ready', healthWarn:'⚠ {n} warn.', healthError:'✕ {n} error(s)', healthOk:'No issues detected', healthNoStart:'No start scene defined', healthMultiStart:'{n} start scenes', healthEmptyText:'"{t}" — empty text', healthNoLink:'"{t}" — choice {i} has no destination', healthDeadLink:'"{t}" — deleted destination', healthNoChoice:'"{t}" — no choices, not marked as end', healthStatsNotArray:'stats must be an array (not an object)', healthStatNoId:'Stat #{i} has no valid id', healthStatDuplicate:'Duplicate stat: "{id}"', healthEffectsNotArray:'"{t}" — choice {i}: effects must be an array', healthEffectNoStat:'"{t}" — choice {i}: effect missing stat field', healthEffectBadStat:'"{t}" — choice {i}: unknown stat "{s}" in effect', healthEffectBadVal:'"{t}" — choice {i}: non-numeric val for "{s}"', healthRequiresBadType:'"{t}" — choice {i}: requires must be an object', healthRequiresEmpty:'"{t}" — choice {i}: empty requires', healthRequiresNoStat:'"{t}" — choice {i}: requires.stat missing or invalid', healthRequiresBadStat:'"{t}" — choice {i}: requires.stat "{s}" does not exist', healthRequiresBadMin:'"{t}" — choice {i}: requires.min must be a number', healthRequiresBadMax:'"{t}" — choice {i}: requires.max must be a number', healthRequiresBadLegacy:'"{t}" — choice {i}: requires["{s}"] must be a number', healthRequiresBadLegacyStat:'"{t}" — choice {i}: requires["{s}"] references unknown stat', searchNoResult:'No results', undone:'↩ Undone', redone:'↪ Redone', nodeColor:'🎨 Node color', kidsOn:'🧒 Fableris Kids on', kidsOff:'Fableris Kids off', playerOn:'👤 Name prompt on', playerOff:'Name prompt off', kidsLabel:'Kids story', playerLabel:'Ask for name', healthTitle:'Story health',
     uiGuideTitle:'Interface guide', uiGuideDismiss:'Don\'t show this again', uiGuideClose:'Got it', uiGuideHelpBtn:'Interface guide',
-    editorSection:'StoryForge Editor — Overview',
-    editorIntro:'StoryForge is the built-in visual editor. Create complete stories without touching JSON. The visual tree shows all your scenes and their connections in real time.',
+    editorSection:'Fableris Creator — Overview',
+    editorIntro:'Fableris Creator is the built-in visual editor. Create complete stories without touching JSON. The visual tree shows all your scenes and their connections in real time.',
     tuto1Title:'The visual tree', tuto1Body:'Each bubble is a scene. Arrows show possible paths. Orange dashed arrows with 🔒 indicate conditional choices. Green bubble = start, red bubbles = endings. Pinch to zoom, drag to navigate.',
     tuto2Title:'Editing a scene', tuto2Body:'Tap a scene to edit — title, location (shown at the top of the scene), narrator (italic text before the main text), main text, visual transition and emoji illustration. Every change is saved automatically.',
     tuto3Title:'Choices', tuto3Body:'Each scene can have multiple choices with text, destination and stat effects. Add a 🔒 condition so a choice only appears when the player has enough points. The Link button connects two scenes visually.',
@@ -1928,7 +1928,7 @@ const EDITOR_I18N = {
     btn6Name:'Export JSON', btn6Desc:'Save your story as a JSON file — the format to send to the Fableris team for publication.',
     btn7Name:'Export TXT', btn7Desc:'Export your story as plain readable text — handy for proofreading or editing in an external editor.',
     btn8Name:'Send', btn8Desc:'Send your story directly by email to the Fableris team for submission. JSON is attached automatically.',
-    btn9Name:'Kids story', btn9Desc:'Enable kids mode — the story appears in the Kids Pack with an interface adapted for younger players.',
+    btn9Name:'Kids story', btn9Desc:'Enable Fableris Kids — the story appears in the Kids Pack with an interface adapted for younger players.',
     btn10Name:'Ask for name', btn10Desc:'When enabled, the game asks the player their name before starting. The name can appear in story texts.',
     healthTip:'<strong>Health badge ✓</strong> — At the top right of the editor, this badge shows your story status. Green = all good. Yellow = warnings. Red = blocking errors (missing destination, broken choice, no start scene). Click to see the detailed list.',
     searchTip:'<strong>🔍 Search & Navigation</strong> — The magnifier at the bottom left of the tree searches scenes by name. The minimap at the bottom right gives an overview and quick navigation in large stories. +/− and ◎ control zoom and recenter the view.',
@@ -1977,7 +1977,7 @@ const EDITOR_I18N = {
     projectPlaceholder:'Nombre del proyecto', kidsTitle:'Historia para niños', statsBtn:'⚙ Stats', themeBtn:'🎨 Tema', layoutBtn:'⊞ Ordenar', importBtn:'↑ Importar', exportTxtBtn:'✎ Exportar TXT', exportJsonBtn:'↓ Exportar JSON', testBtn:'Vista previa', sendBtn:'✉ Enviar en 1 clic', templatesBtn:'📋 Plantillas',
     challengeBanner:'Micro-reto: escribe 12 escenas y 2 finales — ¡no una saga!', templateModalTitle:'Elegir una plantilla', templateModalSub:'Bases listas para personalizar. Edita, prueba y envía en un clic.',
     templateMysteryTitle:'Misterio corto', templateMysteryDesc:'5 escenas, 2 finales — ambiente de enigma.',
-    templateKidsTitle:'Historia infantil', templateKidsDesc:'5 escenas suaves, modo infantil activado.',
+    templateKidsTitle:'Historia infantil', templateKidsDesc:'5 escenas suaves, Fableris Kids activado.',
     templateMicroTitle:'Micro-reto exprés', templateMicroDesc:'El formato del concurso: corto, jugable, publicable.',
     templateApplied:'Plantilla cargada ✓',     sendToastMail:'Abriendo tu correo…', sendToastShare:'Elige Gmail, WhatsApp, Drive… y envía a contact@philia-interactive.com',
     sendModalTitle:'Enviar tu historia', sendModalSub:'Rellena este formulario — tu historia se exportará en JSON, lista para compartir.',
@@ -2012,10 +2012,10 @@ const EDITOR_I18N = {
     narratorLabel:'Narrador',
     sceneImmersion:'Inmersión de la escena', arrivalTransition:'Transición de llegada', arrivalSound:'Sonido de llegada', startScene:'Escena inicial', endScene:'Escena final', choices:'Elecciones', addChoice:'+ Añadir elección', choice:'Elección', choiceText:'Texto de la elección', choiceTextPh:'Ej: Aceptar el contrato', choiceVar:'Puedes escribir <code>{{player}}</code> en una elección.', leadsTo:'Lleva a', noDestination:'— Sin destino —', clickEffect:'Efecto al tocar', clickSound:'Sonido al tocar', statEffects:'Efectos en stats', effect:'+ Efecto', noTitle:'Sin título', choicesCount:'elecciones', needOneScene:'Se requiere al menos una escena', defineStats:'Define stats primero', invalidFormat:'Formato inválido', addLinkedScene:'Crear escena vinculada', addLinkedSceneDesc:'Elige desde qué escena y qué respuesta llevará al jugador a la nueva tarjeta.', sourceScene:'Escena de origen', sourceHint:'La nueva escena se vinculará desde esta escena.', sourceChoice:'Respuesta de origen', createNewChoice:'Crear una nueva respuesta', newChoiceText:'Texto de la nueva respuesta', newChoiceTextDefault:'Continuar', newSceneName:'Título de la nueva escena', cancel:'Cancelar', createScene:'Crear escena', sceneCreatedLinked:'Escena creada y vinculada ✦', sceneCreated:'Escena creada ✦', deletedScene:'Escena eliminada',
     transitions:{fade:'Fundido suave', glitch:'Glitch digital', scanline:'Scanlines', flash:'Flash rápido', none:'Ninguna'}, clicks:{pulse:'Pulso neón', shake:'Sacudida', glitch:'Glitch', flash:'Flash', vibrate:'Vibración móvil', none:'Ninguno'}, sounds:{none:'Ninguno', click_neon:'Clic neón', glitch:'Glitch corto', success:'Éxito', error:'Error'},
-    healthReady:'✓ Lista', healthWarn:'⚠ {n} advert.', healthError:'✕ {n} error(s)', healthOk:'Sin problemas detectados', healthNoStart:'Sin escena de inicio definida', healthMultiStart:'{n} escenas de inicio', healthEmptyText:'"{t}" — texto vacío', healthNoLink:'"{t}" — elección {i} sin destino', healthDeadLink:'"{t}" — destino eliminado', healthNoChoice:'"{t}" — sin elecciones, no es final', healthStatsNotArray:'stats debe ser un array (no un objeto)', healthStatNoId:'Stat #{i} sin id válido', healthStatDuplicate:'Stat duplicada: "{id}"', healthEffectsNotArray:'"{t}" — elección {i}: effects debe ser un array', healthEffectNoStat:'"{t}" — elección {i}: effect sin campo stat', healthEffectBadStat:'"{t}" — elección {i}: stat "{s}" inexistente (effect)', healthEffectBadVal:'"{t}" — elección {i}: val no numérico para "{s}"', healthRequiresBadType:'"{t}" — elección {i}: requires debe ser un objeto', healthRequiresEmpty:'"{t}" — elección {i}: requires vacío', healthRequiresNoStat:'"{t}" — elección {i}: requires.stat ausente o inválido', healthRequiresBadStat:'"{t}" — elección {i}: requires.stat "{s}" inexistente', healthRequiresBadMin:'"{t}" — elección {i}: requires.min debe ser un número', healthRequiresBadMax:'"{t}" — elección {i}: requires.max debe ser un número', healthRequiresBadLegacy:'"{t}" — elección {i}: requires["{s}"] debe ser un número', healthRequiresBadLegacyStat:'"{t}" — elección {i}: requires["{s}"] referencia una stat inexistente', searchNoResult:'Sin resultados', undone:'↩ Deshecho', redone:'↪ Rehecho', nodeColor:'🎨 Color del nodo', kidsOn:'🧒 Modo infantil activado', kidsOff:'Modo infantil desactivado', playerOn:'👤 Nombre activado', playerOff:'Nombre desactivado', kidsLabel:'Historia para niños', playerLabel:'Pedir nombre', healthTitle:'Salud de la historia',
+    healthReady:'✓ Lista', healthWarn:'⚠ {n} advert.', healthError:'✕ {n} error(s)', healthOk:'Sin problemas detectados', healthNoStart:'Sin escena de inicio definida', healthMultiStart:'{n} escenas de inicio', healthEmptyText:'"{t}" — texto vacío', healthNoLink:'"{t}" — elección {i} sin destino', healthDeadLink:'"{t}" — destino eliminado', healthNoChoice:'"{t}" — sin elecciones, no es final', healthStatsNotArray:'stats debe ser un array (no un objeto)', healthStatNoId:'Stat #{i} sin id válido', healthStatDuplicate:'Stat duplicada: "{id}"', healthEffectsNotArray:'"{t}" — elección {i}: effects debe ser un array', healthEffectNoStat:'"{t}" — elección {i}: effect sin campo stat', healthEffectBadStat:'"{t}" — elección {i}: stat "{s}" inexistente (effect)', healthEffectBadVal:'"{t}" — elección {i}: val no numérico para "{s}"', healthRequiresBadType:'"{t}" — elección {i}: requires debe ser un objeto', healthRequiresEmpty:'"{t}" — elección {i}: requires vacío', healthRequiresNoStat:'"{t}" — elección {i}: requires.stat ausente o inválido', healthRequiresBadStat:'"{t}" — elección {i}: requires.stat "{s}" inexistente', healthRequiresBadMin:'"{t}" — elección {i}: requires.min debe ser un número', healthRequiresBadMax:'"{t}" — elección {i}: requires.max debe ser un número', healthRequiresBadLegacy:'"{t}" — elección {i}: requires["{s}"] debe ser un número', healthRequiresBadLegacyStat:'"{t}" — elección {i}: requires["{s}"] referencia una stat inexistente', searchNoResult:'Sin resultados', undone:'↩ Deshecho', redone:'↪ Rehecho', nodeColor:'🎨 Color del nodo', kidsOn:'🧒 Fableris Kids activado', kidsOff:'Fableris Kids desactivado', playerOn:'👤 Nombre activado', playerOff:'Nombre desactivado', kidsLabel:'Historia para niños', playerLabel:'Pedir nombre', healthTitle:'Salud de la historia',
     uiGuideTitle:'Guía de la interfaz', uiGuideDismiss:'No volver a mostrar este mensaje', uiGuideClose:'Entendido', uiGuideHelpBtn:'Guía de la interfaz',
-    editorSection:'Editor StoryForge — Vista general',
-    editorIntro:'StoryForge es el editor visual integrado. Permite crear historias completas sin tocar el JSON. El árbol visual muestra todas tus escenas y sus conexiones en tiempo real.',
+    editorSection:'Fableris Creator — Vista general',
+    editorIntro:'Fableris Creator es el editor visual integrado. Permite crear historias completas sin tocar el JSON. El árbol visual muestra todas tus escenas y sus conexiones en tiempo real.',
     tuto1Title:'El árbol visual', tuto1Body:'Cada burbuja es una escena. Las flechas muestran los caminos posibles. Las flechas naranjas punteadas con 🔒 indican elecciones condicionales. La burbuja verde es el inicio, las rojas son finales. Pellizca para hacer zoom, desliza para navegar.',
     tuto2Title:'Editar una escena', tuto2Body:'Toca una escena para editarla — título, lugar (mostrado arriba de la escena), narrador (texto en cursiva antes del texto principal), texto principal, transición visual e ilustración emoji. Cada cambio se guarda automáticamente.',
     tuto3Title:'Las elecciones', tuto3Body:'Cada escena puede tener varias elecciones con texto, destino y efectos en stats. Añade una condición 🔒 para que solo aparezca con suficientes puntos. El botón Vincular conecta dos escenas visualmente.',
@@ -2030,7 +2030,7 @@ const EDITOR_I18N = {
     btn6Name:'Exportar JSON', btn6Desc:'Guarda tu historia como archivo JSON — el formato para enviar al equipo Fableris para publicación.',
     btn7Name:'Export TXT', btn7Desc:'Exporta tu historia como texto plano legible — práctico para revisar o corregir en un editor externo.',
     btn8Name:'Enviar', btn8Desc:'Envía directamente tu historia por email al equipo Fableris para envío. El JSON se adjunta automáticamente.',
-    btn9Name:'Historia infantil', btn9Desc:'Activa el modo infantil — la historia aparecerá en el Pack Infantil con una interfaz adaptada a los más jóvenes.',
+    btn9Name:'Historia infantil', btn9Desc:'Activa Fableris Kids — la historia aparecerá en el Pack Infantil con una interfaz adaptada a los más jóvenes.',
     btn10Name:'Pedir nombre', btn10Desc:'Si está activado, el juego pide el nombre del jugador antes de empezar. Puede aparecer en los textos de la historia.',
     healthTip:'<strong>Badge de salud ✓</strong> — Arriba a la derecha del editor, este badge indica el estado de tu historia. Verde = todo bien. Amarillo = advertencias. Rojo = errores bloqueantes (destino ausente, elección rota, sin escena de inicio). Haz clic para ver la lista detallada.',
     searchTip:'<strong>🔍 Búsqueda & Navegación</strong> — La lupa abajo a la izquierda del árbol busca escenas por nombre. El minimapa abajo a la derecha da una vista general y permite navegar rápido en historias grandes. +/− y ◎ controlan el zoom y recentran la vista.',
@@ -2105,7 +2105,7 @@ function presetOptions(list, selected, mapName) {
 
 function applyEditorLanguage() {
   document.documentElement.lang = editorLang;
-  document.title = 'StoryForge Editor';
+  document.title = 'Fableris Creator';
   const projectName = document.getElementById('project-name');
   if (projectName) projectName.placeholder = et('projectPlaceholder');
   const kids = document.querySelector('.kids-toggle'); if (kids) kids.title = et('kidsTitle');
@@ -3779,7 +3779,7 @@ function exportJSON() {
 function exportTXT() {
   let txt = `═══════════════════════════════════════\n`;
   txt += `  ${project.name.toUpperCase()}\n`;
-  txt += `  Export traduction — StoryForge\n`;
+  txt += `  Export traduction — Fableris Creator\n`;
   txt += `═══════════════════════════════════════\n\n`;
 
   txt += `── STATS DU PERSONNAGE ──\n`;
@@ -4076,9 +4076,9 @@ function sendMailBody(filename, meta, jsonText, delivery) {
 
   const blocks = {
     fr: {
-      intro: `Bonjour l'équipe Philia Interactive,\n\nJe vous soumets mon histoire créée avec StoryForge.`,
+      intro: `Bonjour l'équipe Philia Interactive,\n\nJe vous soumets mon histoire créée avec Fableris Creator.`,
       title: 'Titre', author: 'Auteur', email: 'Email', lang: 'Langue',
-      scenes: 'Scènes', endings: 'Fins', kids: 'Mode enfants', message: 'Message',
+      scenes: 'Scènes', endings: 'Fins', kids: 'Fableris Kids', message: 'Message',
       jsonAttached: `Le fichier JSON est joint (${filename}).`,
       jsonInline: 'JSON de l\'histoire :',
       jsonDownloaded: `Le fichier JSON a été enregistré sur l'appareil (${filename}) — merci de le joindre à cet e-mail.`,
@@ -4086,9 +4086,9 @@ function sendMailBody(filename, meta, jsonText, delivery) {
       closing: 'Cordialement'
     },
     en: {
-      intro: `Hello Philia Interactive team,\n\nI am submitting my story created with StoryForge.`,
+      intro: `Hello Philia Interactive team,\n\nI am submitting my story created with Fableris Creator.`,
       title: 'Title', author: 'Author', email: 'Email', lang: 'Language',
-      scenes: 'Scenes', endings: 'Endings', kids: 'Kids mode', message: 'Message',
+      scenes: 'Scenes', endings: 'Endings', kids: 'Fableris Kids', message: 'Message',
       jsonAttached: `The JSON file is attached (${filename}).`,
       jsonInline: 'Story JSON:',
       jsonDownloaded: `The JSON file was saved on your device (${filename}) — please attach it to this email.`,
@@ -4096,9 +4096,9 @@ function sendMailBody(filename, meta, jsonText, delivery) {
       closing: 'Best regards'
     },
     es: {
-      intro: `Hola equipo Philia Interactive,\n\nLes envío mi historia creada con StoryForge.`,
+      intro: `Hola equipo Philia Interactive,\n\nLes envío mi historia creada con Fableris Creator.`,
       title: 'Título', author: 'Autor', email: 'Email', lang: 'Idioma',
-      scenes: 'Escenas', endings: 'Finales', kids: 'Modo niños', message: 'Mensaje',
+      scenes: 'Escenas', endings: 'Finales', kids: 'Fableris Kids', message: 'Mensaje',
       jsonAttached: `El archivo JSON está adjunto (${filename}).`,
       jsonInline: 'JSON de la historia:',
       jsonDownloaded: `El archivo JSON se guardó en el dispositivo (${filename}) — por favor adjúntalo a este correo.`,
@@ -4200,7 +4200,7 @@ window.sendStory = sendStory;
 function openMailtoNow(filename, meta, jsonText) {
   const delivery = resolveMailDelivery(jsonText);
   const bodyText = sendMailBody(filename, meta, jsonText, delivery);
-  const subject = encodeURIComponent('[StoryForge] ' + meta.title + ' — ' + meta.author);
+  const subject = encodeURIComponent('[Fableris Creator] ' + meta.title + ' — ' + meta.author);
   const body = encodeURIComponent(bodyText);
   window.location.href = `mailto:${SUBMIT_EMAIL}?subject=${subject}&body=${body}`;
 }
@@ -4208,7 +4208,7 @@ function openMailtoNow(filename, meta, jsonText) {
 function buildMailtoUrl(meta, jsonText) {
   const delivery = resolveMailDelivery(jsonText);
   const bodyText = sendMailBody(_pendingSubmit?.filename || 'histoire.json', meta, jsonText, delivery);
-  const subject = encodeURIComponent('[StoryForge] ' + meta.title + ' — ' + meta.author);
+  const subject = encodeURIComponent('[Fableris Creator] ' + meta.title + ' — ' + meta.author);
   const body = encodeURIComponent(bodyText);
   return { url: `mailto:${SUBMIT_EMAIL}?subject=${subject}&body=${body}`, bodyText };
 }
@@ -4241,7 +4241,7 @@ async function shareStoryFile(blob, filename, meta, jsonText) {
   const lang = meta?.lang || getEditorLang();
   const i18n = EDITOR_I18N[lang] || EDITOR_I18N.fr;
   const mailText = buildShareText(filename, meta, jsonText);
-  const title = '[StoryForge] ' + (meta?.title || i18n.sendDefaultTitle || 'Mon Histoire');
+  const title = '[Fableris Creator] ' + (meta?.title || i18n.sendDefaultTitle || 'Mon Histoire');
 
   if (isNativeApp()) {
     const plugins = window.Capacitor && window.Capacitor.Plugins;
@@ -4395,7 +4395,7 @@ async function dispatchStoryFile(blob, filename, meta, jsonText, shareFile) {
       try {
         const res = await plugins.Filesystem.writeFile({ path: filename, data: base64, directory: 'CACHE' });
         await plugins.Share.share({
-          title: '[StoryForge] ' + meta.title,
+          title: '[Fableris Creator] ' + meta.title,
           text: mailText,
           files: [res.uri],
           dialogTitle: et('sendToastShare')
@@ -4416,7 +4416,7 @@ async function dispatchStoryFile(blob, filename, meta, jsonText, shareFile) {
     try {
       await navigator.share({
         files: [file],
-        title: '[StoryForge] ' + meta.title,
+        title: '[Fableris Creator] ' + meta.title,
         text: mailText
       });
       return true;

@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════
    SFBilling — achats intégrés Google Play (DLC non consommables)
-   Fableris / StoryForge — Philia Interactive
+   Fableris — Philia Interactive
 
    Dépendance : cordova-plugin-purchase v13 (CdvPurchase)
      npm i cordova-plugin-purchase

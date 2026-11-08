@@ -168,7 +168,7 @@ html,body { min-height:100%; background:#0a0a0e; color:#e0d8f0; font-family:'Cor
       <div class="page-icon">✍</div>
       <div class="page-body">
         <h3 id="txt-page5-title">Soumettre une histoire</h3>
-        <p id="txt-page5-body">Tu as une idée d'aventure ? Crée-la dans l'éditeur StoryForge et envoie-la nous. Les meilleures histoires sont publiées officiellement dans l'application. Tu recevras le badge Auteur et des avantages exclusifs.</p>
+        <p id="txt-page5-body">Tu as une idée d'aventure ? Crée-la dans l'éditeur Fableris Creator et envoie-la nous. Les meilleures histoires sont publiées officiellement dans l'application. Tu recevras le badge Auteur et des avantages exclusifs.</p>
       </div>
     </div>
   </div>
@@ -229,9 +229,9 @@ html,body { min-height:100%; background:#0a0a0e; color:#e0d8f0; font-family:'Cor
 
   <!-- ÉDITEUR STORYFORGE -->
   <div class="section fade-in">
-    <div class="section-title" id="txt-editor-section">Éditeur StoryForge — Vue d'ensemble</div>
+    <div class="section-title" id="txt-editor-section">Fableris Creator — Vue d'ensemble</div>
     <p style="font-size:13px;color:var(--dim);margin-bottom:16px;line-height:1.6" id="txt-editor-intro">
-      StoryForge est l'éditeur visuel intégré à Fableris. Il permet de créer des histoires complètes sans toucher au JSON. L'arbre visuel montre toutes tes scènes et leurs connexions en temps réel.
+      Fableris Creator est l'éditeur visuel intégré à Fableris. Il permet de créer des histoires complètes sans toucher au JSON. L'arbre visuel montre toutes tes scènes et leurs connexions en temps réel.
     </p>
 
     <div class="step-card">
@@ -329,7 +329,7 @@ html,body { min-height:100%; background:#0a0a0e; color:#e0d8f0; font-family:'Cor
       <div class="btn-card">
         <div class="btn-card-icon">🧒</div>
         <div class="btn-card-name" id="txt-btn9-name">Histoire pour enfants</div>
-        <div class="btn-card-desc" id="txt-btn9-desc">Active le mode enfants — l'histoire apparaîtra dans le Pack Enfants avec une interface adaptée aux plus jeunes.</div>
+        <div class="btn-card-desc" id="txt-btn9-desc">Active Fableris Kids — l'histoire apparaîtra dans le Pack Enfants avec une interface adaptée aux plus jeunes.</div>
       </div>
       <div class="btn-card">
         <div class="btn-card-icon">👤</div>
@@ -371,7 +371,7 @@ html,body { min-height:100%; background:#0a0a0e; color:#e0d8f0; font-family:'Cor
       <div class="step-num">03</div>
       <div class="step-body">
         <h3 id="txt-step3-title">Importe dans l'éditeur</h3>
-        <p id="txt-step3-body">L'IA génère un fichier JSON complet. Ouvre StoryForge, utilise "Importer JSON" dans le menu ⋯ et ta scène s'affiche directement dans l'arbre visuel.</p>
+        <p id="txt-step3-body">L'IA génère un fichier JSON complet. Ouvre Fableris Creator, utilise "Importer JSON" dans le menu ⋯ et ta scène s'affiche directement dans l'arbre visuel.</p>
       </div>
     </div>
 
@@ -601,8 +601,8 @@ const T = {
     statsInfo: '<strong>Comment fonctionnent les stats ?</strong> Chaque choix peut augmenter une stat — Audace, Prudence, Savoir... Elles influencent les choix disponibles et les fins possibles.',
     stats1Title: 'Fins multiples', stats1Body: 'La plupart des histoires ont plusieurs fins. Pour toutes les découvrir, rejoue en faisant des choix différents. Ta progression est sauvegardée automatiquement.',
     stats2Title: 'Choix conditionnels', stats2Body: 'Un choix grisé avec 🔒 nécessite un niveau de stat suffisant. Rejoue en favorisant cette stat pour débloquer ces chemins cachés.',
-    editorSection: 'Éditeur StoryForge — Vue d\'ensemble',
-    editorIntro: 'StoryForge est l\'éditeur visuel intégré. Il permet de créer des histoires sans toucher au JSON.',
+    editorSection: 'Fableris Creator — Vue d\'ensemble',
+    editorIntro: 'Fableris Creator est l\'éditeur visuel intégré. Il permet de créer des histoires sans toucher au JSON.',
     tuto1Title: 'L\'arbre visuel', tuto1Body: 'Chaque bulle est une scène. Les flèches montrent les chemins. Les flèches orange 🔒 indiquent des choix conditionnels. Bulle verte = départ, rouge = fin. Pince pour zoomer, glisse pour naviguer.',
     tuto2Title: 'Éditer une scène', tuto2Body: 'Tape sur une scène pour l\'éditer — titre, lieu, narrateur, texte, transition, illustration. Chaque modification est sauvegardée automatiquement.',
     tuto3Title: 'Les choix', tuto3Body: 'Chaque scène peut avoir plusieurs choix avec texte, destination et effets sur les stats. Ajoute une condition 🔒 pour qu\'un choix n\'apparaisse qu\'avec assez de points.',
@@ -618,14 +618,14 @@ const T = {
     btn6Name: 'Exporter JSON', btn6Desc: 'Sauvegarde ton histoire en fichier JSON — le format à envoyer pour publication.',
     btn7Name: 'Export TXT', btn7Desc: 'Exporte en texte brut — pratique pour relire ou corriger dans un éditeur externe.',
     btn8Name: 'Envoyer', btn8Desc: 'Envoie ton histoire en un clic depuis l\'éditeur — formulaire intégré, sans export manuel.',
-    btn9Name: 'Histoire pour enfants', btn9Desc: 'Active le mode enfants — l\'histoire apparaîtra dans le Pack Enfants.',
+    btn9Name: 'Histoire pour enfants', btn9Desc: 'Active Fableris Kids — l\'histoire apparaîtra dans le Pack Enfants.',
     btn10Name: 'Demander le prénom', btn10Desc: 'Le jeu demande son prénom au joueur avant de commencer. Il peut apparaître dans les textes.',
     healthTip: '<strong>Badge santé ✓</strong> — Vert = tout va bien. Jaune = avertissements. Rouge = erreurs bloquantes. Clique pour voir la liste détaillée.',
     searchTip: '<strong>🔍 Recherche & Navigation</strong> — Le bouton loupe cherche une scène par nom. La minimap donne une vue d\'ensemble. Les boutons +/− et ◎ contrôlent le zoom.',
     how: 'Créer avec l\'IA',
     step1Title: 'Décris ton idée à l\'IA', step1Body: 'Ouvre ChatGPT, Claude ou Gemini. Décris l\'univers, les personnages, l\'ambiance. Pas besoin de connaître le format technique.',
     step2Title: 'Utilise le prompt Fableris', step2Body: 'Copie le prompt ci-dessous : remplis d\'abord le bloc « Mon histoire » en haut, ajoute le JSON d\'exemple, puis envoie le tout à l\'IA.',
-    step3Title: 'Importe dans l\'éditeur', step3Body: 'L\'IA génère un JSON complet. Ouvre StoryForge, utilise "Importer JSON" dans le menu ⋯.',
+    step3Title: 'Importe dans l\'éditeur', step3Body: 'L\'IA génère un JSON complet. Ouvre Fableris Creator, utilise "Importer JSON" dans le menu ⋯.',
     step4Title: 'Affine et envoie', step4Body: 'Retouche les textes, teste l\'aperçu, puis appuie sur « Envoyer en 1 clic » — le JSON part directement.',
     info: '<strong>Conseil :</strong> Fournis d\'abord un JSON existant à l\'IA pour qu\'elle comprenne la structure, puis demande une nouvelle histoire dans le même format.',
     promptSection: 'Le prompt Fableris',
@@ -720,8 +720,8 @@ Après création du fichier, affiche uniquement le lien vers le fichier génér�
     statsInfo: '<strong>How do stats work?</strong> Each choice can increase a stat — Boldness, Caution, Knowledge... They influence available choices and possible endings.',
     stats1Title: 'Multiple endings', stats1Body: 'Most stories have several endings. To discover them all, replay with different choices. Your progress is automatically saved.',
     stats2Title: 'Conditional choices', stats2Body: 'A grayed-out choice with 🔒 requires enough stat points. Replay focusing on that stat to unlock hidden paths.',
-    editorSection: 'StoryForge Editor — Overview',
-    editorIntro: 'StoryForge is the built-in visual editor. Create stories without touching JSON.',
+    editorSection: 'Fableris Creator — Overview',
+    editorIntro: 'Fableris Creator is the built-in visual editor. Create stories without touching JSON.',
     tuto1Title: 'The visual tree', tuto1Body: 'Each bubble is a scene. Arrows show possible paths. Orange arrows 🔒 indicate conditional choices. Green bubble = start, red = end. Pinch to zoom, drag to navigate.',
     tuto2Title: 'Editing a scene', tuto2Body: 'Tap a scene to edit — title, location, narrator, text, transition, illustration. Changes are automatically saved.',
     tuto3Title: 'Choices', tuto3Body: 'Each scene can have multiple choices with text, destination and stat effects. Add a 🔒 condition so a choice only appears with enough points.',
@@ -737,14 +737,14 @@ Après création du fichier, affiche uniquement le lien vers le fichier génér�
     btn6Name: 'Export JSON', btn6Desc: 'Save your story as a JSON file — the format to submit for publication.',
     btn7Name: 'Export TXT', btn7Desc: 'Export as plain text — handy for proofreading or editing externally.',
     btn8Name: 'Send', btn8Desc: 'Send your story in one tap from the editor — built-in form, no manual export.',
-    btn9Name: 'Kids story', btn9Desc: 'Enable kids mode — the story appears in the Kids Pack.',
+    btn9Name: 'Kids story', btn9Desc: 'Enable Fableris Kids — the story appears in the Kids Pack.',
     btn10Name: 'Ask for name', btn10Desc: 'The game asks the player their name before starting. It can appear in story texts.',
     healthTip: '<strong>Health badge ✓</strong> — Green = all good. Yellow = warnings. Red = blocking errors. Click to see the detailed list.',
     searchTip: '<strong>🔍 Search & Navigation</strong> — The magnifier searches scenes by name. The minimap gives an overview. +/− and ◎ control zoom.',
     how: 'Create with AI',
     step1Title: 'Describe your idea', step1Body: 'Open ChatGPT, Claude or Gemini. Describe the universe, characters, atmosphere. No need to know the technical format.',
     step2Title: 'Use the Fableris prompt', step2Body: 'Copy the prompt below: fill in the « My story » block at the top first, add the example JSON, then send everything to the AI.',
-    step3Title: 'Import into editor', step3Body: 'The AI generates a complete JSON. Open StoryForge, use "Import JSON" in the ⋯ menu.',
+    step3Title: 'Import into editor', step3Body: 'The AI generates a complete JSON. Open Fableris Creator, use "Import JSON" in the ⋯ menu.',
     step4Title: 'Refine and send', step4Body: 'Edit texts, test preview, then tap « Send in 1 tap » — your JSON goes out directly.',
     info: '<strong>Tip:</strong> First give the AI an existing JSON to understand the structure, then ask for a new story in the same format.',
     promptSection: 'The Fableris Prompt',
@@ -839,8 +839,8 @@ After creating the file, display only the link to the generated file.`,
     statsInfo: '<strong>¿Cómo funcionan las estadísticas?</strong> Cada elección puede aumentar una estadística — Audacia, Prudencia, Saber... Influyen en las elecciones disponibles y los finales posibles.',
     stats1Title: 'Finales múltiples', stats1Body: 'La mayoría de historias tienen varios finales. Para descubrirlos todos, vuelve a jugar con elecciones diferentes.',
     stats2Title: 'Elecciones condicionales', stats2Body: 'Una elección en gris con 🔒 requiere estadísticas suficientes. Vuelve a jugar favoreciendo esa estadística.',
-    editorSection: 'Editor StoryForge — Vista general',
-    editorIntro: 'StoryForge es el editor visual integrado. Permite crear historias sin tocar el JSON.',
+    editorSection: 'Fableris Creator — Vista general',
+    editorIntro: 'Fableris Creator es el editor visual integrado. Permite crear historias sin tocar el JSON.',
     tuto1Title: 'El árbol visual', tuto1Body: 'Cada burbuja es una escena. Las flechas muestran los caminos. Las flechas naranjas 🔒 son elecciones condicionales. Verde = inicio, rojo = final. Pellizca para hacer zoom.',
     tuto2Title: 'Editar una escena', tuto2Body: 'Toca una escena para editarla — título, lugar, narrador, texto, transición, ilustración. Los cambios se guardan automáticamente.',
     tuto3Title: 'Las elecciones', tuto3Body: 'Cada escena puede tener varias elecciones con texto, destino y efectos. Añade una condición 🔒 para que aparezca solo con suficientes puntos.',
@@ -856,14 +856,14 @@ After creating the file, display only the link to the generated file.`,
     btn6Name: 'Exportar JSON', btn6Desc: 'Guarda tu historia como archivo JSON — el formato para enviar para publicación.',
     btn7Name: 'Export TXT', btn7Desc: 'Exporta como texto plano — útil para revisar o corregir externamente.',
     btn8Name: 'Enviar', btn8Desc: 'Envía tu historia en un clic desde el editor — formulario integrado, sin exportar manualmente.',
-    btn9Name: 'Historia infantil', btn9Desc: 'Activa el modo infantil — la historia aparece en el Pack Infantil.',
+    btn9Name: 'Historia infantil', btn9Desc: 'Activa Fableris Kids — la historia aparece en el Pack Infantil.',
     btn10Name: 'Pedir nombre', btn10Desc: 'El juego pide el nombre del jugador antes de empezar. Puede aparecer en los textos.',
     healthTip: '<strong>Badge de salud ✓</strong> — Verde = todo bien. Amarillo = advertencias. Rojo = errores bloqueantes. Haz clic para ver la lista.',
     searchTip: '<strong>🔍 Búsqueda & Navegación</strong> — La lupa busca escenas por nombre. El minimapa da una vista general. +/− y ◎ controlan el zoom.',
     how: 'Crear con IA',
     step1Title: 'Describe tu idea', step1Body: 'Abre ChatGPT, Claude o Gemini. Describe el universo, los personajes, el ambiente.',
     step2Title: 'Usa el prompt de Fableris', step2Body: 'Copia el prompt a continuación: rellena primero el bloque « Mi historia » arriba, añade el JSON de ejemplo y envía todo a la IA.',
-    step3Title: 'Importa en el editor', step3Body: 'La IA genera un JSON completo. Abre StoryForge, usa "Importar JSON" en el menú ⋯.',
+    step3Title: 'Importa en el editor', step3Body: 'La IA genera un JSON completo. Abre Fableris Creator, usa "Importar JSON" en el menú ⋯.',
     step4Title: 'Refina y envía', step4Body: 'Edita los textos, prueba la vista previa y pulsa « Enviar en 1 clic » — el JSON sale directamente.',
     info: '<strong>Consejo:</strong> Primero proporciona a la IA un JSON existente para que comprenda la estructura, luego pide una nueva historia en el mismo formato.',
     promptSection: 'El prompt de Fableris',

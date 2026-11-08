@@ -1,4 +1,4 @@
-# Fableris / StoryForge — Roadmap mises à jour
+# Fableris — Roadmap mises à jour
 
 > Dates **cible** de publication · branches GitHub / GitHub Pages  
 > Détail technique complet : [`RELEASES.md`](RELEASES.md)

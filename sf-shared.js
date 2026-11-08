@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   SFShared — utilitaires partagés Fableris / StoryForge
+   SFShared — utilitaires partagés Fableris
    Starter stories, compteur de fins, esc, SHA-256, packs bibliothèque
    ══════════════════════════════════════════════════════════════ */
 
