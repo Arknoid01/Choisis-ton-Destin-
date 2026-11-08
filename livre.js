@@ -137,10 +137,20 @@ window.SFLivre = (function () {
       }
       st = `<polygon points="${pts.join(' ')}" fill="none" stroke-width=".7" pathLength="1"/>`;
     }
-    return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="${id}" d="${circ(r)}"/></defs>` +
-      `<g fill="none" stroke-width=".9"><circle cx="100" cy="100" r="${rOut}" pathLength="1"/><circle cx="100" cy="100" r="${rIn}" pathLength="1"/></g>${st}` +
-      `<text font-size="${size}" letter-spacing="2.2"><textPath href="#${id}" textLength="${(2 * Math.PI * r - 4).toFixed(0)}">` +
-      [...runes.repeat(2)].map((c, k) => `<tspan style="--k:${k}">${c}</tspan>`).join('') + `</textPath></text></svg>`;
+    // Calques séparés pour la fluidité sur téléphone : les traits (tracés en stroke-dashoffset, dessin léger)
+    // et les runes en GROUPS calques figés qui ne font que s'allumer (opacité = travail du compositeur,
+    // aucun redessin du texte à chaque image).
+    const GROUPS = 8, all = [...runes.repeat(2)], per = Math.ceil(all.length / GROUPS);
+    const path = `<defs><path id="${id}" d="${circ(r)}"/></defs>`;
+    const tl = (2 * Math.PI * r - 4).toFixed(0);
+    let out = `<svg class="rc" viewBox="0 0 200 200" aria-hidden="true">` +
+      `<g fill="none" stroke-width=".9"><circle cx="100" cy="100" r="${rOut}" pathLength="1"/><circle cx="100" cy="100" r="${rIn}" pathLength="1"/></g>${st}</svg>`;
+    for (let g = 0; g < GROUPS; g++) {
+      const tsp = all.map((c, k) => Math.floor(k / per) === g ? c : `<tspan fill-opacity="0">${c}</tspan>`).join('');
+      out += `<svg class="rn" style="--g:${g}" viewBox="0 0 200 200" aria-hidden="true">${g === 0 ? path : ''}` +
+        `<text font-size="${size}" letter-spacing="2.2"><textPath href="#${id}" textLength="${tl}">${tsp}</textPath></text></svg>`;
+    }
+    return out;
   }
 
   // ── Portail d'entrée ────────────────────────────────────────
@@ -203,7 +213,10 @@ window.SFLivre = (function () {
   // Plume 3D (Meshy → plume_render.py), plume d'écriture plume5 (lisse, longue) : bec à 9,2 % / 98,5 % de l'image (assets/livre/plume.webp)
   let quillEl = null, quillHide = null, quillN = 0, lastX = 0, lastY = 0;
   function quill(cursor) {
-    if (!cursor || !paperOn()) return;
+    if (!cursor || !paperOn()) return 0;
+    // Choix de Yannick (2026-11-08) : la plume n'écrit que la voix du narrateur ;
+    // le récit lui-même s'affiche sans elle.
+    if (!cursor.closest('.narrator-text')) { quillEnd(); return 0; }
     if (!quillEl) {
       quillEl = document.createElement('div');
       quillEl.className = 'pp-quill';

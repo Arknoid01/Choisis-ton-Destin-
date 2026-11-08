@@ -3292,7 +3292,11 @@ function initCanvas() {
   let frame = 0;
   let rgb = getAccentRgb();
 
+  const loadingEl = document.getElementById('loading');
   function draw() {
+    // Ouverture affichée (elle couvre tout) ou appli en arrière-plan : on ne redessine pas
+    // — sinon une toile plein écran repeinte à chaque image ralentit le rituel d'ouverture.
+    if ((loadingEl && loadingEl.style.display !== 'none') || document.hidden) { requestAnimationFrame(draw); return; }
     // Refresh color every 120 frames in case theme changes
     if (frame % 120 === 0) rgb = getAccentRgb();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
