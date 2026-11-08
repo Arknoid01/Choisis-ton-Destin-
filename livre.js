@@ -17,19 +17,18 @@ window.SFLivre = (function () {
   }
   function active() { return MQ.matches; }
 
-  // ── Mode papier (essai) : off → page → table, clé sf_papier ──
-  const PAPER = ['off', 'page', 'table'];
+  // ── Mode papier : feuille sur la table par défaut, désactivable (clé sf_papier) ──
+  const PAPER = ['table', 'off'];
   const PAPER_TXT = {
-    fr: { t: 'Papier', off: 'Désactivé', page: 'Page de parchemin', table: 'Feuille sur la table' },
-    en: { t: 'Paper', off: 'Off', page: 'Parchment page', table: 'Sheet on the table' },
-    es: { t: 'Papel', off: 'Desactivado', page: 'Página de pergamino', table: 'Hoja sobre la mesa' }
+    fr: { t: 'Papier', off: 'Désactivé', table: 'Feuille sur la table' },
+    en: { t: 'Paper', off: 'Off', table: 'Sheet on the table' },
+    es: { t: 'Papel', off: 'Desactivado', table: 'Hoja sobre la mesa' }
   };
-  function paperMode() { const m = localStorage.getItem('sf_papier'); return PAPER.includes(m) ? m : 'off'; }
+  function paperMode() { const m = localStorage.getItem('sf_papier'); return PAPER.includes(m) ? m : 'table'; }
   function applyPaper() {
     const m = paperMode(), b = document.body;
     if (!b) return;
     b.classList.toggle('bk-paper', m !== 'off');
-    b.classList.toggle('pp-page', m === 'page');
     b.classList.toggle('pp-table', m === 'table');
     const btn = document.getElementById('drawer-paper');
     if (btn) {

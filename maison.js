@@ -13,7 +13,7 @@
 window.SFMaison = (function () {
   'use strict';
 
-  // ── Décor : fresque à l'huile (maison_3d.py → gen_huile.py, 2026-11-06) ──
+  // ── Décor : fresque encre et lavis (maison_3d.py → FRESQUE_STYLE=encre gen_huile.py, 2026-11-08 ; huile du 06/11 dans fableris-art/maison3d/bandes_huile) ──
   // 5 zones de même largeur, dans l'ordre de ROOM_ORDER.
   const ART = {
     portrait: 'assets/maison/archiviste.webp',

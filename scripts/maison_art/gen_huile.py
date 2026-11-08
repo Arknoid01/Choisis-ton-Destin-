@@ -17,6 +17,20 @@ STYLE = ("classic epic fantasy book cover painting, traditional oil on canvas, v
          "of slate blue, moss green, umber and ochre, warm candlelight, restrained, timeless, painterly")
 NEG = ("photo, photorealistic, 3d render, cgi, octane, unreal engine, glossy, plastic, hdr, oversaturated, "
        "text, letters, watermark, signature, frame, people, person, blurry, lowres, deformed")
+# Variantes « dessinées » (2026-11-08, Yannick veut un accueil plus dessiné) : FRESQUE_STYLE=encre|plume
+DESSIN = {
+    'encre': ("illustrated fantasy novel plate, hand drawn pen and ink outlines with watercolor washes on textured paper, "
+              "visible ink linework, light crosshatching in the shadows, muted earthy palette of slate blue, moss green, "
+              "umber and ochre, warm candlelight, storybook illustration"),
+    'plume': ("detailed pen and ink drawing of an old fantasy book illustration, bold black ink contours and fine hatching, "
+              "flat watercolor tints, sepia and ochre with touches of red and slate blue, cream paper texture, hand drawn"),
+}
+FSTYLE = os.environ.get('FRESQUE_STYLE', 'huile')
+if FSTYLE in DESSIN:
+    STYLE = DESSIN[FSTYLE]
+    NEG += ", oil painting, smooth gradients, airbrush, soft blur, photographic lighting"
+DN = float(os.environ.get('DN', '.62'))
+ONLY = os.environ.get('ZONES', '').split(',') if os.environ.get('ZONES') else None
 ARCH = "seen through a great pointed stone archway of an old medieval northern castle, dark carved stone around"
 SCENES = {
     'galerie': "a gallery of magic portals: three tall arched stone portals glowing, the central one opening onto a "
@@ -98,13 +112,14 @@ def cmd_zones(strip_path, out, seeds):
     strip = Image.open(strip_path).convert('RGB')
     assert strip.size == (ZW * 5, ZH), strip.size
     for i, room in enumerate(ORDER):
+        if ONLY and room not in ONLY: continue
         x0, x1, win = zone_window(strip, i, ZW, MARGE)
         w8 = win.width // 8 * 8
         win = win.crop((0, 0, w8, ZH))
         for sd in seeds:
             p = f'{out}/{room}_{sd}.png'
             if os.path.exists(p): continue
-            img2img(win, f'{SCENES[room]}, {ARCH}, {STYLE}', sd, .62).save(p)
+            img2img(win, f'{SCENES[room]}, {ARCH}, {STYLE}', sd, DN).save(p)
             print('ok', room, sd, flush=True)
 
 
