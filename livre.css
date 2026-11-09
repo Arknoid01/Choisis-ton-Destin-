@@ -370,6 +370,10 @@ body.bk-paper .stat-notif:not(.stat-toast) { background: rgba(120,80,30,.08); }
 }
 #menu-drawer .drawer-item:hover, #menu-drawer .drawer-item:active { background: rgba(212,176,106,.08); border-color: rgba(212,176,106,.3); }
 #menu-drawer .drawer-close { border-radius: 50%; background: rgba(20,14,9,.7); }
+/* Barre d'état / barre de navigation Android : le menu ne passe plus dessous
+   (--safe-top vaut 0 si la barre est masquée ; marge droite si la navigation est sur le côté en paysage) */
+#menu-drawer { padding-right: env(safe-area-inset-right, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+#menu-drawer .drawer-header { padding-top: calc(18px + var(--safe-top, 0px)); }
 
 /* ── Fin d'histoire sur papier : stats à l'encre (les couleurs de l'histoire sont trop pâles sur le papier) ── */
 body.bk-paper .end-stat-val { color: var(--accent) !important; font-weight: 600; }
