@@ -40,6 +40,36 @@ ZONES = {
 }
 
 
+# ── Fableris Kids (2026-11-09) : FRESQUE_THEME=kids → la Cabane aux Histoires (livre illustré pour enfants)
+#    FRESQUE_STYLE_KIDS=gouache|aquarelle choisit le rendu
+if os.environ.get('FRESQUE_THEME') == 'kids':
+    KSTYLES = {
+        'gouache': ("children's picture book illustration, gouache and colored pencil on textured paper, soft rounded shapes, "
+                    "bright warm cheerful colors, sunny daylight, cozy and whimsical, simple clean shapes, "
+                    "front view, eye level, same honey-colored wooden plank floor and round rug along the bottom"),
+        'aquarelle': ("whimsical watercolor children's book illustration, loose ink outlines, soft watercolor washes, "
+                      "pastel sky blue, sunflower yellow, coral and leaf green, morning sunlight, cozy and magical, "
+                      "front view, eye level, same honey-colored wooden plank floor and round rug along the bottom"),
+    }
+    STYLE = KSTYLES[os.environ.get('FRESQUE_STYLE_KIDS', 'gouache')]
+    NEG += (", dark, gloomy, horror, scary, gothic, stone, candles, night, photo, photorealistic, 3d render, cgi, "
+            "glossy, harsh shadows, animal, dog")
+    PILLAR = "a thick rounded tree trunk with leaves and a small lantern standing at the {edge} edge of the image, "
+    ZONES = {
+        'hall': "inside a big cozy treehouse made for reading stories, a large round window open on a blue sky and green "
+                "leaves, a hanging swing chair with cushions, colorful bunting flags, a rope ladder, potted plants, "
+                "warm sunlight beams, ",
+        'bibliotheque': "the book corner of the same treehouse, curved wooden shelves full of colorful children's books, "
+                        "big floor cushions, a small reading lamp, paper stars hanging from the ceiling, ",
+        'galerie': "the magic doors corner of the same treehouse, three small round colorful wooden doors set in the wall, "
+                   "slightly open with soft magical light and sparkles coming out, one blue, one yellow, one green, ",
+        'bureau': "the craft corner of the same treehouse, a little wooden desk with crayons, paper and a jar of pencils, "
+                  "children's drawings pinned on the wall, a treasure map of a cute island, a small globe, ",
+        'salon': "the news corner of the same treehouse, a big cork board covered with colorful notes and postcards, "
+                 "a little red mailbox, a cozy sofa with a knitted blanket, a teapot on a small table, ",
+    }
+
+
 def req(path, data=None, ctype=None):
     h = dict(UA)
     if ctype: h['Content-Type'] = ctype
