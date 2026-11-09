@@ -1317,10 +1317,11 @@ function showResumePrompt(savedData, startSceneId) {
 
   const overlay = document.createElement('div');
   overlay.style.cssText = 'position:fixed;inset:0;z-index:400;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px)';
+  overlay.className = 'resume-overlay';
   overlay.innerHTML = `
-    <div style="width:100%;max-width:320px;margin:24px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px 24px;text-align:center">
+    <div class="resume-card" style="width:100%;max-width:320px;margin:24px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px 24px;text-align:center">
       <div style="font-size:28px;margin-bottom:12px">🔖</div>
-      <div style="font-family:'Cinzel',serif;font-size:15px;color:var(--text);letter-spacing:2px;margin-bottom:8px">${t.title}</div>
+      <div class="resume-title" style="font-family:'Cinzel',serif;font-size:15px;color:var(--text);letter-spacing:2px;margin-bottom:8px">${t.title}</div>
       <div style="font-size:12px;color:var(--text2);font-style:italic;margin-bottom:20px">${t.sub}</div>
       <button id="resume-btn" style="width:100%;padding:12px;border:1px solid var(--accent);background:rgba(64,128,255,0.15);color:var(--accent);font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;border-radius:8px;cursor:pointer;margin-bottom:10px">${t.resume}</button>
       <button id="restart-btn" style="width:100%;padding:10px;border:1px solid var(--border);background:none;color:var(--text2);font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;border-radius:8px;cursor:pointer">${t.restart}</button>

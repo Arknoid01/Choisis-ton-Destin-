@@ -226,9 +226,28 @@ html[data-sf-kids] body .scene-text em { color: var(--k-coral-d); font-style: no
 html[data-sf-kids] body .scene-text::first-letter {
   font-family: var(--k-title) !important; font-weight: 600; color: var(--k-coral) !important; text-shadow: none !important;
 }
+/* Narrateur : même famille que les choix (blanc, contour 3 px, ombre « autocollant ») mais en jaune soleil,
+   comme la pastille de lieu, pour ne pas ressembler à un bouton */
 html[data-sf-kids] body .narrator-text {
-  font-size: 17px !important; font-style: normal !important; border-radius: 16px; border-left: 0 !important;
-  background: #eaf6fd !important; color: var(--k-ink) !important;
+  font-size: 17px !important; font-style: normal !important; font-weight: 400 !important;
+  background: #fff !important; color: var(--k-ink) !important;
+  border: 3px solid var(--k-sun) !important; border-radius: 22px !important; box-shadow: 0 4px 0 var(--k-sun-d) !important;
+  padding: 14px 18px !important;
+}
+/* Fenêtre « Reprendre ? » (game.html, styles en ligne sombres) */
+html[data-sf-kids] body .resume-overlay { background: rgba(58,44,79,.45) !important; }
+html[data-sf-kids] body .resume-card {
+  background: var(--k-paper) !important; border: 3px solid var(--k-line) !important; border-radius: 26px !important; box-shadow: var(--k-shadow) !important;
+}
+html[data-sf-kids] body .resume-title { font-family: var(--k-title) !important; font-size: 22px !important; letter-spacing: 0 !important; color: var(--k-ink) !important; }
+html[data-sf-kids] body .resume-card > div:nth-child(3) { font-style: normal !important; font-size: 15px !important; color: var(--k-ink2) !important; }
+html[data-sf-kids] body #resume-btn {
+  background: var(--k-coral) !important; color: #fff !important; border: 0 !important; border-radius: 999px !important;
+  box-shadow: 0 4px 0 var(--k-coral-d) !important; font-family: var(--k-title) !important; font-size: 18px !important; letter-spacing: 0 !important; padding: 14px !important;
+}
+html[data-sf-kids] body #restart-btn {
+  background: #fff !important; color: var(--k-ink) !important; border: 3px solid var(--k-line) !important; border-radius: 999px !important;
+  font-family: var(--k-title) !important; font-size: 16px !important; letter-spacing: 0 !important; padding: 12px !important;
 }
 html[data-sf-kids] body .location-pill {
   font-family: var(--k-title) !important; letter-spacing: .02em !important; text-transform: none !important;
