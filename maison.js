@@ -21,7 +21,9 @@ window.SFMaison = (function () {
     // Fresque coupée en bandes verticales (fresque_0..7.webp) : d'un seul tenant
     // (6856x2400 ≈ 66 Mo décodée) le WebView Android la décodait à mi-résolution
     // → floue. Chaque bande (~8 Mo) est affichée à pleine résolution.
-    fresque: { w: 6856, h: 2400, parts: 8, src: i => `assets/maison/fresque_${i}.webp` }
+    fresque: { w: 6856, h: 2400, parts: 8, src: i => `assets/maison/fresque_${i}.webp` },
+    // Fableris Kids : la Cabane aux Histoires (aquarelle + LoRA StoryBook Redmond, gen_fresque.py FRESQUE_THEME=kids, 2026-11-09)
+    kidsFresque: { w: 6856, h: 2400, parts: 8, src: i => `assets/kids/fresque_${i}.webp` }
   };
 
   // Icônes dessinées (trait doré, currentColor) — cohérentes avec le décor
@@ -222,6 +224,7 @@ window.SFMaison = (function () {
 
   // ── État ───────────────────────────────────────────────────
   let root, current = 'hall', busy = false, lineQueue = [], typing = null, onLinesDone = null;
+  const fresqueArt = () => (kids() ? ART.kidsFresque : ART.fresque);
   const ROOM_ORDER = ['galerie', 'bibliotheque', 'hall', 'bureau', 'salon'];   // de gauche à droite dans la fresque
 
   function lang() {
@@ -524,10 +527,10 @@ window.SFMaison = (function () {
 
     fresqueEl = document.createElement('div');
     fresqueEl.className = 'm-fresque-band';
-    for (let i = 0; i < ART.fresque.parts; i++) {
+    for (let i = 0; i < fresqueArt().parts; i++) {
       const im = new Image();
       im.alt = ''; im.decoding = 'async'; im.draggable = false;
-      im.src = ART.fresque.src(i);
+      im.src = fresqueArt().src(i);
       fresqueEl.appendChild(im);
     }
     root.querySelector('.m-fresque').appendChild(fresqueEl);
@@ -585,12 +588,12 @@ window.SFMaison = (function () {
   function layout() {
     if (!fresqueEl) return;
     const h = root.clientHeight, vw = track.clientWidth || root.clientWidth;
-    fw = h * ART.fresque.w / ART.fresque.h;
+    fw = h * fresqueArt().w / fresqueArt().h;
     zw = fw / ROOM_ORDER.length;
     fresqueEl.style.width = fw + 'px';
     fresqueEl.style.height = h + 'px';
     // Bandes posées bout à bout, 1 px de recouvrement pour ne jamais voir de joint
-    const bw = fw / ART.fresque.parts;
+    const bw = fw / fresqueArt().parts;
     [...fresqueEl.children].forEach((im, i) => { im.style.left = (i * bw) + 'px'; im.style.width = (bw + 1) + 'px'; });
     // Début et fin du trajet : centre de la 1re zone → centre de la dernière
     const n = ROOM_ORDER.length;

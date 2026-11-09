@@ -50,8 +50,14 @@ if os.environ.get('FRESQUE_THEME') == 'kids':
         'aquarelle': ("whimsical watercolor children's book illustration, loose ink outlines, soft watercolor washes, "
                       "pastel sky blue, sunflower yellow, coral and leaf green, morning sunlight, cozy and magical, "
                       "front view, eye level, same honey-colored wooden plank floor and round rug along the bottom"),
+        'livre': ("hand painted watercolor and ink illustration from a classic children's storybook, flat painted look, visible "
+                  "brush texture and pencil outlines, not a photo, warm wooden treehouse walls made of planks, "
+                  "sunflower yellow, coral, sky blue and leaf green, soft morning sunlight, whimsical and cozy, "
+                  "front view, eye level, same honey-colored wooden plank floor and round rug along the bottom"),
     }
     STYLE = KSTYLES[os.environ.get('FRESQUE_STYLE_KIDS', 'gouache')]
+    if os.environ.get('FRESQUE_STYLE_KIDS') == 'livre':
+        NEG += ", photograph, realistic lighting, glass walls, conservatory, sunroom, modern interior, real trees outside" 
     NEG += (", dark, gloomy, horror, scary, gothic, stone, candles, night, photo, photorealistic, 3d render, cgi, "
             "glossy, harsh shadows, animal, dog")
     PILLAR = "a thick rounded tree trunk with leaves and a small lantern standing at the {edge} edge of the image, "
@@ -61,10 +67,12 @@ if os.environ.get('FRESQUE_THEME') == 'kids':
                 "warm sunlight beams, ",
         'bibliotheque': "the book corner of the same treehouse, curved wooden shelves full of colorful children's books, "
                         "big floor cushions, a small reading lamp, paper stars hanging from the ceiling, ",
-        'galerie': "the magic doors corner of the same treehouse, three small round colorful wooden doors set in the wall, "
-                   "slightly open with soft magical light and sparkles coming out, one blue, one yellow, one green, ",
-        'bureau': "the craft corner of the same treehouse, a little wooden desk with crayons, paper and a jar of pencils, "
-                  "children's drawings pinned on the wall, a treasure map of a cute island, a small globe, ",
+        'galerie': "the magic doors corner of the same treehouse, a huge hollow tree trunk with three tiny round fairy doors "
+                   "of different heights, one blue, one yellow, one green, each slightly open with warm golden glowing light, "
+                   "sparkles and fireflies coming out, little paper stars, painted storybook magic, ",
+        'bureau': "a child's little wooden drawing desk with a small chair in the middle of the picture, the desk covered with "
+                  "crayons, paper sheets and a jar of colored pencils, many colorful children's drawings pinned on the wooden "
+                  "wall above the desk, a big treasure map of a cute island, a small globe on a shelf, craft corner of the same treehouse, ",
         'salon': "the news corner of the same treehouse, a big cork board covered with colorful notes and postcards, "
                  "a little red mailbox, a cozy sofa with a knitted blanket, a teapot on a small table, ",
     }
@@ -85,7 +93,30 @@ def upload(img):
     return json.loads(req('/upload/image', body, f'multipart/form-data; boundary={b}'))['name']
 
 
+# LoRA « livre pour enfants » (StoryBook Redmond V2, SDXL, OpenRAIL-M) : KIDS_LORA=<force>
+# Coupé en 2 fichiers (_p1/_p2, chacun la moitié des modules) car l'envoi ComfyUI est limité à 100 Mo :
+# appliquer les deux à la même force = le LoRA entier.
+KIDS_LORA = float(os.environ.get('KIDS_LORA', '0') or 0)
+if KIDS_LORA:
+    STYLE = "KidsRedmAF, Kids Book, " + STYLE
+
+
+def with_lora(wf):
+    if not KIDS_LORA or "ck" not in wf: return wf
+    def fix(v):
+        if isinstance(v, list) and len(v) == 2 and v[0] == "ck" and v[1] in (0, 1): return ["L2", v[1]]
+        if isinstance(v, dict): return {k: fix(x) for k, x in v.items()}
+        return v
+    out = {k: (n if k == "ck" else fix(n)) for k, n in wf.items()}
+    out["L1"] = {"class_type": "LoraLoader", "inputs": {"model": ["ck", 0], "clip": ["ck", 1],
+                 "lora_name": "StorybookRedmondV2_p1.safetensors", "strength_model": KIDS_LORA, "strength_clip": KIDS_LORA}}
+    out["L2"] = {"class_type": "LoraLoader", "inputs": {"model": ["L1", 0], "clip": ["L1", 1],
+                 "lora_name": "StorybookRedmondV2_p2.safetensors", "strength_model": KIDS_LORA, "strength_clip": KIDS_LORA}}
+    return out
+
+
 def run(wf):
+    wf = with_lora(wf)
     pid = json.loads(req('/prompt', json.dumps({"prompt": wf}).encode(), 'application/json'))['prompt_id']
     while True:
         time.sleep(3)

@@ -11,10 +11,16 @@ STYLE = ("children's picture book character illustration, gouache and colored pe
 NEG = ("text, letters, watermark, signature, frame, border, photo, photorealistic, 3d render, cgi, glossy, scary, "
        "aggressive, teeth, human, person, multiple dogs, extra legs, deformed, blurry, lowres, busy background")
 DESIGNS = {
+    'noirblanc': "a small fluffy black and white puppy with big floppy black ears, a white muzzle and a white chest, "
+                 "black patches on the back, wearing a little red scarf",
     'roux':    "a small fluffy ginger and cream puppy with big floppy ears and a white chest, wearing a little red scarf",
     'lunettes':"a small shiba inu style ginger dog with a white muzzle, wearing tiny round glasses and a blue scarf, wise and curious look",
     'tache':   "a small white dog with one brown patch over the eye and brown floppy ears, wearing a little green satchel full of books",
 }
+
+
+if F.KIDS_LORA:
+    STYLE = "KidsRedmAF, Kids Book, " + STYLE
 
 
 def txt2img(prompt, seed, size=(1024, 1024)):
@@ -36,7 +42,8 @@ a = sys.argv[1:]
 if a and a[0] == 'aikito':
     out = a[1]; os.makedirs(out, exist_ok=True)
     seeds = [int(x) for x in a[2:]] or [901, 902, 903]
-    for name, d in DESIGNS.items():
+    keep = os.environ.get('AIKITO_DESIGNS', '').split(',') if os.environ.get('AIKITO_DESIGNS') else list(DESIGNS)
+    for name, d in ((k, v) for k, v in DESIGNS.items() if k in keep):
         for sd in seeds:
             p = f'{out}/aikito_{name}_{sd}.png'
             if os.path.exists(p): continue
