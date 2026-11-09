@@ -1675,6 +1675,9 @@ function saveOptions() {
   };
   localStorage.setItem('sf_options', JSON.stringify(opts));
   updateHomeStarterHint();
+  // Fableris Kids est un univers à part (sf-kids.css, textes d'Aikito) : on recharge pour changer de peau
+  const wasKids = document.documentElement.dataset.sfKids === '1';
+  if (!!opts.kids !== wasKids) setTimeout(() => location.reload(), 900);
 }
 function loadOptions() {
   try {
