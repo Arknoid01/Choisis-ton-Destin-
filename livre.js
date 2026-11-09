@@ -84,7 +84,7 @@ window.SFLivre = (function () {
     // La page de gauche actuelle reste visible jusqu'à ce que la feuille retombe dessus
     const ghostL = left.cloneNode(true);
     ghostL.classList.add('bk-ghost'); ghostL.removeAttribute('id');
-    ghostL.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    ghostL.querySelectorAll('[id]').forEach(n => { n.dataset.id = n.id; n.removeAttribute('id'); });
     place(ghostL, lr); ghostL.scrollTop = left.scrollTop;
 
     // La feuille : recto = page de droite actuelle, verso = page blanche
@@ -93,7 +93,7 @@ window.SFLivre = (function () {
     place(leaf, rr);
     const front = right.cloneNode(true);
     front.classList.add('bk-face', 'bk-front');
-    front.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    front.querySelectorAll('[id]').forEach(n => { n.dataset.id = n.id; n.removeAttribute('id'); });
     front.removeAttribute('id');
     const back = document.createElement('div');
     back.className = 'bk-page bk-left bk-face bk-back';
@@ -194,7 +194,10 @@ window.SFLivre = (function () {
   }
 
   // ── Mode papier : la feuille se déroule à chaque scène (2026-11-08) ──
+  // La feuille qui se déroule : portrait seulement (en paysage, c'est la page qui tourne)
   function paperOn() { return document.body.classList.contains('bk-paper') && !active() && !animOff(); }
+  // La plume : portrait ET paysage
+  function quillOn() { return document.body.classList.contains('bk-paper') && !animOff(); }
   function unroll() {
     const content = document.getElementById('content');
     const area = document.getElementById('scroll-area');
@@ -214,7 +217,7 @@ window.SFLivre = (function () {
   // Plume 3D (Meshy → plume_render.py), plume d'écriture plume5 (lisse, longue) : bec à 9,2 % / 98,5 % de l'image (assets/livre/plume.webp)
   let quillEl = null, quillHide = null, quillN = 0, lastX = 0, lastY = 0;
   function quill(cursor) {
-    if (!cursor || !paperOn()) return 0;
+    if (!cursor || !quillOn()) return 0;
     // Choix de Yannick (2026-11-08) : la plume n'écrit que la voix du narrateur ;
     // le récit lui-même s'affiche sans elle.
     if (!cursor.closest('.narrator-text')) { quillEnd(); return 0; }
@@ -266,5 +269,12 @@ window.SFLivre = (function () {
     if (s) s.scrollTop = 0;
   });
 
-  return { active, scroller, askLabel, setFolio, transition, portal, rite, unroll, quill, quillEnd };
+  // Le portail couvre encore l'écran : le typewriter attend (sinon la 1re ligne — souvent le narrateur,
+  // donc la plume — s'écrit derrière le portail sans que personne ne la voie)
+  function holding() {
+    const el = document.getElementById('loading');
+    return !!el && el.classList.contains('portal') && el.style.display !== 'none';
+  }
+
+  return { active, scroller, askLabel, setFolio, transition, portal, rite, unroll, quill, quillEnd, holding };
 })();

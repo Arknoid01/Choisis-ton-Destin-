@@ -2086,8 +2086,8 @@ function typewrite(html, container, onDone, narratorMode = false) {
 
   function tick() {
     if (skipped) return;
-    if (hintPauseActive) {
-      // Ne pas faire avancer l'histoire tant qu'un mini-tuto est affiché
+    if (hintPauseActive || window.SFLivre?.holding?.()) {
+      // Ne pas faire avancer l'histoire tant qu'un mini-tuto (ou le portail d'entrée) est affiché
       typewriterTimeout = setTimeout(tick, 150);
       return;
     }
