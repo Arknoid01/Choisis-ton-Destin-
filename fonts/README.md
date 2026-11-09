@@ -9,5 +9,7 @@ Fichiers `woff2` (sous-ensembles `latin` et `latin-ext`) téléchargés depuis G
 | DM Mono | Colophon Foundry — github.com/googlefonts/dm-mono | SIL OFL 1.1 |
 | Lato | Łukasz Dziedzic — latofonts.com | SIL OFL 1.1 |
 | Syne | Bonjour Monde — github.com/bonjour-monde/Syne | SIL OFL 1.1 |
+| Andika (Fableris Kids) | SIL International — software.sil.org/andika (via @fontsource/andika) | SIL OFL 1.1 |
+| Fredoka (Fableris Kids) | Milena Brandão — github.com/hafontia-zz/Fredoka (via @fontsource/fredoka) | SIL OFL 1.1 |
 
 Pour mettre à jour : régénérer `sf-fonts.css` depuis l'API `fonts.googleapis.com/css2` et retélécharger les fichiers.

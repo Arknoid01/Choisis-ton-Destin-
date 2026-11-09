@@ -1,0 +1,322 @@
+/* ══════════════════════════════════════════════════════════════
+   FABLERIS KIDS (2026-11-09) — un univers à part, assumé jusqu'au bout
+   Actif quand <html data-sf-kids="1"> (posé par sf-theme.js depuis sf_options.kids).
+   6-10 ans : couleurs franches et chaudes, formes rondes, gros textes,
+   police Andika (pensée pour les lecteurs débutants) + Fredoka pour les titres.
+   Aikito le chien guide l'enfant (accueil : maison.js, KIDS_TXT).
+   Les sélecteurs « html[data-sf-kids] body … » passent devant ceux du grimoire (« :root body … »).
+   ══════════════════════════════════════════════════════════════ */
+html[data-sf-kids] {
+  --k-cream:  #fff6e4;
+  --k-paper:  #fffdf8;
+  --k-ink:    #3a2c4f;
+  --k-ink2:   #6d5c85;
+  --k-line:   #f1dcc0;
+  --k-coral:  #ff7b5c;
+  --k-coral-d:#d9583b;
+  --k-sky:    #45b0e5;
+  --k-sky-d:  #2a8bbd;
+  --k-leaf:   #55bf7a;
+  --k-leaf-d: #3a9a5c;
+  --k-sun:    #ffc93a;
+  --k-sun-d:  #e0a514;
+  --k-lilac:  #a58af0;
+  --k-lilac-d:#7f63d1;
+  --k-shadow: 0 4px 0 rgba(58,44,79,.12), 0 10px 22px rgba(58,44,79,.10);
+  --k-title: 'Fredoka', 'Andika', system-ui, sans-serif;
+  --k-body:  'Andika', 'Fredoka', system-ui, sans-serif;
+
+  /* Variables partagées des pages → palette claire, encre prune */
+  --gold:   var(--k-coral-d);
+  --gold2:  var(--k-ink);
+  --gold3:  var(--k-coral);
+  --cream:  var(--k-ink);
+  --text:   var(--k-ink);
+  --text2:  var(--k-ink2);
+  --text3:  #9a8aae;
+  --dim:    var(--k-ink2);
+  --dimmer: #9a8aae;
+  --bg:     var(--k-cream);
+  --bg2:    var(--k-paper);
+  --bg3:    #fff1d9;
+  --bg4:    #ffe9c7;
+  --border: var(--k-line);
+  --accent: var(--k-coral-d);
+  --accent2:var(--k-sky-d);
+  --g-card: var(--k-paper);
+  --g-line: var(--k-line);
+  --g-line2: transparent;
+  --g-glow: rgba(255,123,92,.18);
+}
+
+/* ── Fond : ciel du matin, taches d'aquarelle douces ── */
+html[data-sf-kids] body,
+html[data-sf-kids]:root body {
+  background:
+    radial-gradient(ellipse 60% 40% at 10% 0%, rgba(255,201,58,.28), transparent 70%),
+    radial-gradient(ellipse 55% 35% at 100% 20%, rgba(69,176,229,.20), transparent 70%),
+    radial-gradient(ellipse 70% 40% at 50% 105%, rgba(85,191,122,.20), transparent 70%),
+    var(--k-cream) !important;
+  background-attachment: fixed !important;
+  color: var(--k-ink);
+  font-family: var(--k-body);
+}
+html[data-sf-kids] body .bg-gradient { background: none !important; }
+html[data-sf-kids] body #bg-canvas { opacity: .25; }
+
+/* ── Textes ── */
+html[data-sf-kids] body :is(p, .news-text, .story-desc, .step-body, .btn-card-desc, .page-card-desc,
+  .stat-label, .desc, small, li, label, span) { font-family: var(--k-body); }
+html[data-sf-kids] body :is(h1, h2, h3, .section-title, .pack-title, .news-title, .story-title, .page-card-title,
+  .btn-card-name, .stat-value, .profile-name, .topbar-title, #topbar h1, .mp-title, .starter-title,
+  .community-spotlight-title, .drawer-title, .end-title) {
+  font-family: var(--k-title) !important; letter-spacing: .01em !important; text-transform: none !important;
+  color: var(--k-ink); text-shadow: none !important;
+}
+html[data-sf-kids] body .section-title { font-size: 15px; font-weight: 600; color: var(--k-coral-d); letter-spacing: .02em !important; }
+html[data-sf-kids] body .section-title::after { background: linear-gradient(90deg, var(--k-line), transparent) !important; }
+
+/* ── Barre du haut : bandeau crème arrondi ── */
+html[data-sf-kids] body #topbar {
+  background: rgba(255,253,248,.94) !important; border-bottom: 0 !important;
+  box-shadow: 0 3px 0 var(--k-line), 0 8px 20px rgba(58,44,79,.08) !important;
+}
+
+/* ── Cartes : papier blanc, grands arrondis, ombre « autocollant » ── */
+html[data-sf-kids] body :is(.story-card, .community-spot-card, .pack-header, .news-card, .stat-card,
+  .story-progress-card, .badge-card, #activity-chart, .step-card, .btn-card, .page-card,
+  .cta-section, .mp-story-list, .mp-player, #mp-help-box, .info-card, .book-popover,
+  .starter-banner, .community-spotlight, .kids-banner) {
+  background: var(--k-paper) !important;
+  border: 2px solid var(--k-line) !important; border-radius: 20px !important;
+  outline: none !important; box-shadow: var(--k-shadow) !important; color: var(--k-ink);
+}
+html[data-sf-kids] body :is(.story-card, .news-card, .btn-card, .page-card, .story-progress-card):active {
+  transform: translateY(2px); box-shadow: 0 2px 0 rgba(58,44,79,.12) !important; border-color: var(--k-coral) !important;
+}
+
+/* ── Pictos : pastilles de couleur, émojis en couleurs (on retire le filtre « encre dorée ») ── */
+html[data-sf-kids] body :is(.story-icon, .news-icon, .mp-story-icon, .btn-card-icon, .page-icon, .ai-tool-icon,
+  .mp-help-step-icon, .badge-icon, .profile-avatar, .drawer-icon-wrap) {
+  background: #ffe7d6 !important; border: 0 !important; box-shadow: inset 0 -3px 0 rgba(58,44,79,.08) !important;
+  filter: none !important; border-radius: 16px !important;
+}
+html[data-sf-kids] body :is(.community-spot-icon, .mp-icon, .ep-icon, .hero-icon, .book-icon, .kids-banner-icon,
+  .starter-icon, .shelf-block-icon, .pack-icon, .sf-onb-icon, .empty-icon) { filter: none !important; }
+
+/* ── Boutons : gros, ronds, colorés, qui s'enfoncent au toucher ── */
+html[data-sf-kids] body :is(.mp-btn.primary, .btn-primary, button.primary, .cta-btn, .primary-btn,
+  .starter-btn, .end-btn.primary, .community-spotlight-btn) {
+  background: var(--k-coral) !important; color: #fff !important; border: 0 !important; border-radius: 999px !important;
+  font-family: var(--k-title) !important; font-weight: 600 !important; letter-spacing: .02em !important; text-transform: none !important;
+  box-shadow: 0 4px 0 var(--k-coral-d) !important; text-shadow: none !important;
+}
+html[data-sf-kids] body :is(.mp-btn:not(.primary), .news-tab, .view-toggle, .back-btn, .tab, .icon-btn, .end-btn:not(.primary)) {
+  background: var(--k-paper) !important; border: 2px solid var(--k-line) !important; color: var(--k-ink) !important;
+  font-family: var(--k-title) !important; letter-spacing: .01em !important; text-transform: none !important; border-radius: 999px !important;
+}
+html[data-sf-kids] body :is(.news-tab.active, .tab.on, .tab.active) {
+  background: var(--k-sky) !important; border-color: var(--k-sky) !important; color: #fff !important;
+  box-shadow: 0 3px 0 var(--k-sky-d) !important;
+}
+html[data-sf-kids] body :is(.story-tag, .badge, .pack-price, .shelf-block-price) {
+  background: #eaf6fd !important; border: 0 !important; color: var(--k-sky-d) !important;
+  font-family: var(--k-title) !important; letter-spacing: .02em !important; border-radius: 999px !important;
+}
+html[data-sf-kids] body :is(input[type="text"], input[type="search"], .mp-input, textarea, select) {
+  background: #fff !important; border: 2px solid var(--k-line) !important; color: var(--k-ink) !important;
+  border-radius: 14px !important; font-family: var(--k-body) !important;
+}
+html[data-sf-kids] body :is(.progress-bar-wrap) { background: #f6ead8 !important; border: 0 !important; border-radius: 999px; }
+html[data-sf-kids] body :is(.progress-bar-fill, .progress-fill) { background: linear-gradient(90deg, var(--k-leaf), var(--k-sun)) !important; box-shadow: none !important; border-radius: 999px; }
+
+/* ══════════════════════════════════════════════════════════════
+   ACCUEIL — la Cabane aux Histoires (maison.css)
+   ══════════════════════════════════════════════════════════════ */
+html[data-sf-kids] #maison {
+  --m-gold: var(--k-coral-d); --m-gold-dim: var(--k-coral); --m-cream: var(--k-ink); --m-ink: var(--k-ink);
+  background: var(--k-cream); color: var(--k-ink); font-family: var(--k-body);
+}
+html[data-sf-kids] #maison .m-dust { opacity: .35; filter: hue-rotate(160deg) saturate(2); }
+html[data-sf-kids] #maison .m-look-hint { color: #fff; text-shadow: 0 2px 6px rgba(58,44,79,.6); letter-spacing: .04em; text-transform: none; font-size: 13px; font-family: var(--k-title); }
+html[data-sf-kids] #maison .m-brand h1 {
+  font-family: var(--k-title); font-weight: 600; font-size: 34px; letter-spacing: .02em; color: #fff;
+  text-shadow: 0 3px 0 var(--k-coral-d), 0 6px 14px rgba(58,44,79,.35);
+}
+html[data-sf-kids] #maison .m-brand h1::before { content: '🐾'; font-size: 18px; }
+html[data-sf-kids] #maison .m-brand p,
+html[data-sf-kids] #maison .m-room-sub {
+  font-style: normal; font-family: var(--k-title); color: #fff; text-shadow: 0 2px 6px rgba(58,44,79,.7);
+}
+html[data-sf-kids] #maison .m-icon-btn { background: var(--k-paper); border: 2px solid var(--k-line); color: var(--k-ink); box-shadow: var(--k-shadow); }
+html[data-sf-kids] #maison .m-plaque {
+  background: var(--k-paper); border: 0; border-radius: 999px; box-shadow: var(--k-shadow);
+  font-family: var(--k-title); font-weight: 600; color: var(--k-ink); padding: 6px 18px 6px 6px;
+}
+html[data-sf-kids] #maison .m-plaque i { border: 0; border-radius: 50%; background: var(--k-sun); color: #fff; }
+
+/* Tuiles : cartes blanches, pastille de couleur différente à chaque tuile */
+html[data-sf-kids] #maison .m-item {
+  background: var(--k-paper); border: 0; border-radius: 20px; color: var(--k-ink);
+  box-shadow: var(--k-shadow); font-family: var(--k-title); font-size: 17px;
+  transition: transform .12s, box-shadow .12s;
+}
+html[data-sf-kids] #maison .m-view:not(.is-hall) .m-item { background: var(--k-paper); }
+html[data-sf-kids] #maison .m-item:hover,
+html[data-sf-kids] #maison .m-item:focus-visible { background: #fff; box-shadow: var(--k-shadow), 0 0 0 3px rgba(255,123,92,.35); }
+html[data-sf-kids] #maison .m-item:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(58,44,79,.12); background: #fff; }
+html[data-sf-kids] #maison .m-item b { font-weight: 600; }
+html[data-sf-kids] #maison .m-item small { color: var(--k-ink2); font-family: var(--k-body); }
+html[data-sf-kids] #maison .m-item .ic {
+  width: 40px; height: 40px; border: 0; color: #fff; font-size: 19px; background: var(--k-coral);
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,.12);
+}
+html[data-sf-kids] #maison .m-item:nth-child(5n+2) .ic { background: var(--k-sky); }
+html[data-sf-kids] #maison .m-item:nth-child(5n+3) .ic { background: var(--k-leaf); }
+html[data-sf-kids] #maison .m-item:nth-child(5n+4) .ic { background: var(--k-sun); }
+html[data-sf-kids] #maison .m-item:nth-child(5n+5) .ic { background: var(--k-lilac); }
+html[data-sf-kids] #maison .m-item .ic { --aura: none !important; filter: none !important; }
+html[data-sf-kids] #maison .m-item.featured { box-shadow: var(--k-shadow), 0 0 0 3px var(--k-sun); }
+html[data-sf-kids] #maison .m-item .tag {
+  border: 0; background: var(--k-sun); color: var(--k-ink); font-family: var(--k-title); font-weight: 600;
+  letter-spacing: .02em; border-radius: 999px;
+}
+html[data-sf-kids] #maison .m-view:not(.is-hall) .m-item .tag { background: var(--k-sun); }
+html[data-sf-kids] #maison .m-view:not(.is-hall) .m-item.more { border: 2px dashed var(--k-line); }
+
+/* Aikito : bulle de bande dessinée */
+html[data-sf-kids] #maison .m-narrator {
+  background: var(--k-paper); border: 0; border-radius: 24px;
+  box-shadow: 0 5px 0 rgba(58,44,79,.12), 0 16px 34px rgba(58,44,79,.22);
+}
+html[data-sf-kids] #maison .m-narrator::after {      /* petite queue de bulle vers Aikito */
+  content: ''; position: absolute; left: 86px; bottom: 18px; width: 16px; height: 16px;
+  background: var(--k-paper); transform: rotate(45deg); border-radius: 3px; z-index: -1;
+}
+html[data-sf-kids] #maison .m-portrait { -webkit-mask-image: none; mask-image: none; background-position: center bottom; background-size: contain; }
+html[data-sf-kids] #maison .m-portrait.fallback { color: inherit; font-size: 52px; }
+html[data-sf-kids] #maison .m-narrator b { font-family: var(--k-title); font-weight: 600; font-size: 16px; letter-spacing: .01em; color: var(--k-coral-d); }
+html[data-sf-kids] #maison .m-narrator p { color: var(--k-ink); font-family: var(--k-body); font-size: 17px; line-height: 1.45; }
+html[data-sf-kids] #maison .m-narrator .m-next { color: var(--k-coral); }
+html[data-sf-kids] #maison .m-choice {
+  border: 2px solid var(--k-line); background: #fff; color: var(--k-ink); border-radius: 999px;
+  font-family: var(--k-title); font-size: 14px; font-weight: 600; letter-spacing: .01em; padding: 10px 14px;
+}
+html[data-sf-kids] #maison .m-choice.primary { background: var(--k-coral); border-color: var(--k-coral); color: #fff; box-shadow: 0 3px 0 var(--k-coral-d); }
+
+/* Barre d'onglets : crème, onglet actif en pastille colorée */
+html[data-sf-kids] #maison .m-nav {
+  background: var(--k-paper); border-top: 0; box-shadow: 0 -3px 0 var(--k-line), 0 -10px 24px rgba(58,44,79,.10);
+}
+html[data-sf-kids] #maison .m-nav button { color: var(--k-ink2); font-family: var(--k-title); font-size: 11px; letter-spacing: 0; font-weight: 600; }
+html[data-sf-kids] #maison .m-nav button i { font-size: 20px; width: 44px; height: 30px; display: grid; place-items: center; border-radius: 999px; transition: background .2s; }
+html[data-sf-kids] #maison .m-nav button.active { color: var(--k-coral-d); }
+html[data-sf-kids] #maison .m-nav button.active i { background: #ffe3d9; filter: none; }
+html[data-sf-kids] #maison .m-nav-ind { background: var(--k-coral) !important; height: 4px; border-radius: 4px; }
+
+/* ══════════════════════════════════════════════════════════════
+   LECTURE (game.html, livre.css) — la feuille reste, l'écriture devient enfantine
+   ══════════════════════════════════════════════════════════════ */
+html[data-sf-kids] body.bk-paper {
+  --text: var(--k-ink); --text2: var(--k-ink2); --accent: var(--k-coral-d); --accent2: var(--k-sky-d);
+}
+html[data-sf-kids] body :is(.scene-text, .narrator-text, .choice-btn) { font-family: var(--k-body) !important; }
+html[data-sf-kids] body .scene-text { font-size: 20px !important; line-height: 1.7 !important; font-weight: 400 !important; text-align: left !important; }
+html[data-sf-kids] body .scene-text em { color: var(--k-coral-d); font-style: normal; font-weight: 700; }
+html[data-sf-kids] body .scene-text::first-letter {
+  font-family: var(--k-title) !important; font-weight: 600; color: var(--k-coral) !important; text-shadow: none !important;
+}
+html[data-sf-kids] body .narrator-text {
+  font-size: 17px !important; font-style: normal !important; border-radius: 16px; border-left: 0 !important;
+  background: #eaf6fd !important; color: var(--k-ink) !important;
+}
+html[data-sf-kids] body .location-pill {
+  font-family: var(--k-title) !important; letter-spacing: .02em !important; text-transform: none !important;
+  background: var(--k-sun) !important; color: var(--k-ink) !important; border: 0 !important; border-radius: 999px !important;
+}
+/* Choix : de gros boutons ronds et colorés, faciles à toucher */
+html[data-sf-kids] body #choices-area { gap: 12px !important; }
+html[data-sf-kids] body .choice-btn {
+  background: #fff !important; border: 3px solid var(--k-sky) !important; border-radius: 22px !important;
+  padding: 16px 18px 16px 58px !important; font-size: 19px !important; font-style: normal !important; font-weight: 700 !important;
+  color: var(--k-ink) !important; box-shadow: 0 4px 0 var(--k-sky-d) !important; text-align: left;
+}
+html[data-sf-kids] body .choice-btn:nth-child(2) { border-color: var(--k-coral) !important; box-shadow: 0 4px 0 var(--k-coral-d) !important; }
+html[data-sf-kids] body .choice-btn:nth-child(3) { border-color: var(--k-leaf) !important; box-shadow: 0 4px 0 var(--k-leaf-d) !important; }
+html[data-sf-kids] body .choice-btn:nth-child(4) { border-color: var(--k-lilac) !important; box-shadow: 0 4px 0 var(--k-lilac-d) !important; }
+html[data-sf-kids] body .choice-btn::before, html[data-sf-kids] body .bk-right .choice-btn::after {
+  content: '' !important; position: absolute !important; left: 14px !important; top: 50% !important; bottom: auto !important;
+  width: 32px !important; height: 32px !important; margin-top: -16px !important; transform: none !important;
+  border-radius: 50% !important; box-shadow: none !important; opacity: 1 !important;
+  background: var(--k-sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 20px no-repeat !important;
+}
+html[data-sf-kids] body .bk-right .choice-btn::before { display: none !important; }
+html[data-sf-kids] body .choice-btn:nth-child(2)::before, html[data-sf-kids] body .bk-right .choice-btn:nth-child(2)::after { background-color: var(--k-coral) !important; }
+html[data-sf-kids] body .choice-btn:nth-child(3)::before, html[data-sf-kids] body .bk-right .choice-btn:nth-child(3)::after { background-color: var(--k-leaf) !important; }
+html[data-sf-kids] body .choice-btn:nth-child(4)::before, html[data-sf-kids] body .bk-right .choice-btn:nth-child(4)::after { background-color: var(--k-lilac) !important; }
+html[data-sf-kids] body .choice-btn:active { transform: translateY(3px) !important; box-shadow: 0 1px 0 rgba(58,44,79,.2) !important; }
+html[data-sf-kids] body .bk-ask { font-family: var(--k-title) !important; letter-spacing: .02em !important; font-size: 17px !important; color: var(--k-coral-d) !important; }
+html[data-sf-kids] body .bk-ask::before { content: '🐾' !important; }
+html[data-sf-kids] body .bk-ask::after { content: '🐾' !important; }
+/* Fin d'histoire */
+html[data-sf-kids] body .end-title { color: var(--k-coral-d) !important; font-size: 30px !important; }
+html[data-sf-kids] body .end-stats { background: #fff !important; border: 2px solid var(--k-line) !important; border-radius: 20px !important; }
+html[data-sf-kids] body :is(.end-stat-label, .end-stat-val) { font-family: var(--k-title) !important; letter-spacing: .01em !important; }
+html[data-sf-kids] body .end-stat-val { color: var(--k-leaf-d) !important; }
+/* Menu de lecture et médaillon : crème et corail au lieu du cuir */
+html[data-sf-kids] body #menu-drawer {
+  --text: var(--k-ink); --text2: var(--k-ink2); --text3: #9a8aae; --accent: var(--k-coral-d); --accent2: var(--k-coral);
+  --bg3: #fff1d9; --border: var(--k-line);
+  background: var(--k-paper) !important; border-left: 0 !important; box-shadow: -10px 0 30px rgba(58,44,79,.18) !important;
+}
+html[data-sf-kids] body #menu-drawer .drawer-header { background: #fff1d9 !important; border-bottom-color: var(--k-line) !important; }
+html[data-sf-kids] body #menu-drawer .drawer-title { color: var(--k-ink) !important; }
+html[data-sf-kids] body #menu-drawer .drawer-section-title { font-family: var(--k-title) !important; letter-spacing: .04em !important; color: var(--k-coral-d) !important; }
+html[data-sf-kids] body #menu-drawer :is(.drawer-item strong, .drawer-item-text strong) { font-family: var(--k-title) !important; }
+html[data-sf-kids] body #immersive-dot {
+  background: var(--k-coral) !important; border: 3px solid #fff !important; color: #fff !important;
+  box-shadow: 0 3px 0 var(--k-coral-d), 0 6px 14px rgba(58,44,79,.3) !important;
+}
+html[data-sf-kids] body .stat-notif.stat-toast {
+  background: var(--k-sun) !important; color: var(--k-ink) !important; border: 0 !important; border-radius: 999px !important;
+  font-family: var(--k-title) !important; font-weight: 600; box-shadow: 0 3px 0 var(--k-sun-d), 0 8px 20px rgba(58,44,79,.25) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   POLICES PARTOUT : plus de capitales gravées ni d'italiques de grimoire
+   (les titres repassent en Fredoka grâce aux règles plus précises au-dessus)
+   ══════════════════════════════════════════════════════════════ */
+html[data-sf-kids] body, html[data-sf-kids] body *:not(svg):not(svg *) {
+  font-family: var(--k-body) !important; letter-spacing: normal !important; text-transform: none !important;
+}
+html[data-sf-kids] body *:not(em):not(i) { font-style: normal !important; }
+html[data-sf-kids] body :is(h1, h2, h3, h4, b, strong, .section-title, .pack-title, .news-title, .story-title,
+  .page-card-title, .btn-card-name, .stat-value, .profile-name, .topbar-title, #topbar h1, .mp-title, .starter-title,
+  .community-spotlight-title, .drawer-title, .end-title, button, .btn, .tab, .title, .m-plaque, .m-item b, .m-nav button,
+  .m-narrator b, .m-choice, .m-brand h1, .location-pill, .bk-ask, .choice-btn, .end-btn, .story-tag, .badge) {
+  font-family: var(--k-title) !important;
+}
+html[data-sf-kids] body :is(.scene-text, .narrator-text, .choice-btn) { font-family: var(--k-body) !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   MA BIBLIOTHÈQUE (bibliotheque.html)
+   ══════════════════════════════════════════════════════════════ */
+html[data-sf-kids] body .bg { filter: none !important; background: none !important; }
+html[data-sf-kids] body .bg::after { display: none; }
+html[data-sf-kids] body .top { background: linear-gradient(180deg, var(--k-cream), rgba(255,246,228,.94) 75%, rgba(255,246,228,0)) !important; }
+html[data-sf-kids] body :is(.back, .trophy) { background: var(--k-paper) !important; border: 2px solid var(--k-line) !important; color: var(--k-ink) !important; box-shadow: var(--k-shadow); }
+html[data-sf-kids] body .title { color: var(--k-ink) !important; font-weight: 600; }
+html[data-sf-kids] body .title small { color: var(--k-ink2) !important; }
+html[data-sf-kids] body .tab .n { background: rgba(255,255,255,.6) !important; color: inherit !important; }
+html[data-sf-kids] body :is(.book, .serie) { background: var(--k-paper) !important; border: 0 !important; border-radius: 20px !important; box-shadow: var(--k-shadow) !important; }
+html[data-sf-kids] body .info h3 { color: var(--k-ink) !important; font-weight: 600; }
+html[data-sf-kids] body .bar { background: #f6ead8 !important; }
+html[data-sf-kids] body .bar i { background: linear-gradient(90deg, var(--k-leaf), var(--k-sun)) !important; }
+html[data-sf-kids] body .act { border: 2px solid var(--k-line) !important; background: #fff !important; color: var(--k-ink) !important; border-radius: 999px !important; }
+html[data-sf-kids] body .act.main { background: var(--k-coral) !important; border-color: var(--k-coral) !important; color: #fff !important; box-shadow: 0 3px 0 var(--k-coral-d); }
+html[data-sf-kids] body .act.ghost { border-color: transparent !important; background: none !important; color: var(--k-ink2) !important; }
+html[data-sf-kids] body .tag { border: 0 !important; background: var(--k-sun) !important; color: var(--k-ink) !important; }
+html[data-sf-kids] body .chap { color: var(--k-ink) !important; }
+html[data-sf-kids] body .empty b { color: var(--k-coral-d) !important; font-size: 18px !important; }
+html[data-sf-kids] body .empty { color: var(--k-ink2) !important; }
+html[data-sf-kids] body .empty a { background: var(--k-coral) !important; border: 0 !important; color: #fff !important; border-radius: 999px !important; box-shadow: 0 3px 0 var(--k-coral-d); font-weight: 600; }

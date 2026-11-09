@@ -17,6 +17,7 @@ window.SFMaison = (function () {
   // 5 zones de même largeur, dans l'ordre de ROOM_ORDER.
   const ART = {
     portrait: 'assets/maison/archiviste.webp',
+    kidsPortrait: 'assets/kids/aikito.webp',      // Fableris Kids : Aikito remplace l'Archiviste
     // Fresque coupée en bandes verticales (fresque_0..7.webp) : d'un seul tenant
     // (6856x2400 ≈ 66 Mo décodée) le WebView Android la décodait à mi-résolution
     // → floue. Chaque bande (~8 Mo) est affichée à pleine résolution.
@@ -227,7 +228,143 @@ window.SFMaison = (function () {
     const l = (typeof currentLang === 'string' && currentLang) || localStorage.getItem('sf_lang') || 'fr';
     return TXT[l] ? l : 'fr';
   }
-  function T() { return TXT[lang()]; }
+  // ── Fableris Kids (2026-11-09) : la Cabane aux Histoires, Aikito guide à la place de l'Archiviste ──
+  const KIDS_TXT = {
+    fr: {
+      tagline: 'La Cabane aux Histoires',
+      lookHint: '← Glisse pour explorer la cabane →',
+      archivist: 'Aikito',
+      rooms: { hall: 'La Cabane', bibliotheque: 'Mes livres', galerie: 'Les Portes Magiques', bureau: 'Mon coin', salon: 'Les nouvelles' },
+      navShort: { hall: 'Cabane', bibliotheque: 'Livres', galerie: 'Portes', bureau: 'Mon coin', salon: 'Nouvelles' },
+      subs: {
+        hall: 'On lit quoi aujourd\'hui ?',
+        bibliotheque: 'Toutes tes aventures sont rangées ici.',
+        galerie: 'Derrière chaque porte, un monde à explorer !',
+        bureau: 'Tes trouvailles, et les réglages des grands.',
+        salon: 'Les nouvelles de la cabane.'
+      },
+      say: {
+        hallBack: ['Wouf ! Te revoilà ! Je t\'attendais !', 'Ouaf ! On part à l\'aventure ?', 'Tu m\'as manqué ! On lit une histoire ?'],
+        hallResume: 'Wouf ! « {story} » t\'attend. On continue ?',
+        bibliotheque: 'Ici, je range tous tes livres : ceux que tu lis, et ceux que tu as finis !',
+        galerie: 'Chaque porte cache une histoire. Laquelle on ouvre ?',
+        bureau: 'Ici, tu retrouves tout ce que tu as découvert. Et les grands peuvent régler l\'appli.',
+        salon: 'Ici, il y a les nouvelles de la cabane !'
+      },
+      intro: [
+        'Wouf ! Bonjour ! Moi, c\'est Aikito. Bienvenue dans ma cabane aux histoires !',
+        'Ici, c\'est TOI le héros. Tu choisis ce qui se passe… et l\'histoire change !',
+        'Glisse ton doigt sur le côté, ou touche les boutons en bas, pour visiter la cabane.',
+        'Pendant une histoire, touche l\'étoile en haut de l\'écran pour ouvrir le menu.',
+        'On commence par mon histoire à moi ? Elle est toute courte !'
+      ],
+      introStart: 'Lire « {story} »',
+      introVisit: 'Visiter la cabane',
+      resume: 'Continuer',
+      items: {
+        resume: ['Continuer mon histoire', '{story}'],
+        library: ['Toutes les histoires', 'Choisis ta prochaine aventure'],
+        starter: ['Ma première histoire', '{story} · toute courte'],
+        progress: ['Mes trouvailles', 'Les fins que tu as découvertes'],
+        packKids: ['Fableris Kids', 'Les histoires de la cabane'],
+        options: ['Réglages des grands', 'Pour papa, maman ou la maîtresse'],
+        replay: ['Revoir la visite', 'Aikito te refait le tour']
+      }
+    },
+    en: {
+      tagline: 'The Story Treehouse',
+      lookHint: '← Swipe to explore the treehouse →',
+      archivist: 'Aikito',
+      rooms: { hall: 'The Treehouse', bibliotheque: 'My books', galerie: 'The Magic Doors', bureau: 'My corner', salon: 'News' },
+      navShort: { hall: 'Treehouse', bibliotheque: 'Books', galerie: 'Doors', bureau: 'My corner', salon: 'News' },
+      subs: {
+        hall: 'What shall we read today?',
+        bibliotheque: 'All your adventures are kept here.',
+        galerie: 'Behind every door, a world to explore!',
+        bureau: 'Your discoveries, and the grown-ups\' settings.',
+        salon: 'News from the treehouse.'
+      },
+      say: {
+        hallBack: ['Woof! You\'re back! I was waiting for you!', 'Arf! Shall we go on an adventure?', 'I missed you! Shall we read a story?'],
+        hallResume: 'Woof! "{story}" is waiting for you. Shall we keep going?',
+        bibliotheque: 'This is where I keep all your books: the ones you\'re reading, and the ones you\'ve finished!',
+        galerie: 'Every door hides a story. Which one shall we open?',
+        bureau: 'Here you\'ll find everything you\'ve discovered. And grown-ups can change the settings.',
+        salon: 'Here\'s the news from the treehouse!'
+      },
+      intro: [
+        'Woof! Hello! I\'m Aikito. Welcome to my story treehouse!',
+        'Here, YOU are the hero. You choose what happens… and the story changes!',
+        'Swipe sideways, or tap the buttons at the bottom, to visit the treehouse.',
+        'During a story, tap the star at the top of the screen to open the menu.',
+        'Shall we start with my very own story? It\'s a short one!'
+      ],
+      introStart: 'Read "{story}"',
+      introVisit: 'Visit the treehouse',
+      resume: 'Continue',
+      items: {
+        resume: ['Continue my story', '{story}'],
+        library: ['All stories', 'Pick your next adventure'],
+        starter: ['My first story', '{story} · a short one'],
+        progress: ['My discoveries', 'The endings you\'ve found'],
+        packKids: ['Fableris Kids', 'Stories from the treehouse'],
+        options: ['Grown-ups\' settings', 'For parents and teachers'],
+        replay: ['Replay the tour', 'Aikito shows you around again']
+      }
+    },
+    es: {
+      tagline: 'La Casita de los Cuentos',
+      lookHint: '← Desliza para explorar la casita →',
+      archivist: 'Aikito',
+      rooms: { hall: 'La Casita', bibliotheque: 'Mis libros', galerie: 'Las Puertas Mágicas', bureau: 'Mi rincón', salon: 'Noticias' },
+      navShort: { hall: 'Casita', bibliotheque: 'Libros', galerie: 'Puertas', bureau: 'Mi rincón', salon: 'Noticias' },
+      subs: {
+        hall: '¿Qué leemos hoy?',
+        bibliotheque: 'Aquí se guardan todas tus aventuras.',
+        galerie: '¡Detrás de cada puerta, un mundo por explorar!',
+        bureau: 'Tus descubrimientos y los ajustes de los mayores.',
+        salon: 'Las noticias de la casita.'
+      },
+      say: {
+        hallBack: ['¡Guau! ¡Ya volviste! ¡Te estaba esperando!', '¡Guau! ¿Nos vamos de aventura?', '¡Te eché de menos! ¿Leemos un cuento?'],
+        hallResume: '¡Guau! «{story}» te espera. ¿Seguimos?',
+        bibliotheque: 'Aquí guardo todos tus libros: los que estás leyendo y los que ya terminaste.',
+        galerie: 'Cada puerta esconde un cuento. ¿Cuál abrimos?',
+        bureau: 'Aquí encuentras todo lo que has descubierto. Y los mayores pueden cambiar los ajustes.',
+        salon: '¡Aquí están las noticias de la casita!'
+      },
+      intro: [
+        '¡Guau! ¡Hola! Soy Aikito. ¡Bienvenido a mi casita de los cuentos!',
+        'Aquí, el héroe eres TÚ. Tú eliges lo que pasa… ¡y el cuento cambia!',
+        'Desliza el dedo hacia un lado, o toca los botones de abajo, para visitar la casita.',
+        'Durante un cuento, toca la estrella de arriba para abrir el menú.',
+        '¿Empezamos con mi propio cuento? ¡Es cortito!'
+      ],
+      introStart: 'Leer «{story}»',
+      introVisit: 'Visitar la casita',
+      resume: 'Continuar',
+      items: {
+        resume: ['Continuar mi cuento', '{story}'],
+        library: ['Todos los cuentos', 'Elige tu próxima aventura'],
+        starter: ['Mi primer cuento', '{story} · cortito'],
+        progress: ['Mis descubrimientos', 'Los finales que encontraste'],
+        packKids: ['Fableris Kids', 'Los cuentos de la casita'],
+        options: ['Ajustes de los mayores', 'Para padres y maestros'],
+        replay: ['Repetir la visita', 'Aikito te enseña la casita otra vez']
+      }
+    }
+  };
+  function merge(a, b) {
+    const o = Array.isArray(a) ? a.slice() : Object.assign({}, a);
+    for (const k in b) o[k] = (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a && a[k]) ? merge(a[k], b[k]) : b[k];
+    return o;
+  }
+  const kidsCache = {};
+  function T() {
+    const l = lang();
+    if (!kids()) return TXT[l];
+    return kidsCache[l] || (kidsCache[l] = merge(TXT[l], KIDS_TXT[l] || {}));
+  }
   function fill(s, vars) { return String(s).replace(/\{(\w+)\}/g, (_, k) => vars?.[k] ?? ''); }
   function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   function animOff() {
@@ -397,9 +534,10 @@ window.SFMaison = (function () {
 
     const portrait = root.querySelector('.m-portrait');
     const p = new Image();
-    p.onload = () => portrait.style.setProperty('--m-portrait', `url("${ART.portrait}")`);
-    p.onerror = () => { portrait.classList.add('fallback'); portrait.textContent = '✦'; };
-    p.src = ART.portrait;
+    const portraitSrc = kids() ? ART.kidsPortrait : ART.portrait;
+    p.onload = () => portrait.style.setProperty('--m-portrait', `url("${portraitSrc}")`);
+    p.onerror = () => { portrait.classList.add('fallback'); portrait.textContent = kids() ? '🐶' : '✦'; };
+    p.src = portraitSrc;
 
     // Événements
     track = root.querySelector('.m-track');

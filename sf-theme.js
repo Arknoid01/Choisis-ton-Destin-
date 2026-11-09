@@ -39,3 +39,12 @@ window.SFTheme = {
 };
 
 SFTheme.apply();
+
+/* Fableris Kids (2026-11-09) : univers à part. Marqueur posé tout de suite sur <html>
+   (avant l'affichage, pas de clignotement) → sf-kids.css change toute la peau. */
+(function () {
+  try {
+    const o = JSON.parse(localStorage.getItem('sf_options') || '{}') || {};
+    if (o.kids === true || o.kids === 'true') document.documentElement.dataset.sfKids = '1';
+  } catch (e) {}
+})();
