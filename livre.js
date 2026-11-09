@@ -120,6 +120,7 @@ window.SFLivre = (function () {
   }
 
   function transition(cb) {
+    quillEnd();                       // la plume se range à chaque changement de page
     if (animOff()) { cb(); return; }
     if (active()) turnPage(cb); else inkFade(cb);
   }
