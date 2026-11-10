@@ -558,6 +558,9 @@ body {
   object-fit:contain; display:block;
   border-radius:12px;
 }
+/* Album illustré (histoires Kids) : une grande image par page, comme dans un livre pour enfants */
+.scene-illustration.album { max-width:520px; border-radius:18px; margin-bottom:18px; }
+.scene-illustration.album img { object-fit:cover; border-radius:0; }
 
 .scene-in { animation: scene-in .45s ease; }
 @keyframes scene-in {
@@ -1657,12 +1660,7 @@ function renderScene(scene) {
       ${scene.location
         ? `<div class="location-pill">${escHtml(scene.location)}</div>`
         : ''}
-      ${scene.image ? `
-      <div class="scene-illustration">
-        <img src="assets/images/${escHtml(scene.image)}"
-          alt=""
-          onerror="this.parentElement.style.display='none'">
-      </div>` : ''}
+      ${sceneIllustrationHtml(scene)}
       ${scene.narrator ? `<div class="narrator-text" id="narrator-text"></div>` : ''}
       <div class="scene-text" id="typewriter-text"></div>
      </div>
@@ -2164,6 +2162,27 @@ function typewrite(html, container, onDone, narratorMode = false) {
   tick();
 }
 
+// Illustration de page : scene.image (assets/images/…) ou, pour un album illustré Kids (story.album),
+// une image par scène dans assets/kids/album/<album>/<id de scène>.webp (mêmes images pour FR/EN/ES).
+function sceneImageSrc(scene) {
+  if (!scene) return '';
+  if (scene.image) return 'assets/images/' + scene.image;
+  if (story && story.album && scene.id) return `assets/kids/album/${story.album}/${scene.id}.webp`;
+  return '';
+}
+function sceneIllustrationHtml(scene) {
+  const src = sceneImageSrc(scene);
+  if (!src) return '';
+  // précharge les pages suivantes pour que l'image soit là quand on tourne la page
+  if (story && story.album) (scene.choices || []).forEach(c => {
+    const nx = c.vers && story.scenes[c.vers];
+    const u = nx && sceneImageSrc(nx); if (u) { const im = new Image(); im.src = u; }
+  });
+  return `<div class="scene-illustration${story && story.album && !scene.image ? ' album' : ''}">
+        <img src="${escHtml(src)}" alt="" decoding="async" onerror="this.parentElement.style.display='none'">
+      </div>`;
+}
+
 function renderEndScene(scene) {
   window._lastEndScene = scene;
   document.getElementById('progress-fill').style.width = '100%';
@@ -2217,6 +2236,7 @@ function renderEndScene(scene) {
     <div id="end-screen">
      <div class="bk-page bk-left">
       <div class="end-title">✦ ${escHtml(scene.title || 'Fin')} ✦</div>
+      ${sceneIllustrationHtml(scene)}
       ${scene.location
         ? `<div class="location-pill" style="justify-content:center;margin-bottom:16px">${escHtml(scene.location)}</div>`
         : ''}

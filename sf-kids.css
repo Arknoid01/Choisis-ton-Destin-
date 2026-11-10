@@ -346,3 +346,8 @@ html[data-sf-kids] body .bk-left .location-pill { display: table !important; wid
 /* Pas d'invitation adulte (IA, communauté, créer) à la fin d'une histoire, ni d'import de fichier dans le menu */
 html[data-sf-kids] body .first-finish-note { display: none !important; }
 html[data-sf-kids] body #menu-drawer .drawer-item:has(#drawer-import-label) { display: none !important; }
+/* Album illustré : l'image de la page en « autocollant » (bord blanc épais, ombre douce) */
+html[data-sf-kids] body .scene-illustration.album {
+  border: 5px solid #fff !important; border-radius: 26px !important; background: var(--k-cream) !important;
+  box-shadow: 0 4px 0 var(--k-line), 0 12px 26px rgba(58,44,79,.16) !important;
+}
