@@ -81,7 +81,15 @@ def batch(items, out, seeds, only, make):
 
 
 def page_prompt(d, scene):
-    return d['pages'][scene].format(**d['characters'])
+    if scene in d.get('pages', {}): return d['pages'][scene].format(**d['characters'])
+    # sinon : le décor + une courte description de chaque personnage collé (préfixe du nom de sprite)
+    who = []
+    for p in d['layout'][scene]['persos']:
+        c = d['characters'].get(p[0].split('_')[0])
+        if c and c not in who: who.append(c)
+    key = d['layout'][scene].get('decor', scene)
+    if key not in d['decors']: key = key.rsplit('_', 1)[0]
+    return d['decors'][key] + (', with ' + ', '.join(who) if who else '')
 
 
 def detour(img, tol=34):
@@ -104,10 +112,11 @@ def detour(img, tol=34):
         mp[x, y] = 0
         q.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
     # herbe/ombre verte sous le personnage et halos : aucun personnage n'a de vert franc → on retire tout pixel verdâtre
+    green = bg[1] > bg[0] + 10           # fond vert (sinon fond rose : remplissage seul)
     for y in range(H):
         for x in range(W):
             r, g, b = px[x, y]
-            if g > r + 22 and g > b + 18: mp[x, y] = 0
+            if green and g > r + 22 and g > b + 18: mp[x, y] = 0
     mask = mask.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.GaussianBlur(1.2))
     out = im.convert('RGBA'); out.putalpha(mask)
     return out.crop(mask.getbbox())
@@ -116,8 +125,11 @@ def detour(img, tol=34):
 def compose(d, scene, src):
     """Colle les personnages du layout : [sprite, centre x (0-1), pied y (0-1), hauteur (0-1), miroir?]."""
     from PIL import Image
-    bg = Image.open(f"{src}/decors/{d['layout'][scene]['decor']}.png").convert('RGBA')
+    dec = d['layout'][scene].get('decor', scene)
+    if not dec.rsplit('_', 1)[-1].isdigit(): dec = f"{dec}_{d['layout']['_picks'].get(dec, d['layout']['_picks'].get('_decors', 1201))}"
+    bg = Image.open(f"{src}/decors/{dec}.png").convert('RGBA')
     for spr, cx, fy, h, *flip in d['layout'][scene]['persos']:
+        if not spr.rsplit('_', 1)[-1].isdigit(): spr = f"{spr}_{d['layout']['_picks'][spr]}"
         s = Image.open(f'{src}/sprites/{spr}.cut.png')
         if flip and flip[0]: s = s.transpose(Image.FLIP_LEFT_RIGHT)
         th = int(h * 1024); s = s.resize((max(1, int(s.width * th / s.height)), th), Image.LANCZOS)
@@ -160,7 +172,7 @@ if cmd in ('sprites', 'decors', 'compose'):
     d = load(a[1]); root = a[2]; seeds = [int(x) for x in a[3:]] or [1201, 1202, 1203]; F = comfy()
     if cmd == 'sprites':
         batch(d['sprites'], f'{root}/sprites', seeds, only,
-              lambda n, sd: t2i(F, f"{LORA}{d['sprites'][n]}, {d['sprite_style']}, {STYLE}", NEG_SPRITE, sd))
+              lambda n, sd: t2i(F, f"{LORA}{d['sprites'][n]}, {d.get('sprite_styles', {}).get(n, d['sprite_style'])}, {STYLE}", NEG_SPRITE + ', water, puddle, splash, waves', sd))
     elif cmd == 'decors':
         batch(d['decors'], f'{root}/decors', seeds, only,
               lambda n, sd: t2i(F, f"{LORA}{d['decors'][n]}, {d.get('decor_settings', {}).get(n, d['setting'])}, {STYLE}", NEG_DECOR, sd))
