@@ -64,7 +64,7 @@ body.maison-on .version { z-index: 60; opacity: .35; }
 @keyframes m-dust { to { transform: translateY(-18px) translateX(10px); opacity: .3; } }
 
 .m-look-hint {
-  position: absolute; z-index: 3; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); transform: translateX(-50%);
+  position: absolute; z-index: 3; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + var(--m-nav-h, 66px) + 8px); transform: translateX(-50%);
   font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(243,233,214,.75);
   pointer-events: none; white-space: nowrap; transition: opacity .6s;
   text-shadow: 0 2px 8px #000;
@@ -110,12 +110,12 @@ body.maison-on .version { z-index: 60; opacity: .35; }
 }
 .m-room-sub { margin: 8px 2px 0; font-style: italic; font-size: 15px; color: rgba(243,233,214,.82); text-shadow: 0 2px 8px #000; }
 .m-items {
-  margin-top: auto; margin-bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
+  margin-top: auto; margin-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--m-nav-h, 66px) + 18px);
   transition: margin-bottom .45s cubic-bezier(.2,.8,.2,1);
   display: grid; gap: 8px; max-height: 46vh; overflow-y: auto; scrollbar-width: none;
 }
 .m-items::-webkit-scrollbar { display: none; }
-#maison.narrating .m-items { margin-bottom: calc(env(safe-area-inset-bottom, 0px) + 66px + var(--m-narr-h, 130px) + 10px); }
+#maison.narrating .m-items { margin-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--m-nav-h, 66px) + var(--m-narr-h, 130px) + 10px); }
 .m-item {
   display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
   padding: 11px 14px; border-radius: 12px; cursor: pointer;
@@ -168,7 +168,7 @@ body.maison-on .version { z-index: 60; opacity: .35; }
 /* ── L'Archiviste ───────────────────────────────────────────── */
 .m-narrator {
   position: absolute; z-index: 5; left: 10px; right: 10px;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 66px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + var(--m-nav-h, 66px));
   min-height: 112px; padding: 14px 16px 14px 104px;
   border-radius: 16px; cursor: pointer;
   background: linear-gradient(180deg, rgba(26,19,12,.93), rgba(12,9,6,.95));
