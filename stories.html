@@ -963,6 +963,10 @@ function renderLibrary() {
 }
 
 function updateViewToggleLabel() {
+  // Titre de la page (resté en dur « Bibliothèque » en anglais/espagnol jusqu'ici)
+  const libTitle = { fr:'Bibliothèque', en:'Library', es:'Biblioteca' }[currentLang] || 'Bibliothèque';
+  const tl = document.getElementById('txt-library'); if (tl) tl.textContent = libTitle;
+  document.title = libTitle;
   const btn = document.getElementById('view-toggle-btn');
   if (!btn) return;
   const labels = {
