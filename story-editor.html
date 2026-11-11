@@ -294,6 +294,7 @@ html,body { height:100%; overflow:hidden; font-family:'Syne',sans-serif; backgro
 }
 .link-hint-inline.linked { color:var(--accent3); }
 .link-hint-inline.linked strong { color:var(--accent); }
+.add-effect-btn, .add-choice-btn {
   background:none; border:1px dashed var(--border);
   color:var(--text3); border-radius:6px; padding:6px 12px;
   font-size:11px; cursor:pointer; font-family:'Syne',sans-serif;
@@ -464,7 +465,7 @@ html,body { height:100%; overflow:hidden; font-family:'Syne',sans-serif; backgro
 
 /* ── MINIMAP ── */
 #minimap {
-  position:absolute; bottom:20px; left:52px; z-index:20;
+  position:absolute; bottom:20px; left:76px; z-index:20;
   width:120px; height:80px;
   background:var(--bg2); border:1px solid var(--border);
   border-radius:8px; overflow:hidden; cursor:pointer;
@@ -901,6 +902,25 @@ html,body { height:100%; overflow:hidden; font-family:'Syne',sans-serif; backgro
 #mobile-fab:active { transform:scale(0.93); }
 
 /* ── RESPONSIVE ── */
+/* Grand écran moyen (tablette paysage, petit PC) : boutons secondaires en icône seule */
+#topbar { min-width:0; }
+@media (min-width:701px) and (max-width:1800px) {
+  #topbar .topbtn:not(.test-btn):not(.send-btn) .tb-ic + .tb-txt { display:none; }
+  #topbar .topbtn { padding:7px 10px; }
+  #topbar #project-name { max-width:170px; }
+}
+@media (min-width:701px) { #btn-templates-banner { display:none; } }
+@media (min-width:1600px) { #editor-panel { width:460px; } }
+@media (min-width:2200px) { #editor-panel { width:540px; } }
+@media (min-width:701px) and (max-width:1280px) { #topbar .send-btn .tb-ic + .tb-txt { display:none; } }
+@media (min-width:701px) and (max-width:1024px) {
+  #topbar { overflow-x:auto; scrollbar-width:none; gap:6px; }
+  #topbar::-webkit-scrollbar { display:none; }
+  #topbar .logo, #topbar .logo + .sep { display:none; }
+  #topbar #project-name { max-width:130px; }
+  #topbar .topbtn { padding:7px 8px; flex-shrink:0; }
+  #topbar .test-btn .tb-ic + .tb-txt { display:none; }
+}
 @media (max-width:700px) {
   #topbar .sep,
   #topbar button,
@@ -1195,16 +1215,16 @@ html,body { height:100%; overflow:hidden; font-family:'Syne',sans-serif; backgro
     </label>
     <div class="spacer"></div>
     <div id="health-badge" class="ok" onclick="toggleHealthPanel()" title="${et('healthTitle')}"></div>
-    <button class="topbtn" onclick="openStatsModal()">⚙ Stats</button>
-    <button class="topbtn" onclick="openThemePanel()">🎨 Thème</button>
-    <button class="topbtn" onclick="autoLayout()">⊞ Ordonner</button>
+    <button class="topbtn" id="btn-stats" onclick="openStatsModal()">⚙ Stats</button>
+    <button class="topbtn" id="btn-theme" onclick="openThemePanel()">🎨 Thème</button>
+    <button class="topbtn" id="btn-layout" onclick="autoLayout()">⊞ Ordonner</button>
     <div class="sep"></div>
     <button class="topbtn" id="btn-templates" onclick="openTemplatesModal()">📋 Modèles</button>
-    <button class="topbtn" onclick="importJSON()">↑ Importer</button>
+    <button class="topbtn" id="btn-import" onclick="importJSON()">↑ Importer</button>
     <button class="topbtn test-btn" onclick="testStory()" id="btn-test">▶ Tester</button>
-    <button class="topbtn" onclick="exportTXT()">✎ Export TXT</button>
-    <button class="topbtn" onclick="exportJSON()">↓ Export JSON</button>
-    <button class="topbtn send-btn" onclick="sendStory()">✉ Envoyer</button>
+    <button class="topbtn" id="btn-export-txt" onclick="exportTXT()">✎ Export TXT</button>
+    <button class="topbtn" id="btn-export-json" onclick="exportJSON()">↓ Export JSON</button>
+    <button class="topbtn send-btn" id="btn-send" onclick="sendStory()">✉ Envoyer</button>
     <button class="topbtn" id="btn-ui-guide" onclick="openUiGuideModal(true)" title="Guide">💡</button>
   </div>
 
@@ -2125,15 +2145,24 @@ function applyEditorLanguage() {
   const projectName = document.getElementById('project-name');
   if (projectName) projectName.placeholder = et('projectPlaceholder');
   const kids = document.querySelector('.kids-toggle'); if (kids) kids.title = et('kidsTitle');
-  const topButtons = document.querySelectorAll('#topbar .topbtn');
-  if (topButtons[0]) topButtons[0].textContent = et('statsBtn');
-  if (topButtons[1]) topButtons[1].textContent = et('themeBtn');
-  if (topButtons[2]) topButtons[2].textContent = et('layoutBtn');
-  if (topButtons[3]) topButtons[3].textContent = et('importBtn');
-  if (topButtons[4]) topButtons[4].textContent = et('exportTxtBtn');
-  if (topButtons[5]) topButtons[5].textContent = et('exportJsonBtn');
+  // Libellés par identifiant (avant : par position → décalés depuis l'ajout de « Modèles »).
+  // Icône et texte séparés : sur écran moyen on n'affiche que l'icône (le nom passe en info-bulle).
+  const setTop = (id, label) => {
+    const el = document.getElementById(id); if (!el) return;
+    const m = String(label).match(/^(\S+)\s+(.*)$/);
+    const ic = m && !/^[\p{L}\p{N}]/u.test(m[1]) ? m[1] : '';
+    const txt = ic ? m[2] : String(label);
+    el.innerHTML = (ic ? '<span class="tb-ic">' + ic + '</span>' : '') + '<span class="tb-txt">' + txt + '</span>';
+    el.title = txt;
+  };
+  setTop('btn-stats', et('statsBtn'));
+  setTop('btn-theme', et('themeBtn'));
+  setTop('btn-layout', et('layoutBtn'));
+  setTop('btn-import', et('importBtn'));
+  setTop('btn-export-txt', et('exportTxtBtn'));
+  setTop('btn-export-json', et('exportJsonBtn'));
   const btnTest = document.getElementById('btn-test');
-  if (btnTest) btnTest.textContent = '▶ ' + et('testBtn').replace(/^▶\s*/, '');
+  if (btnTest) setTop('btn-test', '▶ ' + et('testBtn').replace(/^▶\s*/, ''));
   const add = document.getElementById('add-node-btn'); if (add) add.title = et('newSceneTitle');
   const ctrls = document.querySelectorAll('.tree-ctrl'); if (ctrls[2]) ctrls[2].title = et('centerTitle');
   const editorTitle = document.getElementById('editor-title'); if (editorTitle && !selectedId) editorTitle.textContent = et('selectScene');
@@ -2157,10 +2186,8 @@ function applyEditorLanguage() {
   byId('lbl-bg', et('mainBg')); byId('lbl-bg2', et('panelBg')); byId('lbl-bg3', et('elementBg')); byId('lbl-accent', et('accentMain')); byId('lbl-accent2', et('accentSecond')); byId('lbl-accent3', et('accentThird')); byId('lbl-text', et('mainText')); byId('lbl-border', et('borders'));
   byId('theme-preview-title', et('preview')); byId('pv-title', et('previewTitle')); byId('pv-text', et('previewText')); byId('pv-btn', et('previewBtn'));
   applyMobileMenuTexts();
-  const sendBtn = document.querySelector('.send-btn');
-  if (sendBtn) sendBtn.textContent = et('sendBtn');
-  const tplBtn = document.getElementById('btn-templates');
-  if (tplBtn) tplBtn.textContent = et('templatesBtn');
+  setTop('btn-send', et('sendBtn'));
+  setTop('btn-templates', et('templatesBtn'));
   const tplBannerBtn = document.getElementById('btn-templates-banner');
   if (tplBannerBtn) tplBannerBtn.textContent = et('templatesBtn');
   const challenge = document.getElementById('creator-challenge-text');
@@ -3021,8 +3048,12 @@ function render() {
   scheduleAutosave();
 }
 
+let _treeFitted = false;
 function renderTree() {
   const vp = document.getElementById('tree-viewport');
+  if (!_treeFitted && Object.keys(project.scenes || {}).length && document.getElementById('tree-panel')?.offsetWidth) {
+    _treeFitted = true; requestAnimationFrame(fitView);
+  }
   vp.style.transform = `translate(${pan.x}px,${pan.y}px) scale(${zoom})`;
 
   // Remove old nodes, keep only nodes
@@ -3696,7 +3727,22 @@ panel.addEventListener('wheel', e => {
 
 function zoomIn()  { zoom = Math.min(2, zoom * 1.2); applyTransform(); }
 function zoomOut() { zoom = Math.max(0.3, zoom * 0.8); applyTransform(); }
-function resetView() { pan = {x:60,y:60}; zoom=1; applyTransform(); }
+// Recentrer = faire tenir toutes les scènes dans la zone de l'arbre (zoom ≤ 1), centrées.
+// Avant : retour fixe en (60,60) zoom 1 → sur tablette portrait l'arbre (420 px) coupait la scène de départ.
+function fitView() {
+  const panelEl = document.getElementById('tree-panel');
+  const scenes = Object.values(project.scenes || {});
+  if (!panelEl || !scenes.length || !panelEl.offsetWidth) { pan = {x:60,y:60}; zoom = 1; applyTransform(); return; }
+  const NW = 160, NH = 60, M = 40;
+  const xs = scenes.map(s => s.x || 0), ys = scenes.map(s => s.y || 0);
+  const minX = Math.min(...xs), maxX = Math.max(...xs) + NW, minY = Math.min(...ys), maxY = Math.max(...ys) + NH;
+  const W = panelEl.offsetWidth, H = panelEl.offsetHeight;
+  zoom = Math.max(0.3, Math.min(1, (W - 2*M) / (maxX - minX), (H - 2*M) / (maxY - minY)));
+  pan.x = (W - (maxX - minX) * zoom) / 2 - minX * zoom;
+  pan.y = Math.min(M, (H - (maxY - minY) * zoom) / 2) - minY * zoom + (minY ? 0 : 0);
+  applyTransform();
+}
+function resetView() { fitView(); }
 function applyTransform() {
   document.getElementById('tree-viewport').style.transform = `translate(${pan.x}px,${pan.y}px) scale(${zoom})`;
   drawConnections();
