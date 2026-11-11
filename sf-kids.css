@@ -376,3 +376,31 @@ html[data-sf-kids] body .shelf-scrollbar-thumb { background: var(--k-coral) !imp
 html[data-sf-kids] body .kids-banner-title { color: var(--k-coral-d) !important; }
 /* Bloc « Créations communauté » de la bibliothèque : pas de renvoi vers une histoire adulte ni vers le concours */
 html[data-sf-kids] body :is(.community-spotlight-sub, .community-spotlight-btn) { display: none !important; }
+
+/* ── Fenêtre Communauté (community.js, styles injectés sombres) → peau Kids ── */
+html[data-sf-kids] .sf-comm-overlay.open { background: rgba(58,44,79,.45) !important; }
+html[data-sf-kids] .sf-comm-box {
+  background: var(--k-paper) !important; border: 2px solid var(--k-line) !important;
+  border-radius: 24px !important; box-shadow: var(--k-shadow) !important;
+}
+html[data-sf-kids] :is(.sf-comm-head, .sf-comm-foot) { border-color: var(--k-line) !important; }
+html[data-sf-kids] .sf-comm-title {
+  font-family: var(--k-title) !important; color: var(--k-ink) !important;
+  letter-spacing: .5px !important; font-size: 20px !important;
+}
+html[data-sf-kids] .sf-comm-sub { font-family: var(--k-body) !important; color: var(--k-coral-d) !important; font-style: normal !important; }
+html[data-sf-kids] .sf-comm-section { font-family: var(--k-title) !important; color: var(--k-ink2) !important; letter-spacing: 1px !important; font-size: 11px !important; }
+html[data-sf-kids] .sf-comm-section::after { background: var(--k-line) !important; }
+html[data-sf-kids] .sf-comm-card {
+  background: var(--k-cream) !important; border: 2px solid var(--k-line) !important; border-radius: 16px !important;
+}
+html[data-sf-kids] .sf-comm-card-title { font-family: var(--k-title) !important; color: var(--k-ink) !important; font-size: 15px !important; }
+html[data-sf-kids] .sf-comm-card-meta { color: var(--k-coral-d) !important; }
+html[data-sf-kids] :is(.sf-comm-card-date, .sf-comm-card-text, .sf-comm-empty) { color: var(--k-ink2) !important; font-family: var(--k-body) !important; }
+html[data-sf-kids] .sf-comm-close { border: 2px solid var(--k-line) !important; color: var(--k-ink2) !important; background: var(--k-paper) !important; border-radius: 50% !important; }
+html[data-sf-kids] .sf-comm-btn {
+  font-family: var(--k-title) !important; text-transform: none !important; letter-spacing: .3px !important; font-size: 15px !important;
+  background: var(--k-coral) !important; border: none !important; color: #fff !important; border-radius: 999px !important;
+  box-shadow: 0 4px 0 var(--k-coral-d) !important;
+}
+html[data-sf-kids] .sf-comm-btn.secondary { background: var(--k-paper) !important; color: var(--k-ink) !important; border: 2px solid var(--k-line) !important; box-shadow: none !important; }
