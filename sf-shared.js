@@ -430,7 +430,7 @@ window.SFShared = (function () {
   App.addListener('backButton', ({ canGoBack }) => {
     try { if (typeof window.SFBackHandler === 'function' && window.SFBackHandler()) return; } catch (e) { console.error(e); }
     const onHome = /(^|\/)(index\.html)?$/.test(location.pathname);
-    if (!onHome && canGoBack) history.back();
+    if (!onHome && canGoBack) window.history.back(); // window. : game.html a sa propre variable « history »
     else if (!onHome) location.href = 'index.html';
     else App.exitApp();
   });
