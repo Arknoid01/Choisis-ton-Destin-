@@ -73,7 +73,25 @@ window.SFCommunity = (function () {
     });
   }
 
+  // Mode Kids : seulement les histoires pour enfants (games.json kids / pack kids), pas de concours, d'IA ni de soumission.
+  function isKids() { try { return !!(window.SFShared && window.SFShared.isKidsMode()); } catch (e) { return false; } }
+  async function kidsFiles() {
+    try {
+      const g = await (await fetch('games.json')).json();
+      return new Set(g.filter(x => x.kids || x.pack === 'kids').map(x => String(x.file || '').split('/').pop()));
+    } catch (e) { return new Set(); }
+  }
+  async function kidsView(d) {
+    if (!d || !isKids()) return d;
+    const ok = await kidsFiles();
+    return Object.assign({}, d, {
+      contest: null, ai_tip_title: '', featured_creators: [],
+      featured_stories: (d.featured_stories || []).filter(x => ok.has(String(x.file || '').split('/').pop())),
+    });
+  }
+
   async function maybeShowContestBanner() {
+    if (isKids()) return;
     const d = await loadData();
     if (!d?.contest?.active || !d.popup_id) return;
     if (getStoriesFinishedCount() < 1) return;
@@ -111,7 +129,7 @@ window.SFCommunity = (function () {
         background:rgba(10,8,5,0);display:flex;
         align-items:center;justify-content:center;
         pointer-events:none;transition:background .35s;
-        padding:16px;padding-top:calc(16px + var(--safe-top, env(safe-area-inset-top, 0px)));
+        padding:16px;padding-top:calc(16px + var(--safe-top, var(--sf-inset-top, env(safe-area-inset-top, 0px))));
       }
       .sf-comm-overlay.open{
         background:rgba(10,8,5,0.92);pointer-events:all;
@@ -447,13 +465,14 @@ window.SFCommunity = (function () {
   async function open() {
     injectStyles();
     injectOverlay();
-    const d = await loadData();
+    const d = await kidsView(await loadData());
     if (!d) return;
+    const kids = isKids();
 
     document.getElementById('sf-comm-title').textContent = d.title || 'Communauté';
     document.getElementById('sf-comm-sub').textContent = d.subtitle || '';
     document.getElementById('sf-comm-body').innerHTML =
-      renderContest(d) + renderAiTip(d) + renderStories(d) + renderCreators(d);
+      renderContest(d) + renderAiTip(d) + renderStories(d) + (kids ? '' : renderCreators(d));
 
     document.getElementById('sf-comm-body').querySelectorAll('.sf-comm-card[data-file]').forEach(card => {
       const file = card.getAttribute('data-file');
@@ -468,7 +487,7 @@ window.SFCommunity = (function () {
     const showParticipate = d.contest && d.contest.active;
     foot.innerHTML = `
       ${showParticipate ? `<button type="button" class="sf-comm-btn" id="sf-comm-participate">${esc(d.btn_participate)}</button>` : ''}
-      <button type="button" class="sf-comm-btn${showParticipate ? ' secondary' : ''}" id="sf-comm-submit">${esc(d.btn_submit)}</button>
+      ${kids ? '' : `<button type="button" class="sf-comm-btn${showParticipate ? ' secondary' : ''}" id="sf-comm-submit">${esc(d.btn_submit)}</button>`}
       <button type="button" class="sf-comm-btn secondary" id="sf-comm-close-btn">${esc(d.btn_close)}</button>`;
 
     if (showParticipate) {
@@ -476,7 +495,7 @@ window.SFCommunity = (function () {
     }
     const aiBtn = document.getElementById('sf-comm-ai');
     if (aiBtn) aiBtn.addEventListener('click', goAi);
-    document.getElementById('sf-comm-submit').addEventListener('click', goSubmit);
+    document.getElementById('sf-comm-submit')?.addEventListener('click', goSubmit);
     document.getElementById('sf-comm-close-btn').addEventListener('click', close);
 
     document.getElementById('sf-comm-overlay').classList.add('open');

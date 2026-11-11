@@ -720,7 +720,7 @@ html,body { height:100%; overflow:hidden; font-family:'Syne',sans-serif; backgro
   display:none;
   position:fixed; bottom:0; left:0; right:0;
   z-index:300;
-  padding:0 10px calc(6px + env(safe-area-inset-bottom, 0px));
+  padding:0 10px calc(6px + var(--sf-inset-bottom, env(safe-area-inset-bottom, 0px)));
   background:linear-gradient(to top, rgba(16,11,7,0.98) 65%, rgba(16,11,7,0.88));
   backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
   border-top:1px solid rgba(212,176,106,0.18);
@@ -769,7 +769,7 @@ html,body { height:100%; overflow:hidden; font-family:'Syne',sans-serif; backgro
 #mobile-sheet {
   display:none;
   position:fixed; left:0; right:0;
-  bottom:calc(58px + 6px + env(safe-area-inset-bottom, 0px));
+  bottom:calc(58px + 6px + var(--sf-inset-bottom, env(safe-area-inset-bottom, 0px)));
   background:var(--bg2); border-top:1px solid var(--border);
   border-radius:16px 16px 0 0;
   z-index:250; flex-direction:column;
@@ -811,7 +811,7 @@ html,body { height:100%; overflow:hidden; font-family:'Syne',sans-serif; backgro
   box-shadow:0 -16px 48px rgba(0,0,0,0.5);
   transform:translateY(100%);
   transition:transform .32s cubic-bezier(.4,0,.2,1);
-  padding-bottom:calc(58px + env(safe-area-inset-bottom, 0px));
+  padding-bottom:calc(58px + var(--sf-inset-bottom, env(safe-area-inset-bottom, 0px)));
 }
 #mobile-menu.open { transform:translateY(0); }
 .mm-sheet-handle {
@@ -890,7 +890,7 @@ html,body { height:100%; overflow:hidden; font-family:'Syne',sans-serif; backgro
 #mobile-fab {
   display:none;
   position:fixed;
-  bottom:calc(68px + env(safe-area-inset-bottom, 0px)); right:16px;
+  bottom:calc(68px + var(--sf-inset-bottom, env(safe-area-inset-bottom, 0px))); right:16px;
   width:52px; height:52px; border-radius:50%;
   background:var(--accent); border:none; color:#fff;
   font-size:26px; cursor:pointer; z-index:290;
@@ -912,7 +912,7 @@ html,body { height:100%; overflow:hidden; font-family:'Syne',sans-serif; backgro
   #bottom-nav { display:flex; }
   #mobile-fab { display:flex; }
 
-  #main { flex-direction:column; padding-bottom:calc(58px + 6px + env(safe-area-inset-bottom, 0px)); }
+  #main { flex-direction:column; padding-bottom:calc(58px + 6px + var(--sf-inset-bottom, env(safe-area-inset-bottom, 0px))); }
   #editor-panel { display:none; }
   #tree-panel { flex:1; overflow:hidden; }
   #tree-controls { bottom:76px; right:12px; }

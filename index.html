@@ -25,7 +25,7 @@ body {
 
 /* ── CSS VARS ── */
 :root {
-  --android-safe-area-inset-top: env(safe-area-inset-top, 0px);
+  --android-safe-area-inset-top: var(--sf-inset-top, env(safe-area-inset-top, 0px));
   --gold:    #c8a96e;
   --gold2:   #e8d4a0;
   --gold3:   #8a6a30;
@@ -85,7 +85,7 @@ body {
   padding:
     calc(48px + var(--android-safe-area-inset-top, 0px))
     16px
-    calc(52px + env(safe-area-inset-bottom, 0px));
+    calc(52px + var(--sf-inset-bottom, env(safe-area-inset-bottom, 0px)));
 }
 #content-block {
   display:flex; flex-direction:column;
@@ -467,9 +467,9 @@ body {
   box-sizing:border-box;
   padding:
     max(12px, var(--android-safe-area-inset-top, env(safe-area-inset-top, 0px)))
-    max(12px, env(safe-area-inset-right, 0px))
-    max(12px, env(safe-area-inset-bottom, 0px))
-    max(12px, env(safe-area-inset-left, 0px));
+    max(12px, var(--sf-inset-right, env(safe-area-inset-right, 0px)))
+    max(12px, var(--sf-inset-bottom, env(safe-area-inset-bottom, 0px)))
+    max(12px, var(--sf-inset-left, env(safe-area-inset-left, 0px)));
   background:rgba(10,8,5,0); pointer-events:none;
   transition:background .35s;
 }
@@ -484,13 +484,13 @@ body {
     100vh
     - 24px
     - var(--android-safe-area-inset-top, env(safe-area-inset-top, 0px))
-    - env(safe-area-inset-bottom, 0px)
+    - var(--sf-inset-bottom, env(safe-area-inset-bottom, 0px))
   );
   max-height:calc(
     100dvh
     - 24px
     - var(--android-safe-area-inset-top, env(safe-area-inset-top, 0px))
-    - env(safe-area-inset-bottom, 0px)
+    - var(--sf-inset-bottom, env(safe-area-inset-bottom, 0px))
   );
   overflow-y:auto;
   -webkit-overflow-scrolling:touch;
@@ -752,7 +752,7 @@ body {
     padding-top:calc(36px + var(--android-safe-area-inset-top, 0px));
     padding-left:14px;
     padding-right:14px;
-    padding-bottom:calc(56px + env(safe-area-inset-bottom, 0px));
+    padding-bottom:calc(56px + var(--sf-inset-bottom, env(safe-area-inset-bottom, 0px)));
   }
   #content-block { gap:10px; padding:4px 0 20px; margin-top:0; }
   .ornament { margin-bottom:2px; }
@@ -797,7 +797,7 @@ body {
   #options-panel {
     align-items:flex-start;
     padding-top:calc(6px + var(--android-safe-area-inset-top, 0px));
-    padding-bottom:calc(6px + env(safe-area-inset-bottom, 0px));
+    padding-bottom:calc(6px + var(--sf-inset-bottom, env(safe-area-inset-bottom, 0px)));
   }
   #options-box {
     margin:0;
@@ -806,13 +806,13 @@ body {
       100vh
       - 12px
       - var(--android-safe-area-inset-top, env(safe-area-inset-top, 0px))
-      - env(safe-area-inset-bottom, 0px)
+      - var(--sf-inset-bottom, env(safe-area-inset-bottom, 0px))
     );
     max-height:calc(
       100dvh
       - 12px
       - var(--android-safe-area-inset-top, env(safe-area-inset-top, 0px))
-      - env(safe-area-inset-bottom, 0px)
+      - var(--sf-inset-bottom, env(safe-area-inset-bottom, 0px))
     );
   }
   .options-title { margin-bottom:18px; }

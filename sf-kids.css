@@ -329,7 +329,7 @@ html[data-sf-kids] body :is(.back, .trophy) { background: var(--k-paper) !import
 html[data-sf-kids] body .title { color: var(--k-ink) !important; font-weight: 600; }
 html[data-sf-kids] body .title small { color: var(--k-ink2) !important; }
 html[data-sf-kids] body .tab .n { background: rgba(255,255,255,.6) !important; color: inherit !important; }
-html[data-sf-kids] body :is(.book, .serie) { background: var(--k-paper) !important; border: 0 !important; border-radius: 20px !important; box-shadow: var(--k-shadow) !important; }
+html[data-sf-kids] body :is(.book:not(.bookcase-row .book), .serie) { background: var(--k-paper) !important; border: 0 !important; border-radius: 20px !important; box-shadow: var(--k-shadow) !important; }
 html[data-sf-kids] body .info h3 { color: var(--k-ink) !important; font-weight: 600; }
 html[data-sf-kids] body .bar { background: #f6ead8 !important; }
 html[data-sf-kids] body .bar i { background: linear-gradient(90deg, var(--k-leaf), var(--k-sun)) !important; }
@@ -353,3 +353,26 @@ html[data-sf-kids] body .scene-illustration.album {
   border: 5px solid #fff !important; border-radius: 26px !important; background: var(--k-cream) !important;
   box-shadow: 0 4px 0 var(--k-line), 0 12px 26px rgba(58,44,79,.16) !important;
 }
+
+/* ── Étagère des histoires (stories.html) : tranches de couleurs franches, titres blancs bien lisibles ── */
+html[data-sf-kids] body .bookcase-row .book {
+  --c: var(--k-coral-d); background: var(--c) !important; border: 0 !important; border-radius: 12px !important;
+  box-shadow: inset -5px 0 0 rgba(0,0,0,.12), inset 0 -4px 0 rgba(0,0,0,.14), 0 4px 0 rgba(58,44,79,.18) !important;
+}
+html[data-sf-kids] body .bookcase-row .book:nth-child(5n+2) { --c: var(--k-sky-d); }
+html[data-sf-kids] body .bookcase-row .book:nth-child(5n+3) { --c: var(--k-leaf-d); }
+html[data-sf-kids] body .bookcase-row .book:nth-child(5n+4) { --c: var(--k-lilac-d); }
+html[data-sf-kids] body .bookcase-row .book:nth-child(5n+5) { --c: #c27c0e; }
+html[data-sf-kids] body .bookcase-row .book::before { background: rgba(255,255,255,.25); }
+html[data-sf-kids] body .bookcase-row .book.selected { box-shadow: 0 10px 22px rgba(58,44,79,.25), 0 0 0 3px #fff, 0 0 0 6px var(--k-sun) !important; }
+html[data-sf-kids] body .book-title {
+  font-family: var(--k-title) !important; font-size: 14px !important; font-weight: 600 !important;
+  color: #fff !important; text-shadow: 0 1px 0 rgba(0,0,0,.28) !important; letter-spacing: .2px;
+}
+html[data-sf-kids] body .shelf-plank { background: linear-gradient(180deg, #c98a52, #a8693a) !important; box-shadow: 0 3px 0 rgba(58,44,79,.15) !important; border-radius: 6px; }
+html[data-sf-kids] body .shelf-scrollbar { background: var(--k-line) !important; }
+html[data-sf-kids] body .shelf-scrollbar-thumb { background: var(--k-coral) !important; }
+/* Bandeau « Fableris Kids » : le jaune sur blanc ne se lisait pas */
+html[data-sf-kids] body .kids-banner-title { color: var(--k-coral-d) !important; }
+/* Bloc « Créations communauté » de la bibliothèque : pas de renvoi vers une histoire adulte ni vers le concours */
+html[data-sf-kids] body :is(.community-spotlight-sub, .community-spotlight-btn) { display: none !important; }
