@@ -287,7 +287,7 @@ window.SFOnboarding = (function () {
       .sf-onb-demo-actions{display:none;margin-top:16px}
       .sf-onb-demo-actions.visible{display:block}
       .sf-onb-toast{
-        position:fixed;bottom:80px;left:50%;transform:translateX(-50%);
+        position:fixed;bottom:calc(80px + var(--sf-inset-bottom, 0px));left:50%;transform:translateX(-50%);
         background:#13110e;border:1px solid rgba(109,250,188,.4);border-radius:10px;
         padding:10px 20px;font-family:ui-monospace,monospace;font-size:11px;
         color:#6dfabc;z-index:9100;white-space:nowrap;

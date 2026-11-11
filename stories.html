@@ -472,7 +472,7 @@ html,body { height:100%; background:#0d0d0f; color:#e8e0d0; font-family:'Cormora
 
 /* Bulle info sur le livre cliqué */
 .book-popover {
-  display:none; position:fixed; left:16px; right:16px; bottom:16px;
+  display:none; position:fixed; left:16px; right:16px; bottom:calc(16px + var(--sf-inset-bottom, 0px));
   background:var(--bg3); border:1px solid var(--gold3); border-radius:14px;
   padding:16px; z-index:200; box-shadow:0 -8px 30px rgba(0,0,0,0.6);
   animation:popIn .32s cubic-bezier(.22,1,.36,1); max-width:520px; margin:0 auto;
@@ -1522,7 +1522,7 @@ function sfToast(msg) {
   if (!el) {
     el = document.createElement('div');
     el.id = 'sf-toast';
-    el.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);' +
+    el.style.cssText = 'position:fixed;left:50%;bottom:calc(28px + var(--sf-inset-bottom, 0px));transform:translateX(-50%);' +
       'background:#1a1710;border:1px solid #3a3222;color:#e8e0d0;padding:12px 18px;' +
       'border-radius:10px;font-size:13px;max-width:80%;text-align:center;z-index:900;' +
       'opacity:0;transition:opacity .25s;pointer-events:none';

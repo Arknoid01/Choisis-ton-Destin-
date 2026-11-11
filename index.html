@@ -593,14 +593,14 @@ body {
 
 /* ── VERSION BADGE ── */
 .version {
-  position:fixed; bottom:16px; right:16px; z-index:10;
+  position:fixed; bottom:calc(16px + var(--sf-inset-bottom, 0px)); right:16px; z-index:10;
   font-family:'Lato',sans-serif; font-size:10px;
   color:var(--dimmer); letter-spacing:1px;
 }
 
 /* ── LOGO STUDIO ── */
 #studio-logo {
-  position:fixed; bottom:12px; left:16px; z-index:10;
+  position:fixed; bottom:calc(12px + var(--sf-inset-bottom, 0px)); left:16px; z-index:10;
   opacity:0; animation:fade-up .4s ease forwards;
   animation-delay:.4s;
   display:flex; align-items:center; gap:6px;
@@ -1924,7 +1924,7 @@ function submitPin() {
     if (typeof updateHomeStarterHint === 'function') updateHomeStarterHint();
     // Confirmation
     const msg = document.createElement('div');
-    msg.style.cssText = `position:fixed;bottom:80px;left:50%;transform:translateX(-50%);
+    msg.style.cssText = `position:fixed;bottom:calc(80px + var(--sf-inset-bottom, 0px));left:50%;transform:translateX(-50%);
       background:#13110e;border:1px solid rgba(109,250,188,0.4);border-radius:10px;
       padding:10px 20px;font-family:'DM Mono',monospace;font-size:11px;
       color:#6dfabc;z-index:999;white-space:nowrap`;
@@ -1942,7 +1942,7 @@ function submitPin() {
     localStorage.setItem('sf_parent_pin', SFShared.sha256(input));
     document.getElementById('pin-overlay').style.display = 'none';
     const msg = document.createElement('div');
-    msg.style.cssText = `position:fixed;bottom:80px;left:50%;transform:translateX(-50%);
+    msg.style.cssText = `position:fixed;bottom:calc(80px + var(--sf-inset-bottom, 0px));left:50%;transform:translateX(-50%);
       background:#13110e;border:1px solid rgba(109,250,188,0.4);border-radius:10px;
       padding:10px 20px;font-family:'DM Mono',monospace;font-size:11px;
       color:#6dfabc;z-index:999`;
