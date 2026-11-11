@@ -9,7 +9,7 @@ Modèles sur le volume (scripts/maison_art/prestart_qwen.sh) : qwen_image_edit_2
 usage (COMFY_URL=…) :
   python3 -I gen_qwen.py compose <histoire> <dossier> <scène> "<consigne>" [graines…]  → qwen/<scène>_<g>.png (+ _refs.png)
   python3 -I gen_qwen.py all <histoire,…|tout> [graines…] [--dry]                → toutes les pages, consignes auto
-  python3 -I gen_qwen.py fix <image> "<consigne>" <sortie sans .png> [graines…]       → <sortie>_<g>.png
+  python3 -I gen_qwen.py fix <image> "<consigne>" <sortie sans .png> [graines…] [--ref <image2>]  → <sortie>_<g>.png
 """
 import io, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -160,7 +160,11 @@ if cmd == 'compose':
         out = f'{root}/qwen/{scene}_{sd}.png'
         wf(G, bg, rf, consigne + KEEP, sd).save(out); print(out, flush=True)
 else:
+    ref = None
+    if '--ref' in a:  # --ref <image> : image 2 = référence d'apparence (ex. le vrai Aikito détouré, collé sur blanc)
+        i = a.index('--ref'); r = Image.open(a[i + 1]).convert('RGBA'); a = a[:i] + a[i + 2:]
+        ref = Image.new('RGBA', (r.width + 120, r.height + 120), 'white'); ref.alpha_composite(r, (60, 60)); ref = ref.convert('RGB')
     src, consigne, out = a[1:4]; seeds = [int(x) for x in a[4:]] or [1]; G = F()
     im = square(Image.open(src))
     for sd in seeds:
-        wf(G, im, None, consigne, sd).save(f'{out}_{sd}.png'); print(f'{out}_{sd}.png', flush=True)
+        wf(G, im, ref, consigne, sd).save(f'{out}_{sd}.png'); print(f'{out}_{sd}.png', flush=True)
