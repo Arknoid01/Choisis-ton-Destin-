@@ -1062,7 +1062,7 @@ function renderListLibrary() {
 
   const packIds = Object.keys(byPack);
   Object.keys(PACK_CONFIG).forEach(id => {
-    if (PACK_CONFIG[id].comingSoon && !packIds.includes(id)) packIds.push(id);
+    if (PACK_CONFIG[id].comingSoon && !kidsOnly && !packIds.includes(id)) packIds.push(id);
   });
   packIds.sort((a,b) => {
     const oa = PACK_CONFIG[a]?.order ?? 99;
@@ -1317,7 +1317,7 @@ function renderShelfLibrary() {
 
   const packIds = Object.keys(byPack);
   Object.keys(PACK_CONFIG).forEach(id => {
-    if (PACK_CONFIG[id].comingSoon && !packIds.includes(id)) packIds.push(id);
+    if (PACK_CONFIG[id].comingSoon && !kidsOnly && !packIds.includes(id)) packIds.push(id);
   });
   packIds.sort((a,b) => (PACK_CONFIG[a]?.order ?? 99) - (PACK_CONFIG[b]?.order ?? 99));
 
