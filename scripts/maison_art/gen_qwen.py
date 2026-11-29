@@ -96,10 +96,15 @@ POSE = {  # suffixe du nom de sprite → ce que fait le personnage (l'apparence 
     'lumignon_flotte': 'floats, glowing softly', 'lumignon_peur': 'looks frightened and shy, glowing faintly',
     'tom_debout': 'stands', 'tom_dessine': 'draws in a sketchbook', 'tom_sourit': 'smiles', 'tom_triste': 'looks sad',
     'trapeziste_balancoire': 'swings on a trapeze high up',
+    'enfant_branche': 'holds a very long branch toward the ice, seen from behind', 'barnabe_penche': 'bends down, a hand on his sore back',
+    'barnabe_sourit': 'smiles widely, holding a cone of chestnuts', 'odile_lettre': 'stands holding a white envelope',
+    'odile_grelot': 'holds up a tiny golden bell on a red ribbon', 'odile_rit': 'laughs joyfully', 'odile_assise': 'sits on a chair, telling a story',
+    'odile_casquette': 'walks happily in her postwoman cap', 'rouge_gorge_vole': 'flies, very small', 'rouge_gorge_pose': 'is perched, very small',
 }
 NOMS = {'aikito': 'the black and white puppy', 'enfant': 'the child', 'child': 'the child in the starry cape', 'boo': 'the little white ghost',
         'lumignon': 'the tiny glowing blue sea creature', 'leonie': 'the little red-haired girl', 'tom': 'the blond boy with glasses',
-        'gris': 'the man in grey', 'clown': 'the clown', 'directeur': 'the ringmaster', 'trapeziste': 'the acrobat', 'mounec': 'the old fisherman'}
+        'gris': 'the man in grey', 'clown': 'the clown', 'directeur': 'the ringmaster', 'trapeziste': 'the acrobat', 'mounec': 'the old fisherman',
+        'barnabe': 'the old chestnut seller', 'odile': 'the old lady with round glasses', 'rouge': 'the tiny robin'}
 
 
 def consigne(d, scene):
