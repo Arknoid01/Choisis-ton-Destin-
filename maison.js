@@ -357,6 +357,136 @@ window.SFMaison = (function () {
       }
     }
   };
+  // ── Saison (sf-theme.js → SF_THEME) : Noël ──────────────────
+  // Répliques de l'Archiviste / d'Aikito, annonce du concours (une fois par concours)
+  // et de la nouvelle histoire Kids (une fois).
+  const SEASON_TXT = {
+    christmas: {
+      fr: {
+        hallBack: [
+          'La neige est tombée sur la maison. Les histoires ont allumé leurs bougies.',
+          'Il fait doux près de la cheminée, ce soir. Une histoire, pour patienter jusqu\'à Noël ?',
+          'Les guirlandes s\'allument quand un voyageur revient. Bon retour.'
+        ],
+        contest: [
+          'Noël approche, et la maison a besoin de toi.',
+          'Un concours est ouvert : écris une histoire sur la « Magie de Noël ». Conte de fêtes, miracle discret ou aventure dans la neige…',
+          'La plus belle sera publiée ici même, avec ton nom sur la couverture. Tu as jusqu\'au {deadline}.'
+        ],
+        contestGo: 'Voir le concours',
+        later: 'Plus tard',
+        kids: {
+          hallBack: ['Wouf ! Il neige sur la cabane ! ❄️', 'Ouaf ! Tu sens ? Ça sent les biscuits de Noël !', 'Wouf wouf ! Noël arrive bientôt ! On lit une histoire ?'],
+          story: ['Wouf ! J\'ai une nouvelle histoire de Noël pour toi !', 'Une lettre au Père Noël s\'est envolée dans la neige… On la retrouve ensemble ?'],
+          storyGo: 'Lire l\'histoire',
+        }
+      },
+      en: {
+        hallBack: [
+          'Snow has fallen on the house. The stories have lit their candles.',
+          'It is warm by the fire tonight. A story, to wait for Christmas?',
+          'The garlands light up when a traveller returns. Welcome back.'
+        ],
+        contest: [
+          'Christmas is coming, and the house needs you.',
+          'A contest is open: write a story on the theme “Christmas Magic”. A holiday tale, a quiet miracle or an adventure in the snow…',
+          'The finest one will be published right here, with your name on the cover. You have until {deadline}.'
+        ],
+        contestGo: 'See the contest',
+        later: 'Later',
+        kids: {
+          hallBack: ['Woof! It\'s snowing on the treehouse! ❄️', 'Arf! Can you smell it? Christmas cookies!', 'Woof woof! Christmas is coming soon! Shall we read a story?'],
+          story: ['Woof! I have a new Christmas story for you!', 'A letter to Santa flew away in the snow… Shall we find it together?'],
+          storyGo: 'Read the story',
+        }
+      },
+      es: {
+        hallBack: [
+          'Ha nevado sobre la casa. Las historias han encendido sus velas.',
+          'Se está bien junto a la chimenea esta noche. ¿Una historia para esperar la Navidad?',
+          'Las guirnaldas se encienden cuando vuelve un viajero. Bienvenido de nuevo.'
+        ],
+        contest: [
+          'Se acerca la Navidad, y la casa te necesita.',
+          'Hay un concurso abierto: escribe una historia sobre la «Magia de Navidad». Un cuento festivo, un milagro discreto o una aventura en la nieve…',
+          'La más bonita se publicará aquí mismo, con tu nombre en la portada. Tienes hasta el {deadline}.'
+        ],
+        contestGo: 'Ver el concurso',
+        later: 'Más tarde',
+        kids: {
+          hallBack: ['¡Guau! ¡Nieva sobre la cabaña! ❄️', '¡Guau! ¿Lo hueles? ¡Galletas de Navidad!', '¡Guau guau! ¡Ya casi es Navidad! ¿Leemos una historia?'],
+          story: ['¡Guau! ¡Tengo una nueva historia de Navidad para ti!', 'Una carta a Papá Noel se ha volado en la nieve… ¿La buscamos juntos?'],
+          storyGo: 'Leer la historia',
+        }
+      }
+    }
+  };
+  const SEASON_STORY = { christmas: { files: { fr: 'stories/fr/lettre_envolee.json', en: 'stories/en/lettre_envolee_en.json', es: 'stories/es/lettre_envolee_es.json' } } };
+  function season() { return window.SFTheme ? SFTheme.get() : 'default'; }
+  function seasonTxt() { return SEASON_TXT[season()]?.[lang()] || null; }
+  function seasonDate(d) {
+    try {
+      const l = lang();
+      return new Date(d + 'T12:00:00').toLocaleDateString(l === 'en' ? 'en-GB' : l === 'es' ? 'es-ES' : 'fr-FR', { day: 'numeric', month: 'long' });
+    } catch (e) { return d; }
+  }
+  // Annonce de saison au hall (une seule fois) : true si l'Archiviste/Aikito a parlé
+  async function seasonAnnounce() {
+    const st = seasonTxt();
+    if (!st) return false;
+    if (kids()) {
+      const story = SEASON_STORY[season()];
+      const key = 'sf_maison_season_story_' + season();
+      if (!story || localStorage.getItem(key)) return false;
+      localStorage.setItem(key, '1');
+      say(st.kids.story, [
+        { label: st.kids.storyGo, primary: true, action: () => goPage('game.html?story=' + encodeURIComponent(story.files[lang()] || story.files.fr)) },
+        { label: st.later, action: () => hideNarrator() }
+      ]);
+      return true;
+    }
+    let d = null;
+    try { d = window.SFCommunity ? await SFCommunity.loadData() : null; } catch (e) {}
+    const c = d?.contest;
+    if (!c?.active || !d.popup_id) return false;
+    const key = 'sf_maison_contest_' + d.popup_id;
+    if (localStorage.getItem(key)) return false;
+    localStorage.setItem(key, '1');
+    say(st.contest.map(l => fill(l, { deadline: seasonDate(c.deadline) })), [
+      { label: st.contestGo, primary: true, action: () => { hideNarrator(); call(() => SFCommunity.open()); } },
+      { label: st.later, action: () => hideNarrator() }
+    ]);
+    return true;
+  }
+  // Décor de saison posé sur la fresque : neige + guirlande lumineuse en haut
+  function seasonDecor() {
+    if (season() !== 'christmas') return;
+    root.classList.add('m-xmas');
+    if (window.SFTheme) SFTheme.snow(root.querySelector('.m-snow-host'), { density: 0.9, big: true, outline: kids() });
+    drawGarland();
+    window.addEventListener('resize', drawGarland);
+  }
+  // Guirlande dessinée en pixels réels (pas d'étirement) : festons + ampoules qui scintillent
+  function drawGarland() {
+    const g = root && root.querySelector('.m-garland');
+    if (!g || season() !== 'christmas') return;
+    const W = root.clientWidth || innerWidth, H = 46, sag = 22, top = 6;
+    const n = Math.max(3, Math.round(W / 90)), w = W / n;
+    const colors = ['#ff4b4b', '#ffd34d', '#4fd07a', '#5fb8ff', '#ff8ad8'];
+    let path = `M0 ${top} `, bulbs = '', k = 0;
+    for (let i = 0; i < n; i++) {
+      const x0 = i * w;
+      path += `Q${(x0 + w / 2).toFixed(1)} ${top + 2 * sag} ${(x0 + w).toFixed(1)} ${top} `;
+      for (const t of [0.22, 0.5, 0.78]) {
+        const x = x0 + w * t, y = top + 2 * sag * t * (1 - t);
+        const c = colors[k % colors.length];
+        bulbs += `<g class="m-bulb b${k % 3}" style="color:${c}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-2.5" y="-1" width="5" height="5" rx="1" fill="#5b4a2e"/><ellipse cy="9" rx="4.2" ry="6" fill="currentColor"/><ellipse cx="-1.4" cy="7" rx="1.2" ry="2" fill="#fff" opacity=".55"/></g>`;
+        k++;
+      }
+    }
+    g.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${path}" fill="none" stroke="#24301f" stroke-width="2"/>${bulbs}</svg>`;
+  }
+
   function merge(a, b) {
     const o = Array.isArray(a) ? a.slice() : Object.assign({}, a);
     for (const k in b) o[k] = (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a && a[k]) ? merge(a[k], b[k]) : b[k];
@@ -501,7 +631,7 @@ window.SFMaison = (function () {
     root.id = 'maison';
     root.innerHTML = `
       <div class="m-fresque"></div>
-      <div class="m-shade"></div><div class="m-pass"></div><div class="m-dust"></div>
+      <div class="m-shade"></div><div class="m-pass"></div><div class="m-dust"></div><div class="m-snow-host"></div><div class="m-garland" aria-hidden="true"></div>
       <div class="m-track">
         ${ROOM_ORDER.map(r => `
         <section class="m-view${r === 'hall' ? ' is-hall' : ''}" data-room="${r}">
@@ -572,6 +702,7 @@ window.SFMaison = (function () {
     };
     applyTexts();
     layout();
+    seasonDecor();
   }
 
   // ── Fresque : quelle partie de l'image montrer ─────────────
@@ -813,7 +944,8 @@ window.SFMaison = (function () {
           { label: t.resume, primary: true, action: () => goPage('game.html?story=' + encodeURIComponent(bm.storyFile)) }
         ]);
       } else {
-        const pool = t.say.hallBack;
+        const st = seasonTxt();
+        const pool = st ? (kids() ? st.kids.hallBack : st.hallBack) : t.say.hallBack;
         say(pool[Math.floor(Math.random() * pool.length)]);
       }
       return;
@@ -884,7 +1016,7 @@ window.SFMaison = (function () {
     setTimeout(() => {
       if (needLang) pickLanguage(() => firstTime ? startIntro() : (introRunning = false, greet('hall'), afterIntro()));
       else if (firstTime) startIntro();
-      else { greet('hall'); afterIntro(); }
+      else { seasonAnnounce().then(spoke => { if (!spoke) greet('hall'); afterIntro(); }); }
     }, 650);
   }
 

@@ -286,6 +286,7 @@ function openItem(item) {
     window.location.href = 'stories.html#pack-' + encodeURIComponent(item.pack);
     return;
   }
+  if (item.link) { window.location.href = item.link; return; }   // ex. concours → Fableris Creator
   if (item.file) {
     localStorage.setItem('sf_game_file', item.file);
     window.location.href = 'game.html?story=' + encodeURIComponent(item.file);
@@ -321,7 +322,7 @@ function renderCards(items, kind) {
         </div>
       </div>
       <div class="news-text">${esc(item.text)}</div>
-      <div class="news-action">${actionLabel}</div>
+      <div class="news-action">${item.cta ? esc(item.cta) : actionLabel}</div>
     </div>
   `).join('');
 }
@@ -341,7 +342,9 @@ function renderNews(data) {
     document.getElementById('app-version').textContent = 'v' + data.app_version;
   }
 
-  const community = sortByDate(data.community || []);
+  // Fableris Kids : pas de concours ni d'appel à écrire (items marqués "adult")
+  const kidsMode = !!(window.SFShared && SFShared.isKidsMode && SFShared.isKidsMode());
+  const community = sortByDate((data.community || []).filter(x => !(kidsMode && x.adult)));
   const dlc = sortByDate(data.dlc || []);
   _newsData = { community, dlc };
 

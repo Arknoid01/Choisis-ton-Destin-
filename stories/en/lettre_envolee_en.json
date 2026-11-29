@@ -1,0 +1,451 @@
+{
+  "name": "Aikito and the Runaway Letter",
+  "kids": true,
+  "askPlayerName": true,
+  "pack": "kids",
+  "stats": [
+    {
+      "id": "courage",
+      "label": "Courage",
+      "start": 20,
+      "max": 100,
+      "color": "#FF9B50"
+    },
+    {
+      "id": "gentillesse",
+      "label": "Kindness",
+      "start": 20,
+      "max": 100,
+      "color": "#7FD1A0"
+    }
+  ],
+  "theme": {
+    "bg": "#0d1626",
+    "bg2": "#13203a",
+    "bg3": "#1a2b4a",
+    "bg4": "#22365a",
+    "border": "#33507a",
+    "accent": "#E8545A",
+    "accent2": "#7FD1A0",
+    "accent3": "#FFD77A",
+    "text": "#f1f5fb",
+    "text2": "#9fb4cc",
+    "text3": "#5d7290"
+  },
+  "scenes": {
+    "prologue": {
+      "id": "prologue",
+      "title": "Christmas Eve",
+      "location": "PINE TREE VILLAGE — DECEMBER 24, EVENING",
+      "narrator": "Some evenings, even the wind wants to play.",
+      "text": "It's Christmas Eve, and big fluffy snowflakes are falling on the village.\n\nYou spent the whole afternoon writing your letter to Santa, with your very best red marker. In it, you ask him for a sled. A real sled, as fast as the wind.\n\nAikito trots beside you to the mailbox, his nose full of snowflakes.\n\nBut just as you raise your hand… *WHOOOOSH!*\n\nA gust of wind snatches the letter from your fingers! It whirls above the rooftops like a little paper bird.\n\n*\"Woof! Your letter is flying away!\"* barks Aikito.\n\n{{player}}, you have to catch it before midnight!",
+      "isStart": true,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Run after the letter down Main Street",
+          "vers": "grand_rue",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 15
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Ask Aikito to follow the trail with his nose",
+          "vers": "ruelle",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 400,
+      "y": 40
+    },
+    "grand_rue": {
+      "id": "grand_rue",
+      "title": "Main Street",
+      "location": "MAIN STREET — CHRISTMAS MARKET",
+      "narrator": "When you run very fast, sometimes you don't see what's happening around you.",
+      "text": "You run down Main Street, between the little wooden huts of the Christmas market. It smells of gingerbread and hot chocolate.\n\nThere! Your letter has landed on Mr. Barnaby's chestnut stand.\n\nBut another gust blows… The letter flies up again, and Mr. Barnaby's big basket tips over. Dozens of chestnuts roll into the snow!\n\n*\"Oh no, oh no…\"* sighs the old seller, bending down very slowly. His back hurts.\n\nAikito looks at you, then at the letter drifting away toward the pond.\n\n*\"What do we do?\"*",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Help Mr. Barnaby pick up his chestnuts",
+          "vers": "marrons",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 15
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Dash off to catch the letter",
+          "vers": "etang",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 220,
+      "y": 170
+    },
+    "ruelle": {
+      "id": "ruelle",
+      "title": "Lantern Lane",
+      "location": "LANTERN LANE",
+      "narrator": "A good nose sometimes finds something other than what it was looking for.",
+      "text": "Aikito pushes his nose into the snow. *Sniff, sniff, sniff.*\n\n*\"Your letter smells like hot chocolate. You spilled some on it, remember? This way!\"*\n\nHe leads you into a narrow lane hung with golden lanterns.\n\nSuddenly, he stops. Above you, a tiny robin is caught in a garland. It flaps one wing but can't get free. It's shivering with cold.\n\n*\"Poor little thing…\"* whispers Aikito.\n\nAt the end of the lane, the chocolate smell keeps going toward the pond.",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Gently free the robin",
+          "vers": "rouge_gorge",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 15
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Keep following the trail to the pond",
+          "vers": "etang",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 580,
+      "y": 170
+    },
+    "marrons": {
+      "id": "marrons",
+      "title": "Mr. Barnaby's Chestnuts",
+      "location": "MAIN STREET — CHESTNUT STAND",
+      "narrator": "A helping hand warms you more than a fireplace.",
+      "text": "You crouch in the snow and pick up the chestnuts, one by one. Aikito helps too: he nudges them into the basket with his nose.\n\nWhen the basket is full, Mr. Barnaby smiles so wide that his cheeks turn bright red.\n\n*\"Thank you so much! Here, this is for you.\"*\n\nHe slips a paper cone of hot roasted chestnuts into your hands. It warms your fingers!\n\n*\"Your letter? I saw it fly toward the frozen pond. But if you take the little path through the gardens, you'll come out on the other side, where the wind always blows everything. At Mrs. Odile's house.\"*",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Run to the frozen pond",
+          "vers": "etang",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Take the little path through the gardens",
+          "vers": "jardin_odile",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 120,
+      "y": 300
+    },
+    "rouge_gorge": {
+      "id": "rouge_gorge",
+      "title": "The Little Robin",
+      "location": "LANTERN LANE",
+      "narrator": "The smallest thank-yous are often the biggest.",
+      "text": "You climb onto a crate, and very gently, you untangle the garland wire from around the little wing.\n\nThe robin hops into your hand. It's as light as a feather… because it's almost all feathers!\n\nYou keep it warm for a moment against your scarf. Then it puffs up its red tummy and *frrrt!*, off it flies.\n\nBut it doesn't go far. It lands on a fence, looks at you, goes *tweet-tweet*, then flies a little farther. And stops again.\n\n*\"Looks like it wants to show us something,\"* says Aikito. *\"But my nose says your letter went toward the pond…\"*",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Follow the robin",
+          "vers": "jardin_odile",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Trust Aikito's nose and hurry to the pond",
+          "vers": "etang",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 680,
+      "y": 300
+    },
+    "etang": {
+      "id": "etang",
+      "title": "The Frozen Pond",
+      "location": "THE FROZEN POND",
+      "narrator": "Being brave doesn't mean doing just anything.",
+      "text": "The pond is all white, still and frozen.\n\nAnd there, right in the middle of the ice, is your letter! Lying all alone, as if it were waiting for you.\n\nYou take a step toward the edge. The ice creaks a tiny bit under the snow. *Crrk…*\n\nAikito sits down and puts his paw on your boot.\n\n*\"Hmm. I don't like that sound.\"*\n\nOn the bank, there are fallen branches under the pine trees. Some of them are very long.",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Walk onto the ice to grab the letter",
+          "vers": "glace_craque",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 5
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Look for a long branch",
+          "vers": "branche",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 400,
+      "y": 320
+    },
+    "glace_craque": {
+      "id": "glace_craque",
+      "title": "Crack!",
+      "location": "THE FROZEN POND — AT THE EDGE",
+      "narrator": "Sometimes, listening to your fear is the bravest thing of all.",
+      "text": "You put one foot on the ice. Then the other.\n\n*CRAAACK!*\n\nA long line appears under your boots. Your heart jumps!\n\nRight away, Aikito grabs the end of your scarf in his teeth and pulls with all his might. You step back, one step, two steps… and there you are, back in the snow on the bank. More scared than hurt!\n\n*\"Phew!\"* says Aikito, his ears very low. *\"Pond ice is never strong enough. Never, ever. Promise?\"*\n\nYou nod. Promise.\n\nThere must be another way…",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Step back and look for a long branch",
+          "vers": "branche",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 5
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 300,
+      "y": 450
+    },
+    "branche": {
+      "id": "branche",
+      "title": "The Long Branch",
+      "location": "THE FROZEN POND",
+      "narrator": "A good idea is better than a big leap.",
+      "text": "You find the longest branch on the whole bank. It's almost as tall as a pine tree!\n\nLying flat on your tummy at the edge of the pond, safely on solid ground, you reach out with it slowly… slowly… until it touches the letter. You slide it toward you.\n\nThere, it's almost here!\n\nBut at the very last moment, *WHOOOOSH!*, the wind comes back. It lifts the letter and carries it to the other side of the pond, toward a little house at the end of the lane.\n\nA house that's all dark. No garland. No Christmas tree in the window.\n\n*\"That wind is doing it on purpose!\"* growls Aikito.",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Follow the letter to the end of the lane",
+          "vers": "jardin_odile",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 5
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 400,
+      "y": 560
+    },
+    "jardin_odile": {
+      "id": "jardin_odile",
+      "title": "Mrs. Odile's Garden",
+      "location": "THE LITTLE HOUSE AT THE END OF THE LANE",
+      "narrator": "Behind every dark window, someone might be waiting.",
+      "text": "Your letter is caught in a hedge, right in front of the little dark house.\n\nBehind the window, a single candle is glowing. An old lady is sitting all alone at her table.\n\nThe door opens. It's Mrs. Odile. She's holding your letter, a little wet from the snow.\n\n*\"Is this yours?\"* she asks in a soft little voice. *\"You know, for forty years, I was the village mail carrier. I delivered thousands of letters for Santa.\"*\n\nShe smiles, but her eyes are a little sad.\n\n*\"This year, nobody is coming to see me for Christmas. So your letter is the only visit I've had.\"*\n\nAikito comes and rests his head against Mrs. Odile's hand.",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Invite her to celebrate Christmas at your house",
+          "vers": "invitation",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 15
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Ask her how you send a letter to Santa",
+          "vers": "secret_factrice",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 400,
+      "y": 680
+    },
+    "secret_factrice": {
+      "id": "secret_factrice",
+      "title": "The Mail Carrier's Secret",
+      "location": "AT MRS. ODILE'S HOUSE",
+      "narrator": "Some secrets wait a long time for the right person.",
+      "text": "Mrs. Odile's eyes begin to sparkle.\n\n*\"Ah! That's a mail carrier's secret.\"*\n\nShe opens an old cupboard and takes out a leather mailbag, and a little golden bell tied to a red ribbon.\n\n*\"Letters for Santa must be posted in the red mailbox on the town square, just before midnight. With this bell tied on. That way, his elves hear them coming.\"*\n\nShe ties the bell to your letter. *Ding-ding.*\n\n*\"I'm too old to run through the snow now…\"*\n\nYou look at the clock. It's almost midnight!",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Offer to post the letter together",
+          "vers": "fin_ensemble",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 15
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Run to the red mailbox right away",
+          "vers": "fin_minuit",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 15
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 560,
+      "y": 800
+    },
+    "invitation": {
+      "id": "invitation",
+      "title": "A Place at the Table",
+      "location": "OUTSIDE MRS. ODILE'S HOUSE",
+      "narrator": "Inviting someone means giving them a place in your heart.",
+      "text": "*\"Would you like to come and celebrate Christmas with us?\"*\n\nMrs. Odile's eyes go wide. She opens her mouth, then closes it.\n\n*\"Oh… I wouldn't want to be a bother…\"*\n\n*\"Woof! You're no bother at all!\"* barks Aikito, wagging his tail so hard that all the snow on his back flies off.\n\nMrs. Odile starts to laugh. A real laugh, the kind that makes little happy wrinkles around her eyes.\n\n*\"All right. But first, your letter! A letter to Santa has to go out before midnight, that's the rule. I carried them for forty years, I remember!\"*",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Give her the letter and go home together for Christmas Eve dinner",
+          "vers": "fin_reveillon",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Go post it together at the red mailbox",
+          "vers": "fin_ensemble",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 240,
+      "y": 800
+    },
+    "fin_reveillon": {
+      "id": "fin_reveillon",
+      "title": "The Best Gift of All",
+      "location": "AT HOME — CHRISTMAS NIGHT",
+      "narrator": "The best gift is often the one you give without knowing it.",
+      "text": "That evening, there's one more plate on the table.\n\nMrs. Odile tells stories from her mail route: the time she delivered a parcel to an owl, and the winter she did her whole round on skis!\n\nEveryone laughs. Aikito sleeps at her feet, his tummy full of crumbs.\n\nBefore she leaves, she tucks your letter into her pocket. *\"A mail carrier never forgets a letter,\"* she says with a wink.\n\nThe next morning, under the tree, there's a red sled. As fast as the wind.\n\nAnd tied to it, a little card: *\"Thank you for bringing light to Odile's house. It was the most beautiful letter of the year. — S.\"*\n\nYou smile. You asked for a sled… but the best gift of all, you gave it yourself.",
+      "isStart": false,
+      "isEnd": true,
+      "transition": "fade",
+      "choices": [],
+      "x": 120,
+      "y": 940
+    },
+    "fin_minuit": {
+      "id": "fin_minuit",
+      "title": "The Red Mailbox",
+      "location": "THE TOWN SQUARE — MIDNIGHT",
+      "narrator": "Sometimes magic arrives to the sound of a tiny bell.",
+      "text": "You run through the snow, Aikito beside you, the bell jingling with every step. *Ding-ding. Ding-ding.*\n\nThe red mailbox is there, on the town square. You slip your letter inside at the exact moment the clock strikes midnight.\n\n*DONG… DONG…*\n\nThe mailbox glows with a soft golden light. Then, high up in the sky, you hear bells. Lots of bells, fading away toward the north.\n\n*\"Aroooooo!\"* sings Aikito, overjoyed.\n\nOn the way home, you pass Mrs. Odile's little house. Her candle is still glowing, all alone.\n\nYou make a big decision: tomorrow, you'll bring her cookies. And you'll tell her everything.",
+      "isStart": false,
+      "isEnd": true,
+      "transition": "fade",
+      "choices": [],
+      "x": 680,
+      "y": 940
+    },
+    "fin_ensemble": {
+      "id": "fin_ensemble",
+      "title": "The Midnight Round",
+      "location": "THE TOWN SQUARE — MIDNIGHT",
+      "narrator": "The best rounds are the ones you share.",
+      "text": "Mrs. Odile puts on her old mail carrier's cap. *\"For the occasion!\"*\n\nThe three of you walk through the snow: her, you, and Aikito leading the way. The bell jingles. *Ding-ding.*\n\nIn front of the red mailbox, Mrs. Odile takes your hand. *\"You do the honors.\"*\n\nYou slip the letter in at the exact moment the clock strikes midnight. The mailbox glows gold, and bells ring out in the sky, very high, very far away.\n\nMrs. Odile laughs like a little girl. *\"Forty years of rounds… and this is the first time I've ever heard them!\"*\n\nOf course, she celebrates Christmas at your house. And the next morning, under the tree, there's a red sled… with enough room for two.\n\n*\"Woof! For three!\"* Aikito corrects.",
+      "isStart": false,
+      "isEnd": true,
+      "transition": "fade",
+      "choices": [],
+      "x": 400,
+      "y": 940
+    }
+  },
+  "companion": "Aikito"
+}

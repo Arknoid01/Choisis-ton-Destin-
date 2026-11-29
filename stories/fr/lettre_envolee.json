@@ -1,0 +1,451 @@
+{
+  "name": "Aikito et la Lettre Envolée",
+  "kids": true,
+  "askPlayerName": true,
+  "pack": "kids",
+  "stats": [
+    {
+      "id": "courage",
+      "label": "Courage",
+      "start": 20,
+      "max": 100,
+      "color": "#FF9B50"
+    },
+    {
+      "id": "gentillesse",
+      "label": "Gentillesse",
+      "start": 20,
+      "max": 100,
+      "color": "#7FD1A0"
+    }
+  ],
+  "theme": {
+    "bg": "#0d1626",
+    "bg2": "#13203a",
+    "bg3": "#1a2b4a",
+    "bg4": "#22365a",
+    "border": "#33507a",
+    "accent": "#E8545A",
+    "accent2": "#7FD1A0",
+    "accent3": "#FFD77A",
+    "text": "#f1f5fb",
+    "text2": "#9fb4cc",
+    "text3": "#5d7290"
+  },
+  "scenes": {
+    "prologue": {
+      "id": "prologue",
+      "title": "La Veille de Noël",
+      "location": "VILLAGE DES SAPINS — 24 DÉCEMBRE, LE SOIR",
+      "narrator": "Il y a des soirs où même le vent a envie de jouer.",
+      "text": "C'est la veille de Noël, et la neige tombe à gros flocons sur le village.\n\nTu as passé tout l'après-midi à écrire ta lettre au Père Noël, avec ton plus beau feutre rouge. Dedans, tu lui demandes une luge. Une vraie luge, rapide comme le vent.\n\nAikito trotte à côté de toi jusqu'à la boîte aux lettres, la truffe pleine de flocons.\n\nMais au moment où tu lèves la main… *FFFOUUUH !*\n\nUn coup de vent arrache la lettre de tes doigts ! Elle tourbillonne au-dessus des toits, comme un petit oiseau de papier.\n\n*« Wouf ! Ta lettre s'envole ! »*, aboie Aikito.\n\n{{player}}, il faut la rattraper avant minuit !",
+      "isStart": true,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Courir après la lettre dans la grand-rue",
+          "vers": "grand_rue",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 15
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Demander à Aikito de suivre la piste avec son flair",
+          "vers": "ruelle",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 400,
+      "y": 40
+    },
+    "grand_rue": {
+      "id": "grand_rue",
+      "title": "La Grand-Rue",
+      "location": "LA GRAND-RUE — MARCHÉ DE NOËL",
+      "narrator": "Quand on court très vite, on voit parfois moins bien ce qui se passe autour.",
+      "text": "Tu cours dans la grand-rue, entre les chalets du marché de Noël. Ça sent le pain d'épices et le chocolat chaud.\n\nLà ! Ta lettre est posée sur le stand de marrons de Monsieur Barnabé.\n\nMais une nouvelle rafale souffle… La lettre repart en l'air, et le grand panier de Monsieur Barnabé se renverse. Des dizaines de marrons roulent dans la neige !\n\n*« Oh non, oh non… »*, soupire le vieux marchand en se baissant tout doucement. Son dos lui fait mal.\n\nAikito te regarde, puis regarde la lettre qui s'éloigne vers l'étang.\n\n*« On fait quoi ? »*",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Aider Monsieur Barnabé à ramasser ses marrons",
+          "vers": "marrons",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 15
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Foncer rattraper la lettre",
+          "vers": "etang",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 220,
+      "y": 170
+    },
+    "ruelle": {
+      "id": "ruelle",
+      "title": "La Ruelle des Lanternes",
+      "location": "RUELLE DES LANTERNES",
+      "narrator": "Un bon flair trouve parfois autre chose que ce qu'il cherche.",
+      "text": "Aikito colle sa truffe dans la neige. *Snif, snif, snif.*\n\n*« Ta lettre sent le chocolat chaud. Tu en as renversé dessus, tu te rappelles ? Par ici ! »*\n\nIl t'entraîne dans une petite ruelle où pendent des lanternes dorées.\n\nSoudain, il s'arrête net. Au-dessus de vous, un tout petit rouge-gorge est coincé dans une guirlande. Il bat d'une aile, mais n'arrive pas à se libérer. Il tremble de froid.\n\n*« Pauvre petit… »*, chuchote Aikito.\n\nAu bout de la ruelle, l'odeur de chocolat continue vers l'étang.",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Libérer doucement le rouge-gorge",
+          "vers": "rouge_gorge",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 15
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Continuer la piste vers l'étang",
+          "vers": "etang",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 580,
+      "y": 170
+    },
+    "marrons": {
+      "id": "marrons",
+      "title": "Les Marrons de Monsieur Barnabé",
+      "location": "LA GRAND-RUE — STAND DE MARRONS",
+      "narrator": "Une main tendue réchauffe plus qu'un feu de cheminée.",
+      "text": "Tu t'accroupis dans la neige et tu ramasses les marrons, un par un. Aikito t'aide aussi : il les pousse avec son museau jusqu'au panier.\n\nQuand le panier est plein, Monsieur Barnabé sourit si fort que ses joues deviennent toutes rouges.\n\n*« Merci beaucoup ! Tiens, c'est pour toi. »*\n\nIl te glisse un cornet de marrons tout chauds dans les mains. Ça réchauffe les doigts !\n\n*« Ta lettre ? Je l'ai vue filer vers l'étang gelé. Mais si tu prends le petit chemin des jardins, tu arriveras de l'autre côté, là où le vent pousse toujours tout. Chez Madame Odile. »*",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Courir vers l'étang gelé",
+          "vers": "etang",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Prendre le petit chemin des jardins",
+          "vers": "jardin_odile",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 120,
+      "y": 300
+    },
+    "rouge_gorge": {
+      "id": "rouge_gorge",
+      "title": "Le Petit Rouge-Gorge",
+      "location": "RUELLE DES LANTERNES",
+      "narrator": "Les plus petits mercis sont souvent les plus grands.",
+      "text": "Tu montes sur une caisse, et tout doucement, tu démêles le fil de la guirlande autour de la petite aile.\n\nLe rouge-gorge saute dans ta main. Il est léger comme une plume… parce que c'est presque une plume !\n\nTu le réchauffes un moment contre ton écharpe. Puis il gonfle son ventre rouge, et *frrrt !*, il s'envole.\n\nMais il ne part pas loin. Il se pose sur une barrière, te regarde, fait *tuit-tuit*, puis vole un peu plus loin. Et s'arrête encore.\n\n*« On dirait qu'il veut nous montrer quelque chose »*, dit Aikito. *« Mais mon nez, lui, dit que ta lettre est partie vers l'étang… »*",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Suivre le rouge-gorge",
+          "vers": "jardin_odile",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Écouter le flair d'Aikito et filer vers l'étang",
+          "vers": "etang",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 680,
+      "y": 300
+    },
+    "etang": {
+      "id": "etang",
+      "title": "L'Étang Gelé",
+      "location": "L'ÉTANG GELÉ",
+      "narrator": "Être courageux, ce n'est pas faire n'importe quoi.",
+      "text": "L'étang est tout blanc, immobile, gelé.\n\nEt là, au beau milieu de la glace, il y a ta lettre ! Posée toute seule, comme si elle t'attendait.\n\nTu fais un pas vers le bord. La glace craque un tout petit peu sous la neige. *Crr…*\n\nAikito s'assoit et pose sa patte sur ta botte.\n\n*« Hmm. Je n'aime pas ce bruit-là, moi. »*\n\nSur la rive, il y a des branches tombées sous les sapins. Certaines sont très longues.",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Marcher sur la glace pour attraper la lettre",
+          "vers": "glace_craque",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 5
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Chercher une longue branche",
+          "vers": "branche",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 400,
+      "y": 320
+    },
+    "glace_craque": {
+      "id": "glace_craque",
+      "title": "Crac !",
+      "location": "L'ÉTANG GELÉ — AU BORD",
+      "narrator": "Écouter sa peur, parfois, c'est la chose la plus courageuse.",
+      "text": "Tu poses un pied sur la glace. Puis l'autre.\n\n*CRAAAC !*\n\nUne longue ligne se dessine sous tes bottes. Ton cœur fait un bond !\n\nAussitôt, Aikito attrape le bout de ton écharpe entre ses dents et tire de toutes ses forces. Tu recules, un pas, deux pas… et te voilà de nouveau dans la neige de la rive. Plus de peur que de mal !\n\n*« Ouf ! »*, souffle Aikito, les oreilles toutes basses. *« La glace de l'étang, c'est jamais assez solide. Jamais, jamais. Promis ? »*\n\nTu hoches la tête. Promis.\n\nIl doit bien y avoir un autre moyen…",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Reculer et chercher une longue branche",
+          "vers": "branche",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 5
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 300,
+      "y": 450
+    },
+    "branche": {
+      "id": "branche",
+      "title": "La Longue Branche",
+      "location": "L'ÉTANG GELÉ",
+      "narrator": "Une bonne idée vaut mieux qu'un grand saut.",
+      "text": "Tu trouves la plus longue branche de toute la rive. Elle est presque aussi grande qu'un sapin !\n\nÀ plat ventre au bord de l'étang, bien sur la terre ferme, tu la tends doucement… doucement… jusqu'à toucher la lettre. Tu la fais glisser vers toi.\n\nÇa y est, elle est presque là !\n\nMais au dernier moment, *FFFOUUUH !*, le vent revient. Il soulève la lettre et l'emporte de l'autre côté de l'étang, vers une petite maison au bout de l'allée.\n\nUne maison toute sombre. Sans guirlande. Sans sapin à la fenêtre.\n\n*« Ce vent, il fait exprès ! »*, grogne Aikito.",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Suivre la lettre jusqu'au bout de l'allée",
+          "vers": "jardin_odile",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 5
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 400,
+      "y": 560
+    },
+    "jardin_odile": {
+      "id": "jardin_odile",
+      "title": "Le Jardin de Madame Odile",
+      "location": "LA PETITE MAISON AU BOUT DE L'ALLÉE",
+      "narrator": "Derrière chaque fenêtre éteinte, il y a quelqu'un qui attend peut-être.",
+      "text": "Ta lettre est accrochée dans une haie, juste devant la petite maison sombre.\n\nDerrière la fenêtre, une seule bougie brille. Une vieille dame est assise toute seule à sa table.\n\nLa porte s'ouvre. C'est Madame Odile. Elle tient ta lettre, un peu mouillée par la neige.\n\n*« C'est à toi, ça ? »*, demande-t-elle avec une petite voix douce. *« Tu sais, pendant quarante ans, j'étais la factrice du village. J'ai porté des milliers de lettres pour le Père Noël. »*\n\nElle sourit, mais ses yeux sont un peu tristes.\n\n*« Cette année, personne ne viendra chez moi pour Noël. Alors ta lettre, c'est la seule visite que j'ai eue. »*\n\nAikito vient poser sa tête contre la main de Madame Odile.",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "L'inviter à fêter Noël chez toi",
+          "vers": "invitation",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 15
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Lui demander comment on envoie une lettre au Père Noël",
+          "vers": "secret_factrice",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 400,
+      "y": 680
+    },
+    "secret_factrice": {
+      "id": "secret_factrice",
+      "title": "Le Secret de la Factrice",
+      "location": "CHEZ MADAME ODILE",
+      "narrator": "Certains secrets attendent longtemps la bonne personne.",
+      "text": "Les yeux de Madame Odile se mettent à briller.\n\n*« Ah ! Ça, c'est un secret de factrice. »*\n\nElle ouvre un vieux placard et sort une sacoche en cuir, et un petit grelot doré attaché à un ruban rouge.\n\n*« Les lettres pour le Père Noël, il faut les poster dans la boîte rouge de la grand-place, juste avant minuit. Avec ce grelot accroché dessus. Comme ça, ses lutins les entendent arriver. »*\n\nElle accroche le grelot à ta lettre. *Ding-ding.*\n\n*« Moi, je suis trop vieille pour courir dans la neige… »*\n\nTu regardes l'horloge. Il est presque minuit !",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Lui proposer de venir poster la lettre avec toi",
+          "vers": "fin_ensemble",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 15
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Courir jusqu'à la boîte rouge sans attendre",
+          "vers": "fin_minuit",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 15
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 560,
+      "y": 800
+    },
+    "invitation": {
+      "id": "invitation",
+      "title": "Une Place à Table",
+      "location": "DEVANT CHEZ MADAME ODILE",
+      "narrator": "Inviter quelqu'un, c'est lui offrir une place dans son cœur.",
+      "text": "*« Vous voulez venir fêter Noël chez nous ? »*\n\nMadame Odile ouvre de grands yeux. Elle ouvre la bouche, la referme.\n\n*« Oh… je ne voudrais pas déranger… »*\n\n*« Wouf ! Vous ne dérangez pas du tout ! »*, aboie Aikito en remuant la queue si fort que toute la neige de son dos s'envole.\n\nMadame Odile se met à rire. Un vrai rire, qui fait des petites rides de joie autour de ses yeux.\n\n*« D'accord. Mais d'abord, ta lettre ! Une lettre pour le Père Noël doit partir avant minuit, c'est la règle. Je l'ai portée pendant quarante ans, je m'en souviens ! »*",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Lui confier la lettre et rentrer ensemble pour le réveillon",
+          "vers": "fin_reveillon",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Aller la poster tous les deux à la boîte rouge",
+          "vers": "fin_ensemble",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 240,
+      "y": 800
+    },
+    "fin_reveillon": {
+      "id": "fin_reveillon",
+      "title": "Le Plus Beau Cadeau",
+      "location": "À LA MAISON — NUIT DE NOËL",
+      "narrator": "Le plus beau cadeau, c'est souvent celui qu'on fait sans le savoir.",
+      "text": "Ce soir-là, il y a une assiette de plus sur la table.\n\nMadame Odile raconte des histoires de sa tournée : la fois où elle a livré un colis à un hibou, et l'hiver où elle a fait toute sa tournée à ski !\n\nTout le monde rit. Aikito dort à ses pieds, le ventre plein de miettes.\n\nAvant de partir, elle range ta lettre dans sa poche. *« Une factrice n'oublie jamais une lettre »*, dit-elle avec un clin d'œil.\n\nLe lendemain matin, sous le sapin, il y a une luge rouge. Rapide comme le vent.\n\nEt accrochée dessus, une petite carte : *« Merci d'avoir apporté de la lumière chez Odile. C'était la plus belle lettre de l'année. — P. N. »*\n\nTu souris. Tu avais demandé une luge… mais le plus beau cadeau, tu l'as fait toi-même.",
+      "isStart": false,
+      "isEnd": true,
+      "transition": "fade",
+      "choices": [],
+      "x": 120,
+      "y": 940
+    },
+    "fin_minuit": {
+      "id": "fin_minuit",
+      "title": "La Boîte Rouge",
+      "location": "LA GRAND-PLACE — MINUIT",
+      "narrator": "La magie arrive parfois au son d'un tout petit grelot.",
+      "text": "Tu cours dans la neige, Aikito à tes côtés, le grelot qui tinte à chaque pas. *Ding-ding. Ding-ding.*\n\nLa boîte rouge est là, sur la grand-place. Tu glisses ta lettre dedans au moment exact où l'horloge sonne minuit.\n\n*DONG… DONG…*\n\nLa boîte s'illumine d'une douce lumière dorée. Puis, tout là-haut dans le ciel, on entend des grelots. Plein de grelots, qui s'éloignent vers le nord.\n\n*« Aouuuuh ! »*, chante Aikito, tout heureux.\n\nEn rentrant, tu passes devant la petite maison de Madame Odile. Sa bougie brille toujours, toute seule.\n\nTu prends une grande décision : demain, tu lui apporteras des biscuits. Et tu lui raconteras tout.",
+      "isStart": false,
+      "isEnd": true,
+      "transition": "fade",
+      "choices": [],
+      "x": 680,
+      "y": 940
+    },
+    "fin_ensemble": {
+      "id": "fin_ensemble",
+      "title": "La Tournée de Minuit",
+      "location": "LA GRAND-PLACE — MINUIT",
+      "narrator": "Les plus belles tournées se font à plusieurs.",
+      "text": "Madame Odile met sa vieille casquette de factrice. *« Pour l'occasion ! »*\n\nVous marchez tous les trois dans la neige : elle, toi, et Aikito qui ouvre la route. Le grelot tinte. *Ding-ding.*\n\nDevant la boîte rouge, Madame Odile te prend la main. *« À toi l'honneur. »*\n\nTu glisses la lettre au moment exact où l'horloge sonne minuit. La boîte s'illumine d'or, et des grelots résonnent dans le ciel, très haut, très loin.\n\nMadame Odile rit comme une petite fille. *« Quarante ans de tournée… et c'est la première fois que je l'entends ! »*\n\nBien sûr, elle fête Noël chez vous. Et le lendemain matin, sous le sapin, il y a une luge rouge… avec assez de place pour deux.\n\n*« Wouf ! Pour trois ! »*, corrige Aikito.",
+      "isStart": false,
+      "isEnd": true,
+      "transition": "fade",
+      "choices": [],
+      "x": 400,
+      "y": 940
+    }
+  },
+  "companion": "Aikito"
+}

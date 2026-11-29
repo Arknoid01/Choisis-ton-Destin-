@@ -156,6 +156,14 @@ Aucun nouveau récit ni annonce : le résultat du concours est déjà dans `1.8`
 
 ---
 
+## `noel-2026` — v2.0 · Noël sur la refonte (2026-11-29)
+
+L'ancienne branche `2.0` date d'avant la refonte 1.9.5 (Maison, Kids) : le Noël est refait sur `main` (= 1.9.5 refonte, vc14) dans `noel-2026`.
+
+- **Thème** `christmas` (`sf-theme.js`) : neige (canvas) + guirlande lumineuse sur la Maison et la Cabane Kids, neige légère sur bibliothèque/actus/progression (pas en lecture), palette rouge/vert reprise de `2.0`.
+- **Concours « Magie de Noël »** actif (`community*.json`, popup_id `contest_noel_2026`, date limite **15 déc. 2026**) ; l'Archiviste l'annonce une fois au hall (bouton « Voir le concours ») ; actu avec lien vers Fableris Creator (masquée en Kids).
+- **Histoire Kids** *Aikito et la Lettre Envolée* (`stories/*/lettre_envolee*.json`, FR/EN/ES, 14 scènes, 3 fins) ; Aikito l'annonce une fois dans la Cabane. Pas encore d'album illustré.
+
 ## `2.0` — v2.0 · Noël
 
 **Thème :** `christmas` · **Cible :** **1er décembre 2026**

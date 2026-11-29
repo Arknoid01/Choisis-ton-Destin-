@@ -1,0 +1,451 @@
+{
+  "name": "Aikito y la Carta Voladora",
+  "kids": true,
+  "askPlayerName": true,
+  "pack": "kids",
+  "stats": [
+    {
+      "id": "courage",
+      "label": "Valentía",
+      "start": 20,
+      "max": 100,
+      "color": "#FF9B50"
+    },
+    {
+      "id": "gentillesse",
+      "label": "Amabilidad",
+      "start": 20,
+      "max": 100,
+      "color": "#7FD1A0"
+    }
+  ],
+  "theme": {
+    "bg": "#0d1626",
+    "bg2": "#13203a",
+    "bg3": "#1a2b4a",
+    "bg4": "#22365a",
+    "border": "#33507a",
+    "accent": "#E8545A",
+    "accent2": "#7FD1A0",
+    "accent3": "#FFD77A",
+    "text": "#f1f5fb",
+    "text2": "#9fb4cc",
+    "text3": "#5d7290"
+  },
+  "scenes": {
+    "prologue": {
+      "id": "prologue",
+      "title": "Nochebuena",
+      "location": "PUEBLO DE LOS ABETOS — 24 DE DICIEMBRE, POR LA TARDE",
+      "narrator": "Hay tardes en las que hasta el viento tiene ganas de jugar.",
+      "text": "Es Nochebuena, y caen copos de nieve enormes sobre el pueblo.\n\nTe has pasado toda la tarde escribiendo tu carta a Papá Noel, con tu mejor rotulador rojo. En ella le pides un trineo. Un trineo de verdad, rápido como el viento.\n\nAikito trota a tu lado hasta el buzón, con el hocico lleno de copos.\n\nPero justo cuando levantas la mano… *¡FFFUUUSH!*\n\n¡Una ráfaga de viento te arranca la carta de los dedos! Da vueltas por encima de los tejados, como un pajarito de papel.\n\n*«¡Guau! ¡Tu carta sale volando!»*, ladra Aikito.\n\n{{player}}, ¡tienes que atraparla antes de medianoche!",
+      "isStart": true,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Correr tras la carta por la calle mayor",
+          "vers": "grand_rue",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 15
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Pedirle a Aikito que siga el rastro con su olfato",
+          "vers": "ruelle",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 400,
+      "y": 40
+    },
+    "grand_rue": {
+      "id": "grand_rue",
+      "title": "La Calle Mayor",
+      "location": "LA CALLE MAYOR — MERCADILLO DE NAVIDAD",
+      "narrator": "Cuando corres muy rápido, a veces no ves bien lo que pasa a tu alrededor.",
+      "text": "Corres por la calle mayor, entre las casetas del mercadillo de Navidad. Huele a pan de jengibre y a chocolate caliente.\n\n¡Allí! Tu carta se ha posado en el puesto de castañas del señor Bernabé.\n\nPero sopla otra ráfaga… La carta vuelve a salir volando, y la gran cesta del señor Bernabé se vuelca. ¡Decenas de castañas ruedan por la nieve!\n\n*«Ay, no, ay, no…»*, suspira el viejo vendedor, agachándose muy despacito. Le duele la espalda.\n\nAikito te mira, y luego mira la carta, que se aleja hacia el estanque.\n\n*«¿Qué hacemos?»*",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Ayudar al señor Bernabé a recoger sus castañas",
+          "vers": "marrons",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 15
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Salir corriendo a atrapar la carta",
+          "vers": "etang",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 220,
+      "y": 170
+    },
+    "ruelle": {
+      "id": "ruelle",
+      "title": "El Callejón de los Farolillos",
+      "location": "CALLEJÓN DE LOS FAROLILLOS",
+      "narrator": "Un buen olfato a veces encuentra algo distinto de lo que buscaba.",
+      "text": "Aikito mete el hocico en la nieve. *Snif, snif, snif.*\n\n*«Tu carta huele a chocolate caliente. Le echaste un poco encima, ¿te acuerdas? ¡Por aquí!»*\n\nTe lleva a un callejón estrecho del que cuelgan farolillos dorados.\n\nDe repente, se para en seco. Encima de vosotros, un petirrojo diminuto se ha quedado enganchado en una guirnalda. Agita un ala, pero no consigue soltarse. Tiembla de frío.\n\n*«Pobrecito…»*, susurra Aikito.\n\nAl final del callejón, el olor a chocolate sigue hacia el estanque.",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Liberar con cuidado al petirrojo",
+          "vers": "rouge_gorge",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 15
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Seguir el rastro hacia el estanque",
+          "vers": "etang",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 580,
+      "y": 170
+    },
+    "marrons": {
+      "id": "marrons",
+      "title": "Las Castañas del Señor Bernabé",
+      "location": "LA CALLE MAYOR — PUESTO DE CASTAÑAS",
+      "narrator": "Una mano tendida calienta más que una chimenea.",
+      "text": "Te agachas en la nieve y recoges las castañas, una a una. Aikito también ayuda: las empuja con el hocico hasta la cesta.\n\nCuando la cesta está llena, el señor Bernabé sonríe tanto que se le ponen las mejillas coloradas.\n\n*«¡Muchísimas gracias! Toma, esto es para ti.»*\n\nTe pone en las manos un cucurucho de castañas calentitas. ¡Qué gusto para los dedos!\n\n*«¿Tu carta? La vi volar hacia el estanque helado. Pero si tomas el caminito de los huertos, saldrás al otro lado, donde el viento siempre lo empuja todo. A casa de la señora Odilia.»*",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Correr hacia el estanque helado",
+          "vers": "etang",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Tomar el caminito de los huertos",
+          "vers": "jardin_odile",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 120,
+      "y": 300
+    },
+    "rouge_gorge": {
+      "id": "rouge_gorge",
+      "title": "El Pequeño Petirrojo",
+      "location": "CALLEJÓN DE LOS FAROLILLOS",
+      "narrator": "Los gracias más pequeños suelen ser los más grandes.",
+      "text": "Te subes a una caja y, con mucho cuidado, desenredas el hilo de la guirnalda alrededor de la pequeña ala.\n\nEl petirrojo salta a tu mano. Es ligero como una pluma… ¡porque casi todo él son plumas!\n\nLo calientas un momento contra tu bufanda. Luego hincha su barriguita roja y, *¡frrrt!*, sale volando.\n\nPero no se va lejos. Se posa en una valla, te mira, hace *pío-pío*, vuela un poco más allá. Y vuelve a pararse.\n\n*«Parece que quiere enseñarnos algo»*, dice Aikito. *«Pero mi nariz dice que tu carta se fue hacia el estanque…»*",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Seguir al petirrojo",
+          "vers": "jardin_odile",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Hacer caso al olfato de Aikito e ir al estanque",
+          "vers": "etang",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 680,
+      "y": 300
+    },
+    "etang": {
+      "id": "etang",
+      "title": "El Estanque Helado",
+      "location": "EL ESTANQUE HELADO",
+      "narrator": "Ser valiente no es hacer cualquier cosa.",
+      "text": "El estanque está todo blanco, quieto, helado.\n\nY allí, justo en medio del hielo, ¡está tu carta! Sola, como si te estuviera esperando.\n\nDas un paso hacia la orilla. El hielo cruje un poquito bajo la nieve. *Crr…*\n\nAikito se sienta y pone la pata sobre tu bota.\n\n*«Mmm. A mí no me gusta nada ese ruido.»*\n\nEn la orilla hay ramas caídas bajo los abetos. Algunas son muy largas.",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Caminar por el hielo para coger la carta",
+          "vers": "glace_craque",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 5
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Buscar una rama larga",
+          "vers": "branche",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 400,
+      "y": 320
+    },
+    "glace_craque": {
+      "id": "glace_craque",
+      "title": "¡Crac!",
+      "location": "EL ESTANQUE HELADO — EN LA ORILLA",
+      "narrator": "A veces, escuchar tu miedo es lo más valiente de todo.",
+      "text": "Pones un pie sobre el hielo. Luego el otro.\n\n*¡CRAAAC!*\n\nUna línea larga aparece bajo tus botas. ¡El corazón te da un vuelco!\n\nEnseguida, Aikito agarra la punta de tu bufanda con los dientes y tira con todas sus fuerzas. Retrocedes, un paso, dos pasos… y ya estás otra vez en la nieve de la orilla. ¡Solo ha sido un susto!\n\n*«¡Uf!»*, resopla Aikito, con las orejas muy gachas. *«El hielo del estanque nunca es lo bastante fuerte. Nunca, nunca. ¿Prometido?»*\n\nAsientes con la cabeza. Prometido.\n\nTiene que haber otra manera…",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Retroceder y buscar una rama larga",
+          "vers": "branche",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 5
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 300,
+      "y": 450
+    },
+    "branche": {
+      "id": "branche",
+      "title": "La Rama Larga",
+      "location": "EL ESTANQUE HELADO",
+      "narrator": "Una buena idea vale más que un gran salto.",
+      "text": "Encuentras la rama más larga de toda la orilla. ¡Es casi tan alta como un abeto!\n\nTumbándote boca abajo al borde del estanque, bien en tierra firme, la estiras despacio… despacio… hasta tocar la carta. La arrastras hacia ti.\n\n¡Ya está, ya casi la tienes!\n\nPero en el último momento, *¡FFFUUUSH!*, vuelve el viento. Levanta la carta y se la lleva al otro lado del estanque, hacia una casita al final del camino.\n\nUna casa toda oscura. Sin guirnalda. Sin árbol de Navidad en la ventana.\n\n*«¡Este viento lo hace a propósito!»*, gruñe Aikito.",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Seguir la carta hasta el final del camino",
+          "vers": "jardin_odile",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 5
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 400,
+      "y": 560
+    },
+    "jardin_odile": {
+      "id": "jardin_odile",
+      "title": "El Jardín de la Señora Odilia",
+      "location": "LA CASITA AL FINAL DEL CAMINO",
+      "narrator": "Detrás de cada ventana apagada, quizá haya alguien esperando.",
+      "text": "Tu carta está enganchada en un seto, justo delante de la casita oscura.\n\nDetrás de la ventana brilla una sola vela. Una señora mayor está sentada sola a su mesa.\n\nLa puerta se abre. Es la señora Odilia. Tiene tu carta en la mano, un poco mojada por la nieve.\n\n*«¿Esto es tuyo?»*, pregunta con una vocecita dulce. *«¿Sabes? Durante cuarenta años fui la cartera del pueblo. Repartí miles de cartas para Papá Noel.»*\n\nSonríe, pero sus ojos están un poco tristes.\n\n*«Este año nadie vendrá a verme en Navidad. Así que tu carta es la única visita que he tenido.»*\n\nAikito se acerca y apoya la cabeza en la mano de la señora Odilia.",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Invitarla a celebrar la Navidad en tu casa",
+          "vers": "invitation",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 15
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Preguntarle cómo se envía una carta a Papá Noel",
+          "vers": "secret_factrice",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 400,
+      "y": 680
+    },
+    "secret_factrice": {
+      "id": "secret_factrice",
+      "title": "El Secreto de la Cartera",
+      "location": "EN CASA DE LA SEÑORA ODILIA",
+      "narrator": "Algunos secretos esperan mucho tiempo a la persona adecuada.",
+      "text": "A la señora Odilia le empiezan a brillar los ojos.\n\n*«¡Ah! Eso es un secreto de cartera.»*\n\nAbre un armario viejo y saca una cartera de cuero, y un cascabel dorado atado a una cinta roja.\n\n*«Las cartas para Papá Noel hay que echarlas en el buzón rojo de la plaza, justo antes de medianoche. Con este cascabel atado. Así sus duendes las oyen llegar.»*\n\nAta el cascabel a tu carta. *Tilín-tilín.*\n\n*«Yo ya soy demasiado mayor para correr por la nieve…»*\n\nMiras el reloj. ¡Es casi medianoche!",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Proponerle ir juntos a echar la carta",
+          "vers": "fin_ensemble",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 15
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Correr al buzón rojo sin esperar",
+          "vers": "fin_minuit",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 15
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 560,
+      "y": 800
+    },
+    "invitation": {
+      "id": "invitation",
+      "title": "Un Sitio en la Mesa",
+      "location": "DELANTE DE CASA DE LA SEÑORA ODILIA",
+      "narrator": "Invitar a alguien es darle un sitio en tu corazón.",
+      "text": "*«¿Quiere venir a celebrar la Navidad con nosotros?»*\n\nLa señora Odilia abre mucho los ojos. Abre la boca, y la vuelve a cerrar.\n\n*«Ay… no quisiera molestar…»*\n\n*«¡Guau! ¡No molesta nada de nada!»*, ladra Aikito, moviendo la cola tan fuerte que toda la nieve de su lomo sale volando.\n\nLa señora Odilia se echa a reír. Una risa de verdad, de esas que dibujan arruguitas de alegría alrededor de los ojos.\n\n*«De acuerdo. Pero primero, ¡tu carta! Una carta para Papá Noel tiene que salir antes de medianoche, es la norma. Las repartí durante cuarenta años, ¡me acuerdo bien!»*",
+      "isStart": false,
+      "isEnd": false,
+      "transition": "fade",
+      "choices": [
+        {
+          "text": "Darle la carta y volver juntos a casa para la cena de Nochebuena",
+          "vers": "fin_reveillon",
+          "effects": [
+            {
+              "stat": "gentillesse",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        },
+        {
+          "text": "Ir a echarla juntos al buzón rojo",
+          "vers": "fin_ensemble",
+          "effects": [
+            {
+              "stat": "courage",
+              "val": 10
+            }
+          ],
+          "clickEffect": "pulse"
+        }
+      ],
+      "x": 240,
+      "y": 800
+    },
+    "fin_reveillon": {
+      "id": "fin_reveillon",
+      "title": "El Mejor Regalo",
+      "location": "EN CASA — NOCHE DE NAVIDAD",
+      "narrator": "El mejor regalo suele ser el que haces sin saberlo.",
+      "text": "Esa noche hay un plato más en la mesa.\n\nLa señora Odilia cuenta historias de su ruta de reparto: la vez que entregó un paquete a un búho, ¡y el invierno en que hizo todo el reparto en esquís!\n\nTodos se ríen. Aikito duerme a sus pies, con la barriga llena de migas.\n\nAntes de irse, se guarda tu carta en el bolsillo. *«Una cartera nunca olvida una carta»*, dice guiñando un ojo.\n\nA la mañana siguiente, bajo el árbol, hay un trineo rojo. Rápido como el viento.\n\nY atada a él, una tarjetita: *«Gracias por llevar luz a casa de Odilia. Ha sido la carta más bonita del año. — P. N.»*\n\nSonríes. Pediste un trineo… pero el mejor regalo lo hiciste tú.",
+      "isStart": false,
+      "isEnd": true,
+      "transition": "fade",
+      "choices": [],
+      "x": 120,
+      "y": 940
+    },
+    "fin_minuit": {
+      "id": "fin_minuit",
+      "title": "El Buzón Rojo",
+      "location": "LA PLAZA — MEDIANOCHE",
+      "narrator": "A veces la magia llega al son de un cascabel diminuto.",
+      "text": "Corres por la nieve, con Aikito a tu lado y el cascabel sonando a cada paso. *Tilín-tilín. Tilín-tilín.*\n\nEl buzón rojo está ahí, en la plaza. Echas tu carta justo en el momento en que el reloj da las doce.\n\n*DONG… DONG…*\n\nEl buzón se ilumina con una suave luz dorada. Y entonces, allá arriba en el cielo, se oyen cascabeles. Muchísimos cascabeles, que se alejan hacia el norte.\n\n*«¡Auuuuuh!»*, canta Aikito, feliz.\n\nDe vuelta a casa, pasas por delante de la casita de la señora Odilia. Su vela sigue brillando, solita.\n\nTomas una gran decisión: mañana le llevarás galletas. Y se lo contarás todo.",
+      "isStart": false,
+      "isEnd": true,
+      "transition": "fade",
+      "choices": [],
+      "x": 680,
+      "y": 940
+    },
+    "fin_ensemble": {
+      "id": "fin_ensemble",
+      "title": "El Reparto de Medianoche",
+      "location": "LA PLAZA — MEDIANOCHE",
+      "narrator": "Los mejores repartos se hacen en compañía.",
+      "text": "La señora Odilia se pone su vieja gorra de cartera. *«¡Para la ocasión!»*\n\nCamináis los tres por la nieve: ella, tú y Aikito abriendo camino. El cascabel suena. *Tilín-tilín.*\n\nDelante del buzón rojo, la señora Odilia te coge de la mano. *«El honor es tuyo.»*\n\nEchas la carta justo cuando el reloj da las doce. El buzón se ilumina de oro, y en el cielo suenan cascabeles, muy alto, muy lejos.\n\nLa señora Odilia se ríe como una niña. *«Cuarenta años de reparto… ¡y es la primera vez que los oigo!»*\n\nPor supuesto, celebra la Navidad en tu casa. Y a la mañana siguiente, bajo el árbol, hay un trineo rojo… con sitio para dos.\n\n*«¡Guau! ¡Para tres!»*, corrige Aikito.",
+      "isStart": false,
+      "isEnd": true,
+      "transition": "fade",
+      "choices": [],
+      "x": 400,
+      "y": 940
+    }
+  },
+  "companion": "Aikito"
+}

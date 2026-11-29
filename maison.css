@@ -337,3 +337,26 @@ body.no-anim #maison .m-pass { opacity: 0; }
   border-color: var(--aura);
   box-shadow: 0 8px 22px rgba(0,0,0,.55), 0 0 26px color-mix(in srgb, var(--aura) 38%, transparent);
 }
+
+/* ── Saison : Noël (sf-theme.js → SF_THEME = 'christmas') ──────
+   Neige sur la fresque (canvas, sous l'interface) + guirlande lumineuse en haut. */
+.m-snow-host { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.m-snow-host .sf-snow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.m-garland { display: none; }
+#maison.m-xmas .m-garland {
+  display: block; position: absolute; left: 0; right: 0; z-index: 3; pointer-events: none;
+  top: var(--sf-inset-top, var(--m-safe-top)); height: 46px;
+}
+.m-garland svg { display: block; overflow: visible; }
+.m-bulb > ellipse:first-of-type { filter: drop-shadow(0 0 4px currentColor); animation: m-twinkle 2.6s ease-in-out infinite; }
+.m-bulb.b1 > ellipse:first-of-type { animation-delay: -.9s; }
+.m-bulb.b2 > ellipse:first-of-type { animation-delay: -1.7s; }
+@keyframes m-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+#maison.m-scrolling .m-bulb > ellipse { animation-play-state: paused; }
+/* Lueur chaude, un peu plus froide en haut (nuit d'hiver) */
+html:not([data-sf-kids]) #maison.m-xmas .m-shade {
+  background:
+    linear-gradient(180deg, rgba(10,16,30,.8) 0%, rgba(10,16,30,0) 24%),
+    linear-gradient(0deg, rgba(8,6,4,.92) 0%, rgba(8,6,4,.35) 34%, rgba(8,6,4,0) 55%);
+}
+@media (prefers-reduced-motion: reduce) { .m-bulb > ellipse { animation: none; } }
