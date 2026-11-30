@@ -67,17 +67,38 @@ window.SFTheme = {
     const ctx = cv.getContext('2d');
     const dens = opts.density || 1;
     let W = 0, H = 0, flakes = [], last = 0, raf = 0;
-    const mk = (y) => ({
-      x: Math.random() * W, y: y ?? Math.random() * H,
-      r: (opts.big ? 1.3 : 0.8) + Math.random() * (opts.big ? 2.6 : 2.2), v: 12 + Math.random() * 26,
-      a: Math.random() * 6.28, s: 0.4 + Math.random() * 0.9, o: 0.35 + Math.random() * 0.5,
-    });
+    // ~1 flocon sur 6 = cristal à 6 branches (plus gros, tourne lentement) ; les autres = points ronds.
+    // Profondeur : les gros tombent plus vite et sont plus opaques (effet de parallaxe).
+    const mk = (y) => {
+      const crystal = Math.random() < (opts.big ? 0.2 : 0.12), d = Math.random();
+      return {
+        x: Math.random() * W, y: y ?? Math.random() * H, crystal,
+        r: crystal ? (opts.big ? 4.5 : 3.5) + d * (opts.big ? 4.5 : 3) : (opts.big ? 1.3 : 0.9) + d * (opts.big ? 2.8 : 2.2),
+        v: 14 + d * 30, a: Math.random() * 6.28, s: 0.4 + Math.random() * 0.9, o: 0.4 + d * 0.5,
+        rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.8,
+      };
+    };
+    const crystal = (f) => {
+      ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+      ctx.beginPath();
+      for (let k = 0; k < 6; k++) {
+        const c = Math.cos(k * 1.0472), si = Math.sin(k * 1.0472), b = f.r * 0.55, t = f.r * 0.32;
+        ctx.moveTo(0, 0); ctx.lineTo(c * f.r, si * f.r);
+        // petites barbes en V sur chaque branche
+        const bx = c * b, by = si * b;
+        ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(k * 1.0472 + 0.8) * t, by + Math.sin(k * 1.0472 + 0.8) * t);
+        ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(k * 1.0472 - 0.8) * t, by + Math.sin(k * 1.0472 - 0.8) * t);
+      }
+      if (opts.outline) { ctx.lineWidth = 3.2; ctx.strokeStyle = 'rgba(120,160,215,.9)'; ctx.stroke(); }
+      ctx.lineWidth = 1.4; ctx.strokeStyle = '#fff'; ctx.stroke();
+      ctx.restore();
+    };
     const size = () => {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.min(90, Math.round(W * H / 11000 * dens));
+      const n = Math.min(140, Math.round(W * H / 9000 * dens));
       while (flakes.length < n) flakes.push(mk());
       flakes.length = n;
     };
@@ -85,15 +106,19 @@ window.SFTheme = {
       raf = requestAnimationFrame(tick);
       const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = '#fff';
-      if (opts.outline) { ctx.strokeStyle = 'rgba(90,120,170,.55)'; ctx.lineWidth = 1; }
       for (const f of flakes) {
-        f.a += dt * f.s; f.y += f.v * dt; f.x += Math.sin(f.a) * 14 * dt;
-        if (f.y > H + 4) { Object.assign(f, mk(-4)); }
-        if (f.x < -4) f.x = W + 4; else if (f.x > W + 4) f.x = -4;
+        f.a += dt * f.s; f.y += f.v * dt; f.x += Math.sin(f.a) * 14 * dt; f.rot += f.vr * dt;
+        if (f.y > H + 10) { Object.assign(f, mk(-10)); }
+        if (f.x < -10) f.x = W + 10; else if (f.x > W + 10) f.x = -10;
         ctx.globalAlpha = f.o;
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
-        if (opts.outline) ctx.stroke();
+        if (f.crystal) { crystal(f); continue; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+        if (opts.outline) {
+          // Fond clair (Kids) : un rond blanc cerné disparaît ou fait « bulle » → boule bleu pâle + reflet blanc
+          ctx.fillStyle = '#b8cfee'; ctx.fill();
+          ctx.beginPath(); ctx.arc(f.x - f.r * 0.25, f.y - f.r * 0.25, f.r * 0.7, 0, 6.2832);
+        }
+        ctx.fillStyle = '#fff'; ctx.fill();
       }
     };
     size();
@@ -115,7 +140,7 @@ SFTheme.apply();
   if (SFTheme.get() !== 'christmas') return;
   const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (!/^(stories|bibliotheque|news|progress)\.html$/.test(page)) return;
-  const go = () => SFTheme.snow(null, { density: 0.45, z: 1 });
+  const go = () => SFTheme.snow(null, { density: 0.6, z: 1, outline: document.documentElement.dataset.sfKids === '1' });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 

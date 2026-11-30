@@ -21,9 +21,9 @@ window.SFMaison = (function () {
     // Fresque coupée en bandes verticales (fresque_0..7.webp) : d'un seul tenant
     // (6856x2400 ≈ 66 Mo décodée) le WebView Android la décodait à mi-résolution
     // → floue. Chaque bande (~8 Mo) est affichée à pleine résolution.
-    fresque: { w: 6856, h: 2400, parts: 8, src: i => `assets/maison/fresque_${i}.webp` },
+    fresque: { w: 6856, h: 2400, parts: 8, src: i => `assets/maison/fresque_${i}.webp`, winter: i => `assets/maison/fresque_hiver_${i}.webp` },
     // Fableris Kids : la Cabane aux Histoires (aquarelle + LoRA StoryBook Redmond, gen_fresque.py FRESQUE_THEME=kids, 2026-11-09)
-    kidsFresque: { w: 6856, h: 2400, parts: 8, src: i => `assets/kids/fresque_${i}.webp` }
+    kidsFresque: { w: 6856, h: 2400, parts: 8, src: i => `assets/kids/fresque_${i}.webp`, winter: i => `assets/kids/fresque_hiver_${i}.webp` }
   };
 
   // Icônes dessinées (trait doré, currentColor) — cohérentes avec le décor
@@ -224,7 +224,11 @@ window.SFMaison = (function () {
 
   // ── État ───────────────────────────────────────────────────
   let root, current = 'hall', busy = false, lineQueue = [], typing = null, onLinesDone = null;
-  const fresqueArt = () => (kids() ? ART.kidsFresque : ART.fresque);
+  // Noël : version enneigée de la fresque (mêmes dimensions, même composition → zones et tuiles inchangées)
+  const fresqueArt = () => {
+    const a = kids() ? ART.kidsFresque : ART.fresque;
+    return season() === 'christmas' && a.winter ? Object.assign({}, a, { src: a.winter }) : a;
+  };
   const ROOM_ORDER = ['galerie', 'bibliotheque', 'hall', 'bureau', 'salon'];   // de gauche à droite dans la fresque
 
   function lang() {
@@ -462,29 +466,49 @@ window.SFMaison = (function () {
   function seasonDecor() {
     if (season() !== 'christmas') return;
     root.classList.add('m-xmas');
-    if (window.SFTheme) SFTheme.snow(root.querySelector('.m-snow-host'), { density: 0.9, big: true, outline: kids() });
+    if (window.SFTheme) SFTheme.snow(root.querySelector('.m-snow-host'), { density: 1.25, big: true, outline: kids() });
     drawGarland();
     window.addEventListener('resize', drawGarland);
   }
-  // Guirlande dessinée en pixels réels (pas d'étirement) : festons + ampoules qui scintillent
+  // Guirlande de sapin dessinée en pixels réels (pas d'étirement) : festons d'aiguilles, nœuds rouges aux attaches,
+  // ampoules qui scintillent. Aiguilles = petits traits pseudo-aléatoires (graine fixe → même dessin à chaque affichage).
   function drawGarland() {
     const g = root && root.querySelector('.m-garland');
     if (!g || season() !== 'christmas') return;
-    const W = root.clientWidth || innerWidth, H = 46, sag = 22, top = 6;
-    const n = Math.max(3, Math.round(W / 90)), w = W / n;
+    const W = root.clientWidth || innerWidth, H = 64, sag = 20, top = 10;
+    const n = Math.max(3, Math.round(W / 105)), w = W / n;
     const colors = ['#ff4b4b', '#ffd34d', '#4fd07a', '#5fb8ff', '#ff8ad8'];
-    let path = `M0 ${top} `, bulbs = '', k = 0;
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const yAt = (x0, t) => top + 2 * sag * t * (1 - t);
+    let needles = { d: '', m: '', l: '' }, path = `M0 ${top} `, bulbs = '', bows = '', k = 0;
     for (let i = 0; i < n; i++) {
       const x0 = i * w;
       path += `Q${(x0 + w / 2).toFixed(1)} ${top + 2 * sag} ${(x0 + w).toFixed(1)} ${top} `;
-      for (const t of [0.22, 0.5, 0.78]) {
-        const x = x0 + w * t, y = top + 2 * sag * t * (1 - t);
+      for (let s = 0; s <= 1; s += 0.018) {
+        const x = x0 + w * s, y = yAt(x0, s);
+        for (const tone of ['d', 'm', 'l']) {
+          const ang = rnd() * 6.2832, len = (tone === 'd' ? 7 : tone === 'm' ? 6 : 4) + rnd() * 3;
+          needles[tone] += `M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(ang) * len).toFixed(1)} ${(Math.sin(ang) * len * 0.8).toFixed(1)}`;
+        }
+      }
+      for (const t of [0.25, 0.5, 0.75]) {
+        const x = x0 + w * t, y = yAt(x0, t) + 4;
         const c = colors[k % colors.length];
-        bulbs += `<g class="m-bulb b${k % 3}" style="color:${c}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-2.5" y="-1" width="5" height="5" rx="1" fill="#5b4a2e"/><ellipse cy="9" rx="4.2" ry="6" fill="currentColor"/><ellipse cx="-1.4" cy="7" rx="1.2" ry="2" fill="#fff" opacity=".55"/></g>`;
+        bulbs += `<g class="m-bulb b${k % 3}" style="color:${c}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-2.5" y="-1" width="5" height="5" rx="1" fill="#c9a24a"/><ellipse cy="10" rx="5" ry="7" fill="currentColor"/><ellipse cx="-1.6" cy="7.5" rx="1.4" ry="2.4" fill="#fff" opacity=".6"/></g>`;
         k++;
       }
     }
-    g.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${path}" fill="none" stroke="#24301f" stroke-width="2"/>${bulbs}</svg>`;
+    // Nœuds rouges à chaque attache (y compris les bords)
+    for (let i = 0; i <= n; i++) {
+      const x = i * w;
+      bows += `<g transform="translate(${x.toFixed(1)} ${top})"><path d="M0 0C-9 -9 -15 -2 -12 4C-9 9 -3 4 0 0Z M0 0C9 -9 15 -2 12 4C9 9 3 4 0 0Z" fill="#c4202e" stroke="#7d1018" stroke-width="1"/><path d="M-1 1L-6 16L-2 14L0 17Z M1 1L6 16L2 14L0 17Z" fill="#a8121f"/><circle r="3.2" fill="#e0303e" stroke="#7d1018" stroke-width="1"/></g>`;
+    }
+    g.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+      <path d="${path}" fill="none" stroke="#173a22" stroke-width="9" stroke-linecap="round"/>
+      <path d="${needles.d}" stroke="#1d4a2b" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="${needles.m}" stroke="#2f6b3d" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="${needles.l}" stroke="#5e9a5c" stroke-width="1.3" stroke-linecap="round"/>
+      ${bulbs}${bows}</svg>`;
   }
 
   function merge(a, b) {
