@@ -210,7 +210,7 @@ const T = {
     by: 'Par',
     play: 'Jouer →',
     viewPack: 'Voir le pack →',
-    ctaBody: 'Participez au concours — votre histoire pourrait apparaître ici.',
+    ctaBody: 'Écrivez votre histoire avec Fableris Creator — elle pourrait apparaître ici.',
     ctaBtn: 'Rejoindre la communauté'
   },
   en: {
@@ -225,7 +225,7 @@ const T = {
     by: 'By',
     play: 'Play →',
     viewPack: 'View pack →',
-    ctaBody: 'Join the contest — your story could appear here.',
+    ctaBody: 'Write your story with Fableris Creator — it could appear here.',
     ctaBtn: 'Join the community'
   },
   es: {
@@ -240,7 +240,7 @@ const T = {
     by: 'Por',
     play: 'Jugar →',
     viewPack: 'Ver pack →',
-    ctaBody: 'Participa en el concurso — tu historia podría aparecer aquí.',
+    ctaBody: 'Escribe tu historia con Fableris Creator — podría aparecer aquí.',
     ctaBtn: 'Unirse a la comunidad'
   }
 };
@@ -265,6 +265,19 @@ function formatDate(dateStr) {
       { day: 'numeric', month: 'long', year: 'numeric' }
     );
   } catch { return dateStr; }
+}
+
+// Jour local AAAA-MM-JJ (surcharge de test : localStorage sf_debug_today)
+function todayStr() {
+  const o = localStorage.getItem('sf_debug_today');
+  if (o && /^\d{4}-\d{2}-\d{2}$/.test(o)) return o;
+  const n = new Date();
+  return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+}
+// Item visible seulement entre "from" et "until" inclus (ex. concours ouvert, puis annonce de clôture)
+function inWindow(x) {
+  const d = todayStr();
+  return !(x.from && d < x.from) && !(x.until && d > x.until);
 }
 
 function sortByDate(items) {
@@ -344,8 +357,8 @@ function renderNews(data) {
 
   // Fableris Kids : pas de concours ni d'appel à écrire (items marqués "adult")
   const kidsMode = !!(window.SFShared && SFShared.isKidsMode && SFShared.isKidsMode());
-  const community = sortByDate((data.community || []).filter(x => !(kidsMode && x.adult)));
-  const dlc = sortByDate(data.dlc || []);
+  const community = sortByDate((data.community || []).filter(x => !(kidsMode && x.adult) && inWindow(x)));
+  const dlc = sortByDate((data.dlc || []).filter(inWindow));
   _newsData = { community, dlc };
 
   document.getElementById('list-community').innerHTML = renderCards(community, 'community');

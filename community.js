@@ -341,6 +341,20 @@ window.SFCommunity = (function () {
     document.getElementById('sf-comm-close').addEventListener('click', close);
   }
 
+  // Jour local AAAA-MM-JJ (surcharge de test : localStorage sf_debug_today)
+  function today() {
+    const o = lsGet('sf_debug_today');
+    if (o && /^\d{4}-\d{2}-\d{2}$/.test(o)) return o;
+    const n = new Date();
+    return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+  }
+  // Concours clos automatiquement le lendemain de la date limite (pas besoin d'une MAJ pile à la date)
+  function closeIfPast(d) {
+    const c = d && d.contest;
+    if (c && c.active && c.deadline && today() > c.deadline) c.active = false;
+    return d;
+  }
+
   async function loadData() {
     if (_loaded && _data) return _data;
     const l = lang();
@@ -351,7 +365,7 @@ window.SFCommunity = (function () {
       try {
         const r = await fetch(url);
         if (r.ok) {
-          _data = await r.json();
+          _data = closeIfPast(await r.json());
           _loaded = true;
           return _data;
         }

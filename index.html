@@ -1019,7 +1019,7 @@ body {
 <div class="footer">
   <p class="footer-text" id="txt-footer">Fableris • Romans interactifs</p>
 </div>
-<div class="version" id="app-version">v1.9.6</div>
+<div class="version" id="app-version">v1.9.7</div>
 
 <!-- STUDIO LOGO -->
 <div id="studio-logo">
@@ -1311,6 +1311,7 @@ const LANG = {
     submitAi:       '✦ Créer avec l\'IA',
     submitNote:     'Ouvrez Fableris Creator, écrivez votre histoire, remplissez le formulaire d\'envoi — le JSON part en un clic, sans export manuel.',
     submitContest:  'Voir le concours en cours →',
+    submitCommunity: 'Voir la communauté →',
     mpBetaTitle:    'Mode bêta',
     mpBetaBody:     'Le multijoueur est encore en version bêta : vous pouvez rencontrer des bugs. Si c\'est le cas, écrivez-nous via la tuile « Nous contacter » sur l\'accueil — ça nous aide beaucoup à l\'améliorer.',
     mpBetaContinue: 'Continuer',
@@ -1390,6 +1391,7 @@ const LANG = {
     submitAi:       '✦ Create with AI',
     submitNote:     'Open Fableris Creator, write your story, fill in the send form — your JSON goes out in one tap, no manual export.',
     submitContest:  'See the current contest →',
+    submitCommunity: 'See the community →',
     mpBetaTitle:    'Beta mode',
     mpBetaBody:     'Multiplayer is still in beta: you may run into bugs. If you do, please email us via the "Contact us" tile on the home screen — it really helps us improve it.',
     mpBetaContinue: 'Continue',
@@ -1469,6 +1471,7 @@ const LANG = {
     submitAi:       '✦ Crear con IA',
     submitNote:     'Abre Fableris Creator, escribe tu historia, rellena el formulario de envío — el JSON sale en un clic, sin exportar manualmente.',
     submitContest:  'Ver el concurso actual →',
+    submitCommunity: 'Ver la comunidad →',
     mpBetaTitle:    'Modo beta',
     mpBetaBody:     'El multijugador todavía está en versión beta: es posible que encuentres algún error. Si es así, escríbenos a través de la casilla «Contáctanos» en la pantalla de inicio — nos ayuda mucho a mejorarlo.',
     mpBetaContinue: 'Continuar',
@@ -1561,7 +1564,12 @@ function applyLang() {
   set('txt-submit-ai',       t.submitAi);
   set('txt-submit-note',     t.submitNote);
   const contestLink = document.getElementById('txt-submit-contest');
-  if (contestLink) contestLink.textContent = t.submitContest;
+  if (contestLink) {
+    contestLink.textContent = t.submitContest;
+    if (window.SFCommunity) SFCommunity.loadData().then(d => {
+      if (!(d && d.contest && d.contest.active)) contestLink.textContent = t.submitCommunity;
+    }).catch(() => {});
+  }
   set('txt-mpbeta-title',    t.mpBetaTitle);
   set('txt-mpbeta-body',     t.mpBetaBody);
   set('txt-mpbeta-continue', t.mpBetaContinue);
